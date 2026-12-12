@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排気ガス排出ノズル自動化装置 ― Moddore / SA-GIRL</title>
+<style>
+:root{--ink:#222;--mut:#666;--line:#ddd;--soft:#f7f5ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.85;font-size:16px}
+main{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid #555;padding-bottom:.6rem}
+h2{font-size:1.25rem;margin-top:2.2rem}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.card{border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.3rem;margin:1rem 0;background:var(--soft)}
+.card h2{margin-top:0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93em}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
+@media(max-width:600px){body{font-size:15px}h1{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>排気ガス排出ノズル自動化装置</h1>
+<p>ガレージ内でシャッターを閉め切って暖気運転をするために、マフラーエンドから排気ガスを直接吸い出して屋外へ排出するシステムがある。出発後に残るノズルを片付ける装置を、2台分作った。方式は正反対である。一つは腕で引き戻し、もう一つは自ら下がる。</p>
+<p>本サイトは、みんカラのブログ記事から内容を抽出し、製作物単位で構造化し直した文書である。単なる手順書ではない。なぜそうするのか、理由と動機と原理に踏み込み、失敗を網羅し、改良と修理まで記載した。</p>
+
+<div class="card">
+<h2><a href="moddore.html">Moddore ― 排気ガス排出ノズル自動戻し装置</a></h2>
+<p>対象車はフェラーリF355。パラレルリンク機構により、ノズルは向きを保ったまま面内を自由に動く。どこへ動かしても、モーター1個で壁際の定位置まで引き戻せる。構想2023年10月、完成2024年5月。車の有無を距離センサーで検知する自動化、接着剥がれとリンク捻じれによる故障と修理までを含む。素材記事100件。</p>
+</div>
+
+<div class="card">
+<h2><a href="sa-girl.html">SA-GIRL ― 自走式排気ガス排出ノズル自動後退装置</a></h2>
+<p>対象車はトライアンフ・スピットファイアMk3。キャスター付きフレームに駆動輪を付け、車の消失を検知して自走で後退する。制御はマイコンもPLCも使わず、トランジスタと抵抗のディスクリート回路である。2025年9月〜12月製作。素材記事25件。</p>
+</div>
+
+<h2>二つの装置の比較</h2>
+<table>
+<tr><th></th><th>Moddore</th><th>SA-GIRL</th></tr>
+<tr><td>対象車</td><td>フェラーリF355</td><td>トライアンフ・スピットファイアMk3</td></tr>
+<tr><td>方式</td><td>固定されたリンク機構で壁際に引き寄せる</td><td>駆動輪を接地させ自走で後退する</td></tr>
+<tr><td>名前の意味</td><td>「戻れ」（命令形）</td><td>「下がる」（自動詞）</td></tr>
+<tr><td>位置決め</td><td>定位置へ正確に戻る</td><td>適当に下がる。不正確でよい</td></tr>
+<tr><td>制御</td><td>市販タイマー・リレー基板＋ディスクリート回路。後に距離検知基板を追加</td><td>ディスクリート回路を中心に、半完成基板と組み合わせ</td></tr>
+<tr><td>製作期間</td><td>約半年、約100時間</td><td>約3ヶ月弱</td></tr>
+</table>
+<p>共通するのは、ちょっとした面倒を消すための装置であること。市販品が存在しないこと。安い部材と半完成部品の組み合わせで、知識不足をゴリ押しで補って作ったことである。</p>
+<footer>各文書の出典は、みんカラ公開アーカイブのブログ記事である。記事に書かれていない事項は推測で補っていない。</footer>
+</main>
+</body>
+</html>
