@@ -22,6 +22,7 @@ th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical
 th{background:var(--soft)}
 .toc{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1rem 1.4rem}
 .toc ol{margin:.4rem 0;padding-left:1.4rem}
+.meta{font-size:.88rem;color:var(--mut)}
 .lead{font-size:1.05rem}
 figure{margin:1.2rem 0}
 figure a{display:block;cursor:zoom-in}
@@ -29,13 +30,15 @@ figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line)
 figcaption{font-size:.85em;color:var(--mut);margin-top:.4rem}
 footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
 @media(max-width:600px){body{font-size:15px}h1{font-size:1.4rem}}
+.note-box{background:var(--soft);border-left:4px solid var(--acc);padding:.75rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.95em}
 </style>
 </head>
 <body>
 <main>
+<p class="meta"><a href="index.html">← 製作記録トップへ戻る</a></p>
 <h1>Moddore ― 排気ガス排出ノズル自動戻し装置</h1>
 <p class="lead">Moddore（モドーレ）は、ガレージ内で暖気運転をするための排気ガス排出ノズルを、出発後に自動で壁際の定位置へ引き戻す装置である。対象車は1995年式フェラーリF355。パラレルリンク機構により、ノズルは向きを保ったまま面内を自由に動く。どこへ動かしても、モーター1個で初期位置まで引き戻せる。</p>
-<p>本書は、みんカラのブログ記事100件（2022年8月〜2026年9月）から内容を抽出し、時系列ではなく構造で組み直したものである。各事実には出典記事へのリンクを付けた。</p>
+<p>本書は、みんカラのブログ記事100件（2022年8月〜2026年9月）を時系列ではなく構造で再編した記録である。各記述には出典記事へのリンクを添えている。</p>
 <nav class="toc"><strong>目次</strong>
 <ol>
 <li><a href="#s1">概要</a></li>
@@ -68,7 +71,8 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:v
 <figure><a href="https://minkara.pages.dev/images/ea1bc6794553fd04.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img loading="lazy" src="https://minkara.pages.dev/images/ea1bc6794553fd04.jpg" alt="完成し、ガレージに設置されたModdoreと排気ガス排出ノズル"></a><figcaption>完成し、ガレージに設置されたModdoreと排気ガス排出ノズル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47731289/">2024-05-19</a>）</figcaption></figure>
 
 <h2 id="s2">2. 背景と動機 ― なぜ排気ガス排出システムが必要か</h2>
-<p>Moddoreは単体で存在する装置ではない。ガレージの排気ガス排出システムの一部である。まず、そのシステムがなぜ必要だったかを説明する。</p>
+<div class="note-box">本章の読みどころ: ノズル自動化を語る前に、そもそも「閉め切ったガレージで直接排気する仕組み」が暖機・防音・CO対策の三点で不可欠だった背景を押さえる。</div>
+<p>Moddoreは単体で完結する装置ではない。ガレージの排気ガス排出システムの一部として機能する。まずは、その母体となるシステムがなぜ必要だったかを整理する。</p>
 <h3>暖機の理由</h3>
 <p>現代の車にアイドリング暖機は不要である。F355も、エンジン自体は冷間でも安定している。問題はギアの入りである。冷間時はギアが入れづらく、運転しにくい。F355には冷却水とミッションオイルの熱交換器があり、暖機でミッションが温まるとギアが入れやすくなる。購入直後の冬、長時間アイドリングした後にギアがスムーズに入った経験から学んだ。少し暖機するだけで、明らかに違う <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47738326/">2024-05-23</a>]</span>。</p>
 <h3>防音の理由</h3>
@@ -79,7 +83,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:v
 <p>運用はこうである。壁際のノズルをマフラーに合わせ、送風機を回し、シャッターを閉めて暖気する。出発時はリモコンでシャッターを開け、そのまま出る。するとノズルは前に出した状態で残る。帰宅時、車を入れるのに邪魔である。一旦停めて、降りて、壁際に寄せて、再び乗る。その手間を消したい。そんな装置は売っていない。だから自作する <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47335195/">2023-11-10</a>]</span>。</p>
 
 <h2 id="s3">3. 前史 ― システムを自作する</h2>
-<p>排気ガス排出システム自体も自作である。理由は価格である。</p>
+<p>市販品EG Way Outの見積もりが想定を大きく超えたため、排気ガス排出システム自体も自作に切り替えた。ノズルを自動化する前段として、ホース調達・吸気ノズル製作・耐熱送風機の設置をどう成立させたかを追う。</p>
 <h3>市販品を退けた理由</h3>
 <p>個人宅用の事実上の標準はEG Way Outである。標準仕様、ダブル出しアタッチメント、工事なし、送料税込で120万円を超えた。想定は高くても50万円未満だった。構成機材を別々に組み合わせれば、10万円程度で作れる見込みがあった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/46379315/">2022-09-10</a>]</span>。アタッチメント部分だけでも税込40万円以上する <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/46448105/">2022-10-09</a>]</span>。</p>
 <h3>耐熱ダクトホースの調達</h3>
@@ -127,9 +131,10 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:v
 <p>電磁クラッチは複写機の搬送系部品らしい、253円の品だった。保持力0.25Nm。十分かどうかは不明で、やってみて考えることにした <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47350335/">2023-11-18</a>]</span>。結果は保持力不足で滑った。詳細は失敗の章に書く。</p>
 <p>最終形は、ソレノイドでアルミ角パイプの棒を出し入れし、回転力を受ける方式である。手動スライドロックを経て、自動化された <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47553880/">2024-02-25</a>]</span> <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47574098/">2024-03-06</a>]</span>。</p>
 <h3>材料と加工の制約</h3>
-<p>リンク棒は5.5mm厚のMDF板である。加工性が良く、変形が少なく、強度もあまり必要ないと判断した。ベアリングは合計23個使った <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47354213/">2023-11-19</a>]</span> <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47397756/">2023-12-09</a>]</span>。金属加工は苦手で、ボール盤も所有していない。工夫で対応した。この材料選択は、2年後に捻じれ変形という形で代償を払うことになる。</p>
+<p>リンク棒には5.5mm厚のMDF板を選んだ。加工しやすく、短期的な反りも少なく、当時は大きな曲げ荷重はかからないと見込んでいたためである。回転軸にはベアリングを合計23個組み込み、手押し時の抵抗を抑えた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47354213/">2023-11-19</a>]</span> <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47397756/">2023-12-09</a>]</span>。金属加工は苦手で、ボール盤も所有していない。工夫で対応した。だが減速機のセルフロックによる持続荷重が積み重なり、約2年後に捻じれ変形という形で代償を払うことになる（11章の修理記録では「5mm厚MDF」と表現されている箇所もある）。</p>
 
 <h2 id="s6">6. 電気・制御設計</h2>
+<p>当初はタイマー中心の素朴な構成で済むはずだったが、クラッチ方式の見直しとリモコン連動の要求が重なり、制御設計の前提が更新されていった。最終的な要件と回路構成をまとめる。</p>
 <h3>要件</h3>
 <p>電気系の目的は二つある。出発後にノズルを壁際へ自動で引き寄せること。一連の操作に送風機を連携させることである。要件は次の通り整理された <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47691329/">2024-05-01</a>]</span>。</p>
 <ul>
@@ -157,7 +162,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:v
 <tr><td>ソレノイド</td><td>203円</td><td>軽いアルミ棒の押し引きで、パワーは不要</td></tr>
 <tr><td>簡易遅延タイマーリレー</td><td>130円</td><td>電源ON安定待ちの逆回転開始信号</td></tr>
 <tr><td>金属近接センサー</td><td>179円</td><td>アルミ棒を直接検出</td></tr>
-<tr><td>トリガー用Rfリモコンリレー</td><td>264円</td><td>本体プッシュスイッチと並列</td></tr>
+<tr><td>トリガー用RFリモコンリレー</td><td>264円</td><td>本体プッシュスイッチと並列</td></tr>
 <tr><td>ACリモコンリレー</td><td>508円</td><td>送風機連動用。初品は初期不良で買い直し</td></tr>
 </table>
 <p class="src">出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47691329/">2024-05-01</a></p>
@@ -192,7 +197,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:v
 <figure><a href="https://minkara.pages.dev/images/15933d756e283eab.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img loading="lazy" src="https://minkara.pages.dev/images/15933d756e283eab.jpg" alt="黒バックにクローム調文字のModdoreロゴプレート"></a><figcaption>黒バックにクローム調文字のModdoreロゴプレート（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47551169/">2024-02-24</a>）</figcaption></figure>
 
 <h2 id="s8">8. 失敗と対処</h2>
-<p>失敗は多い。網羅する。順に、致命的だったものから書く。</p>
+<p>失敗は多い。網羅する。ここから先は単なる不具合ログではなく、設計前提がどう書き換わっていったかの履歴でもある。方式変更を招いた致命的なつまずきから順に記録する。</p>
 <h3>失敗1: 電磁クラッチの保持力不足</h3>
 <p>2024年2月17日、完成したはずだった。電源を接続し、負荷テストをした。動かなかった。電磁クラッチが滑り、軸は回るのにギヤが回らない。懸念が現実化した。「イケんじゃね」という根拠のない見込みが甘かった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47537340/">2024-02-17</a>]</span>。</p>
 <figure><a href="https://minkara.pages.dev/images/caa476f8e09b10ba.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img loading="lazy" src="https://minkara.pages.dev/images/caa476f8e09b10ba.jpg" alt="電源を接続して動作テストに臨んだ状態。このテストで電磁クラッチの滑りが判明した"></a><figcaption>電源を接続して動作テストに臨んだ状態。このテストで電磁クラッチの滑りが判明した（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47537340/">2024-02-17</a>）</figcaption></figure>
@@ -269,7 +274,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:v
 <figure><a href="https://minkara.pages.dev/images/95ef093d003b0662.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img loading="lazy" src="https://minkara.pages.dev/images/95ef093d003b0662.jpg" alt="大鏡を45°に傾けて車の代わりにした自動化の動作確認"></a><figcaption>大鏡を45°に傾けて車の代わりにした自動化の動作確認（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47999683/">2024-09-29</a>）</figcaption></figure>
 
 <h2 id="s11">11. その後の故障・修理・改良</h2>
-<p>完成後も、故障と修理が続いた。時系列で書く。</p>
+<p>完成後も、故障と修理が続いた。実運用に入ってから、接着面の剪断力不足や持続荷重による変形など、設計前提の甘さが段階的に表面化した。まずは時系列の故障履歴を一覧し、続いて2026年の大修理をまとめる。</p>
 <table>
 <tr><th>時期</th><th>故障・問題</th><th>原因と対処</th></tr>
 <tr><td>2024-06-17</td><td>定位置に戻らず、モーターが約4時間回りっぱなし</td><td>ソレノイド台座のアルミLアングルとMDFリンクの接着剥がれ。面積が大きいので十分と、紙やすり荒らしと脱脂を怠った。接着の基本を怠ってはいけない。両面を荒らし、ネジ2箇所で補強して修理。あわせて、タイマーOFF時にモーター停止信号を出す追加回路を製作 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47787719/">2024-06-17</a>]</span> <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47797467/">2024-06-22</a>]</span></td></tr>
@@ -302,7 +307,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:v
 </ul>
 
 <h2 id="s12">12. 評価と残課題</h2>
-<p>Moddoreの評価は、二つに分かれる。</p>
+<p>Moddoreの評価は、日常の入庫動線を軽くした「道具としての成果」と、設計・保守の余裕を削った「構造上の課題」の双方にまたがる。とくにベース固定は機構単体ではなく設置面を含めた未完部分として残っている。</p>
 <p>道具としては、成功である。帰宅時に邪魔がなく、スムーズに車を入れられる。車有無検知の自動化で、出発時の一手間も消えた。2024年10月の時点で、調子よく動いていた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48044762/">2024-10-23</a>]</span>。2年以上の使用で、接着剥がれ数回とセンサー調整程度の故障で済んだ時期もあった。手作りの動きものとしては、まあまあ上出来である。</p>
 <p>製作の経緯は、スコープクリープの典型という見方もできる。当初は買った部品を繋ぐだけの想定だった。電磁クラッチの滑りを発端に、逆回転、信号レベル勘違い、リモコン連動、停止回路、車有無検知へと広がった。誰に要求されたわけでもない。ただし、要件定義もプロジェクトチャーターもない製作であり、改造・製作すること自体が目的である。工数と時間をかけることが悪である、という価値観での評価軸とは違う。魚屋に行けば魚は売っているが、釣りに行くのである。妥協して仕上げても、どうせ改良したくなる。考えて作るのは楽しい。それが理由である。</p>
 <p>弱点は明確である。接着に頼る構造は、持続荷重で剥がれた。MDFリンクは、持続荷重で捻じれた。配線は計画性が低く、メンテ性は最悪である。箱への詰め込みすぎで、組み立て作業性も考えられていなかった。人様に提供できるレベルの安定性と安全性は、たぶんない。</p>
@@ -413,7 +418,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:v
 <tr><td>2026-09-15</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49306600/">Moddoreのアルミ製リンクの加工</a></td></tr>
 <tr><td>2026-09-21</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49318842/">Moddore修理完了</a></td></tr>
 </table>
-<footer>本書は、みんカラブログ記事から抽出・再構成したものである。記事に書かれていない事項は推測で補っていない。</footer>
+<footer>本書は、みんカラブログ記事から抽出・再構成したものである。記事に書かれていない事項は推測で補っていない。 <a href="index.html">製作記録トップへ戻る</a></footer>
 </main>
 </body>
 </html>
