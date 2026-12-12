@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA-GIRL ― 自走式排気ガス排出ノズル自動後退装置</title>
+<style>
+:root{--ink:#222;--mut:#666;--acc:#3d6b35;--line:#ddd;--bg:#fff;--soft:#f3f6f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+main{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:.6rem}
+h2{font-size:1.3rem;margin-top:2.6rem;border-left:5px solid var(--acc);padding-left:.6rem}
+h3{font-size:1.08rem;margin-top:1.8rem}
+p{margin:.8rem 0}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.src{font-size:.82em;color:var(--mut)}
+.src a{color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93em}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1rem 1.4rem}
+.toc ol{margin:.4rem 0;padding-left:1.4rem}
+.lead{font-size:1.05rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
+@media(max-width:600px){body{font-size:15px}h1{font-size:1.4rem}}
+figure{margin:1.2rem 0}
+figure a{display:block;cursor:zoom-in}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:.85em;color:var(--mut);margin-top:.4rem}
+</style>
+</head>
+<body>
+<main>
+<h1>SA-GIRL ― 自走式排気ガス排出ノズル自動後退装置</h1>
+<p class="lead">SA-GIRL（サガール）は、トライアンフ・スピットファイアMk3用の排気ガス排出ノズルを、出発後に自走で後退させる装置である。駆動輪をリニアアクチュエーターで接地させ、車がいなくなったことを検知して後ろに下がる。壁に近づくか、一定時間が経過すると止まり、駆動輪を上げて自ら電源を切る。待機電流は0である。</p>
+<p>本書は、みんカラのブログ記事25件（前史4件・中核21件、2025年3月〜12月）から内容を抽出し、時系列ではなく構造で組み直したものである。各事実には出典記事へのリンクを付けた。</p>
+<nav class="toc"><strong>目次</strong>
+<ol>
+<li><a href="#s1">概要</a></li>
+<li><a href="#s2">背景と動機</a></li>
+<li><a href="#s3">前史 ― スピットファイア用ノズルの製作</a></li>
+<li><a href="#s4">方式の選択 ― なぜ自走か、なぜディスクリートか</a></li>
+<li><a href="#s5">機構設計</a></li>
+<li><a href="#s6">電気・制御設計</a></li>
+<li><a href="#s7">製作過程</a></li>
+<li><a href="#s8">失敗と対処</a></li>
+<li><a href="#s9">完成と動作確認</a></li>
+<li><a href="#s10">改良</a></li>
+<li><a href="#s11">評価と残課題</a></li>
+<li><a href="#s12">出典記事一覧</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 概要</h2>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>装置名</td><td>SA-GIRL（サガール）。Self-propelled Automatic exhaust Gas nozzle Inaccurately Returns to its original Location のアクロニム。「下がる」のもじり <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48687090/">2025-09-30</a>]</span></td></tr>
+<tr><td>対象車</td><td>トライアンフ・スピットファイアMk3（センター2本出しマフラー）</td></tr>
+<tr><td>機能</td><td>キャスター付きフレームのノズルに駆動輪を付け、車の消失を検知して自走で後退する。壁接近検知または時間経過で停止し、駆動輪を上げて主電源を切る</td></tr>
+<tr><td>駆動</td><td>12V減速機付きモーター（3rpm）＋リニアアクチュエーター（120N、ストローク50mm）</td></tr>
+<tr><td>制御</td><td>マイコンもPLCも使わず、トランジスタと抵抗のディスクリート回路。基板はPCBgogoへ発注（製作費$5＋送料$7）</td></tr>
+<tr><td>製作期間</td><td>2025年9月26日〜12月20日完成。改良を経て12月29日に製作完全終了</td></tr>
+<tr><td>コスト</td><td>部品総額は記事に記載なし。トランジスタ1個2円以下、ダイオード1個1円以下、フォトカプラ約20円という水準</td></tr>
+</table>
+<p>Moddoreが「戻れ」という命令形であるのに対し、SA-GIRLは「下がる」という自動詞である。別体のノズルを腕で引き戻すのがModdore、自ら下がるのがSA-GIRLである。名前の付け方に、方式の違いが表れている。</p>
+<figure><a href="https://minkara.pages.dev/images/275bb67207035866.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/275bb67207035866.jpg" loading="lazy" alt="組み立てが完成したSA-GIRL（ノズルフレームに駆動部と制御箱を取り付けた状態）"></a><figcaption>組み立てが完成したSA-GIRL（ノズルフレームに駆動部と制御箱を取り付けた状態）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48828473/">2025-12-20</a>）</figcaption></figure>
+<p>後退はめっちゃ遅い。タイヤは3rpm、20秒で1回転である。動作時間は当初40秒、後に80秒に延長した。ホースの抵抗で真っ直ぐ下がらないのも想定通りである。だからInaccurately（不正確に）である。適当に下がっていればよい、という設計思想の装置である。</p>
+
+<h2 id="s2">2. 背景と動機</h2>
+<p>休日ドライブは、キャスター付きフレームのノズルをマフラーエンドに合わせるところから始まる。長らくF355のみだったため、壁送風機のダクトホースは常時F355用に接続されていた。スピットファイアが加わり、直前に乗った車に応じたホース付け替え作業が増えた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48678346/">2025-09-26</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/bcedc93efc33541b.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/bcedc93efc33541b.jpg" loading="lazy" alt="スピットファイアのマフラーエンドに合わせた排気ガス排出ノズル"></a><figcaption>スピットファイアのマフラーエンドに合わせた排気ガス排出ノズル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48678346/">2025-09-26</a>）</figcaption></figure>
+<p>F355側にはModdoreがあり、使い始めて1年半、もうない状況には戻れなくなっていた。スピットファイア側にはなく、ノズルが出しっぱなしになる。帰宅時に邪魔である。</p>
+<p>近隣は住宅街で、両車とも勇ましい音である。保安基準内ではあるが、エンジン始動状態で外に停めておきたくない。帰宅時は一旦外に停めて降り、ノズルを下げ、再乗車して入庫せざるを得ない。</p>
+<p>納車前は、ホース付け替えが増えるため戻す装置はなくてもいいかも、と思っていた。だが、シャッターを閉めたガレージ内でゆっくり行う出発前の儀式と、早く入れたくて慌てて片付ける作業では、心持ちが全く違う。納車後1ヶ月半、毎回この一手間を何とかしたいと思わされた。</p>
+
+<h2 id="s3">3. 前史 ― スピットファイア用ノズルの製作</h2>
+<h3>納車前の準備</h3>
+<p>スピットファイアMk3の納車前に、排気ガス排出ノズルアタッチメントを事前に作った。60年代の車は温間時しか考慮されていない設計とみて、走行前にそこそこの暖機が必要と判断した。特に冬場である。ドイツから送られた動画のアイドリング音から、まあまあうるさいと推測した。2本出しスポーツマフラー装着車である。近所迷惑回避のため、シャッターを締め切って暖機することが納車前から決定事項だった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48339294/">2025-03-29</a>]</span>。</p>
+<p>ノズル以外は、F355用に作った既存システムを繋ぎ換えて共用する。2台同時暖機はない。</p>
+<h3>ノズルの設計と製作</h3>
+<p>寸法は前オーナーに確認済みだった。マフラー出口中心間距離27cm、地面からの距離27cmである。</p>
+<p>材料は100mmダクトパイプ継手2種、T字のチーズと45°曲げである。出口中心27cm幅になるよう45°ダクトを並べ、両方を22.5°カットした。ダクト直径98mm、40.6mmの差を付けて斜め切りすると22.5°になる。三角関数が役立った。</p>
+<p>継手は亜鉛メッキ鋼板で頑丈なため、グラインダーでカットした。接合は、アルミ板に切り込みを入れた専用固定部材を内側に当て、リベット留めする方式である。まず厚紙で試作し、接合可能を確認した。固定部材は0.5mm厚アルミ板である。</p>
+<p>溶接は道具も腕もない。リベットはアクセントにもなる。排ガスの熱がかかる所なので、金属で地道に製作した。</p>
+<p>リベットはオールアルミブラインドリベットφ2.4mmの最細である。多数箇所留めるので強度は問題ない。固定部材のアルミ板は長さ300mmで微妙に不足した。継手内径約96mm、楕円内周約310mmである。数mmのために大きな板を買うのは無駄として、繋ぎ目に別板を重ねた。リベットピッチが狭くなる箇所は、見えない下側にした <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48369310/">2025-04-13</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/52d5f44e88c2e043.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/52d5f44e88c2e043.jpg" loading="lazy" alt="リベット接合と塗装を終えたスピットファイア用ノズル"></a><figcaption>リベット接合と塗装を終えたスピットファイア用ノズル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48369310/">2025-04-13</a>）</figcaption></figure>
+<h3>フレーム完成</h3>
+<p>フレームはイレクターパイプ互換のNTYパイプである。本当はステンレスが欲しかったが、なくなっていたため黒パイプになった。F355用フレームと比較し、ステンレスの方が質感がいい。</p>
+<p>下枠、パイプ立ち上げ、枠、キャスター取付。中心高さ27cmを保持するためダンボールで足場を作り、斜め角度を合わせて固定した。ダクトホースを付けて完成した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48380313/">2025-04-19</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/a4c8ea2629c09684.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/a4c8ea2629c09684.jpg" loading="lazy" alt="キャスター付きフレームにノズルとダクトホースを取り付けた完成状態"></a><figcaption>キャスター付きフレームにノズルとダクトホースを取り付けた完成状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48380313/">2025-04-19</a>）</figcaption></figure>
+<p>この時点の見通しは「こちらにはModdore的なものは付けられないと思うので、片付けは手動になるでしょうね。ホースの差し替えも手動になるので、まあいいかな」だった。後に覆る判断である。</p>
+
+<h2 id="s4">4. 方式の選択 ― なぜ自走か、なぜディスクリートか</h2>
+<h3>Moddore方式を退けた理由</h3>
+<p>Moddore方式は、固定された壁際にリンク機構で引き寄せる方式である。スピットファイア側は後ろがシャッターで、向いていない。車が小さく駐車位置の自由度が高い。駐める可能性のある範囲をリンク機構でカバーすると、かなり大きくなる <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48678346/">2025-09-26</a>]</span>。</p>
+<h3>採用方式: 駆動輪を出し入れする自走</h3>
+<p>ノズルのキャスター付きフレームに駆動輪を付け、自走で下がる。出発前に手で自由に動かせる必要があるため、必要なときだけ駆動輪を接地させる。駆動輪が上がっている間は、手で自由に動かせる。</p>
+<p>動作は次の順である。(0)出発する。(1)車がいなくなったことを判定する。(2)駆動輪を下げる。(3)駆動輪回転で後ろに下がる。(4)シャッター（壁）に近づいたことを判定する。(5)回転を停止する。(6)駆動輪を上げる。</p>
+<p>Moddoreのようなホームポジション復帰ではない。邪魔にならない位置まで適当に下がる、というイメージである。</p>
+<figure><a href="https://minkara.pages.dev/images/c2eec0ca5c227eb4.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/c2eec0ca5c227eb4.jpg" loading="lazy" alt="構想スケッチ。黄色が駆動輪、紺がモーター、緑がリニアアクチュエーター"></a><figcaption>構想スケッチ。黄色が駆動輪、紺がモーター、緑がリニアアクチュエーター（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48678346/">2025-09-26</a>）</figcaption></figure>
+<h3>制御方式の選択</h3>
+<table>
+<tr><th>方式</th><th>評価と判断</th></tr>
+<tr><td>マイコン</td><td>王道。動作シーケンスをプログラムで記述するため、問題時の変更がしやすく、つぶしが効きそう。だが不採用</td></tr>
+<tr><td>PLC（シーケンサ）</td><td>さらに簡単に実現できる。だが格安品でもそれなりの値段で、産業用本格品はかなり高額。不採用</td></tr>
+<tr><td>ラズパイ</td><td>高い演算能力、カメラ、Linuxは宝の持ち腐れ。無駄に高級なOSと起動時間。I/Oボードも大変。不採用</td></tr>
+<tr><td>ディスクリート部品</td><td>採用。動作シーケンスが複雑でなく、条件判定も比較的シンプル。トランジスタと22kΩ抵抗が大量に余っている。圧倒的に安い</td></tr>
+</table>
+<p class="src">出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48702049/">2025-10-09</a></p>
+<p>基本形のNOTとNORを組み合わせ、論理演算を積み上げる。共通化と置換で素子数を減らすパズルである。DIYの目的は使うだけでなく、作り方を考える楽しみも含む。そのため、このやり方がちょうど良い。</p>
+<p>トランジスタ1個2円以下、ダイオード1個1円以下、高めのフォトカプラでも20円程度である。シーケンサーが安くなっても、この規模ではディスクリートが圧倒的に安い。仕事なら信頼性、保守性、速度が重要で、こんなやり方はしない。</p>
+<p>電子回路設計は、Moddoreで必要に迫られネットで勉強した付け焼き刃である。トランジスタのスイッチングだけを理解して、ゴリ押しするスタイルである。</p>
+
+<h2 id="s5">5. 機構設計</h2>
+<h3>駆動系の構成</h3>
+<p>駆動モーターは、Moddoreのリンク引き込みでも使った12V減速機付きモーターである。違いは、軸がギヤボックス両側から出ているタイプであること。タイヤはロボットDIY製作（模型）用を2つ使った <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48705749/">2025-10-11</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/b6e7119b427b5078.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/b6e7119b427b5078.jpg" loading="lazy" alt="減速機付きモーターの両側軸にタイヤを仮付けした状態"></a><figcaption>減速機付きモーターの両側軸にタイヤを仮付けした状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48705749/">2025-10-11</a>）</figcaption></figure>
+<p>上下機構は、15mmと12mmのアルミ角パイプと、アルミ製Lアングルである。リニアアクチュエーターの50mmストロークを考慮し、寸法は現物合わせで決めた。</p>
+<h3>荷重の確認</h3>
+<p>フレーム後側を持ち上げるのに必要な力は、約2.8〜2.9kgfだった。SA-GIRLの重量が数百g加わる程度である。リニアアクチュエーターは120N、すなわち12.2kgfで、4倍の余裕がある。床とフレーム間に挟んで持ち上がる実験でも問題なかった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48699163/">2025-10-07</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/aaf515af0d19e8ce.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/aaf515af0d19e8ce.jpg" loading="lazy" alt="フレーム後側を持ち上げるのに必要な力（約2.8〜2.9kgf）の測定"></a><figcaption>フレーム後側を持ち上げるのに必要な力（約2.8〜2.9kgf）の測定（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48699163/">2025-10-07</a>）</figcaption></figure>
+<h3>不整合への対処</h3>
+<ul>
+<li>タイヤ車軸穴4mmに対しモーター軸はM6ボルト。手で穴を拡げた。</li>
+<li>タイヤの六角ナット穴12mmに対しM6ナットは10mm。1mm厚塩ビ板を小さく切り出し、隙間に5枚まで嵌め込んだ。力は物理的な突き当たりで伝えるため、強度接着は不要である。</li>
+<li>アクチュエーター固定金具の穴4mmに対し、M3ハンドナッター外径は4.8mm。ステンレスと思われる金具が硬く、ドリル刃が立たない。丸棒ヤスリで地道に削り、4.8mmでピタッと入った <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48707876/">2025-10-12</a>]</span>。</li>
+</ul>
+<h3>マイクロスイッチ</h3>
+<p>タイヤの上げ止まりと下げ止まりを検知するマイクロスイッチが2つある。押圧金具は薄いアルミ板の板金で作った。切り出し、Z折り、カット、上側折り込み。セロテープ仮貼りで確認し、安定的に押せそうだった。</p>
+<p>取付板は作り直した。当初は2つのマイクロスイッチ間でフレームにねじ止めする予定だった。だが上の部材がねじに当たるため、外側で固定する方式に変更した。ヘミング折りで強度を確保した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48720743/">2025-10-19</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/63ed39061ddc44ff.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/63ed39061ddc44ff.jpg" loading="lazy" alt="フレームに仮固定した上下端検知用マイクロスイッチ"></a><figcaption>フレームに仮固定した上下端検知用マイクロスイッチ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48720743/">2025-10-19</a>）</figcaption></figure>
+
+<h2 id="s6">6. 電気・制御設計</h2>
+<h3>全体構成</h3>
+<p>基板レベルの半完成品の組み合わせである。Moddore製作の余り、Moddore自動化時に作った距離検知基板の流用、新規購入品。かなりの部分を「ありもの」で賄う。調停役として、新規設計の制御基板が必要だった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48702049/">2025-10-09</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/70f0a7d9c2de7ba0.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/70f0a7d9c2de7ba0.jpg" loading="lazy" alt="電気系の全体構成図（半完成基板と新規設計制御基板の組み合わせ）"></a><figcaption>電気系の全体構成図（半完成基板と新規設計制御基板の組み合わせ）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48702049/">2025-10-09</a>）</figcaption></figure>
+<p>距離測定は、Moddore自動化時に作ったPCBが4枚余っていたため流用可能だった。リレー、タイマー、ドライバー等は安価な基板レベル製品を活用した。</p>
+<h3>条件判定の複雑さ</h3>
+<p>条件のAND/ORで、想定より複雑化した。</p>
+<ul>
+<li>壁接近だけでなく、一定時間経過でも停止動作に入る</li>
+<li>車がいなくなっても、壁に近いときは動作を始めない</li>
+<li>車輪が下に着いていないと、動作を始めない</li>
+<li>一旦動かし始めた後でないと、停止動作を始めない</li>
+</ul>
+<p>KiCadでシミュレーションしながら設計した。車消失検知と壁接近検知の回路も入れて全体をシミュレーションし、思った通りに動いていると判断した。「たぶん」である。</p>
+<figure><a href="https://minkara.pages.dev/images/075e46488e7b44a0.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/075e46488e7b44a0.jpg" loading="lazy" alt="条件判定を組み込んだ制御回路の回路図"></a><figcaption>条件判定を組み込んだ制御回路の回路図（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48702049/">2025-10-09</a>）</figcaption></figure>
+<h3>ラッチングリレーと待機電流0</h3>
+<p>自作装置に極力電気を流しておきたくない。動作終了後に、AC100V側の根元電源を落とす。ラッチングリレーは、小電流パルスで大電流接点のON/OFFが切り替わり、保持されるリレーである。Normally Open側に100Vを通し、電源が落ちた後もOFFが続く。待機電流は0である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48699163/">2025-10-07</a>]</span>。</p>
+<p>電源ONは、12V系に一時的に物理スイッチで電気を流し、ラッチングリレーを一度ONにして初めて電源が入る方式である。</p>
+<h3>PCB発注</h3>
+<p>部品と配線量から、ユニバーサル基板では間違える気しかしない。Moddore自動化時と同様、プリント基板をオーダーした。人生2回目である。</p>
+<p>基板設計はKiCadで行った。コネクタを基板外周に配置する制約がある。赤は表配線、青は裏配線。12Vラインは裏側でなるべく一筆書きにし、裏を極力全面アースにした。実効効果は不明と自認している。基板サイズは90×60mmである。</p>
+<figure><a href="https://minkara.pages.dev/images/4d92a8f376492529.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/4d92a8f376492529.jpg" loading="lazy" alt="KiCadによる基板配置・配線（赤が表配線、青が裏配線）"></a><figcaption>KiCadによる基板配置・配線（赤が表配線、青が裏配線）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48713392/">2025-10-15</a>）</figcaption></figure>
+<p>発注先は前回実績のあるPCBgogo。基板製作費$5、送料$7、合計$12。労力を考えたら驚愕の安さで、プリント基板を作らない選択はない <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48713392/">2025-10-15</a>]</span>。</p>
+
+<h2 id="s7">7. 製作過程</h2>
+<h3>部品単体テスト</h3>
+<p>気になっていた3点をテストした。リニアアクチュエーター、双方向モータードライバー、ラッチングリレーである。</p>
+<figure><a href="https://minkara.pages.dev/images/cc258fec56cce32e.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/cc258fec56cce32e.jpg" loading="lazy" alt="単体テストした3点（右がリニアアクチュエーター、左上が双方向モータードライバー、左下がラッチングリレー）"></a><figcaption>単体テストした3点（右がリニアアクチュエーター、左上が双方向モータードライバー、左下がラッチングリレー）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48699163/">2025-10-07</a>）</figcaption></figure>
+<p>双方向モータードライバーは、指令端子K1/K2が正・逆方向ON、S1/S2がOFF。各端子をGNDに落として開始・停止を指示する。プルアップ抵抗で12Vに繋ぎ、スイッチONで0Vに落とす実回路想定のテストも問題なかった。</p>
+<p>ラッチングリレーは、信号線をGNDに落とすたびにON/OFFが切り替わるタイプである。モメンタリスイッチを押すたびに抵抗が極大と0で切り替わることを確認した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48699163/">2025-10-07</a>]</span>。</p>
+<h3>距離検知基板</h3>
+<p>壁接近検知部から着手した。Moddore自動化時に作った基板を流用し、その回路のサブセットで作れる。既存プリント基板の下部にだけ部品を実装し、ジャンパー1本で完成した。</p>
+<p>センサーはシャープ製距離センサーである。従来は秋月電子で買っていたが、アリエクでも安く売っていることに気付き、アリエクで購入した。動作テストで、障害物なしlow、ありhigh出力となり、想定通りだった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48730234/">2025-10-25</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/2eb4149aaf234919.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/2eb4149aaf234919.jpg" loading="lazy" alt="流用基板の下部に部品を実装して完成した壁接近検知用の距離検知基板"></a><figcaption>流用基板の下部に部品を実装して完成した壁接近検知用の距離検知基板（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48730234/">2025-10-25</a>）</figcaption></figure>
+<h3>ケース製作</h3>
+<p>大きなケースが必要なため、取っておいた今半のすき焼き肉の木箱を使った。距離センサー埋め込み穴を前後に開け、車との距離と壁との距離を測定する。スイッチ用四角穴、電源コネクタ穴、プッシュスイッチ穴、モーター等の接続コネクタ穴を開けた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48751778/">2025-11-06</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/a016104953c08db2.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/a016104953c08db2.jpg" loading="lazy" alt="木箱ケースの中に基板類をざっくり配置した状態"></a><figcaption>木箱ケースの中に基板類をざっくり配置した状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48751778/">2025-11-06</a>）</figcaption></figure>
+<p>蓋の固定は、15mm角棒のサイコロ木片を箱内側に貼り、ナットを埋め込んでボルト留めする方式である。M3鬼目ナットは近辺で売っていないため、通常ナット接着で代用した。蓋は軽いので大丈夫との判断である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48758117/">2025-11-09</a>]</span>。</p>
+<p>メイン制御基板は、背の低い抵抗から全実装した。周囲回路を繋がないと動かず、はんだミスと付け間違いの確認が簡単でないことに気付いた。</p>
+<figure><a href="https://minkara.pages.dev/images/c06ddf309baa84eb.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/c06ddf309baa84eb.jpg" loading="lazy" alt="全部品を実装したメイン制御基板"></a><figcaption>全部品を実装したメイン制御基板（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48751778/">2025-11-06</a>）</figcaption></figure>
+<h3>ハーネス製作</h3>
+<p>小コネクタのコンタクトをカシメ工具でカシメて、距離センサー接続コネクタを作った。距離計測基板と制御基板間のハーネス、平端子はんだ付けハーネス、直接ケーブルはんだ付け等。試しに動かせそうな程度まで完成した。設計図を見ながら作ったが、間違えていそうな気がしたため、じっくり進めることにした。</p>
+<figure><a href="https://minkara.pages.dev/images/d6d6bdfc1b8a7e4e.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/d6d6bdfc1b8a7e4e.jpg" loading="lazy" alt="ハーネス類で基板を接続し、試運転できる程度まで組み上げた電気系"></a><figcaption>ハーネス類で基板を接続し、試運転できる程度まで組み上げた電気系（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48758117/">2025-11-09</a>）</figcaption></figure>
+
+<h2 id="s8">8. 失敗と対処</h2>
+<p>電気系の失敗が連鎖した。順に書く。</p>
+<h3>失敗1: はんだとはんだごての老朽化</h3>
+<p>高校生時に買ったはんだが、40年を経て枯渇した。Moddoreで急激に消費したためである。買い置きのはんだに替えたが、溶け込みが悪く、トランジスタの狭い足を綺麗に付けられなかった。</p>
+<p>原因仮説は、はんだの融点が高いこと、40年以上使用の30Wはんだごての平衡温度が低いことである。従来のはんだの融点がさらに低かったため、使えていた。無理やり続けず、はんだごての買い替えを決定した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48730234/">2025-10-25</a>]</span>。</p>
+<h3>失敗2: ラッチングリレーの初期不良</h3>
+<p>電源が入らなかった。100V系で怪しいのはラッチングリレーのみで、単体確認するとスイッチングしなかった。トリガーをアースに落とすと動作音は聞こえるため、駆動回路は生きていて、青いリレー本体が死んでいると推定した。初期不良と判断した。予備がなく、買い直しが必要だった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48759709/">2025-11-10</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/c34cf6eb47a1f7a8.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/c34cf6eb47a1f7a8.jpg" loading="lazy" alt="スイッチングしないラッチングリレーの単体確認"></a><figcaption>スイッチングしないラッチングリレーの単体確認（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48759709/">2025-11-10</a>）</figcaption></figure>
+<p>なお単体テストでは正常だった。その後の変化かどうかは、記事に記載がない。</p>
+<p>入力側がおかしい別のリレーを保有しており、組み合わせて直すつもりだった。だがそのリレー素子の電圧規格は12V、今回のものは5Vと判明し、直せなくなった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48779569/">2025-11-22</a>]</span>。買い直した品は正常に動作した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48792336/">2025-11-29</a>]</span>。</p>
+<h3>失敗3: ハーネスの誤配線とトランジスタ破損</h3>
+<p>距離計測確認を始めたが、無反応だった。確認すると、前日作ったハーネスが思いっきり間違っていた。間違えてないと思っていたところに落とし穴がある。思い込みはだめである。</p>
+<figure><a href="https://minkara.pages.dev/images/dc45cf9a13254505.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/dc45cf9a13254505.jpg" loading="lazy" alt="思いっきり間違っていた自作ハーネス"></a><figcaption>思いっきり間違っていた自作ハーネス（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48759709/">2025-11-10</a>）</figcaption></figure>
+<p>ハーネス修正後、距離は測れるようになった。だが障害物が遠くへ行った後に出るはずの出力が出なかった。回路を順に追い、最終段トランジスタが正しく動いていないと特定した。原因仮説は、誤配線時に逆電位が掛かり破損したことである。5Vなら逆電位でも壊れないと思うが、このトランジスタだけ12V逆電位の直撃を受ける場所にあった。</p>
+<p>修理はトランジスタ交換である。全面GNDで熱が逃げ、GND1本のはんだが外せないため、足を曲げてジャンパーを飛ばして誤魔化した。思った通りの動きに復旧した。</p>
+<figure><a href="https://minkara.pages.dev/images/3cf88e89afd51ca3.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/3cf88e89afd51ca3.jpg" loading="lazy" alt="破損した最終段トランジスタを付け直した距離検知基板"></a><figcaption>破損した最終段トランジスタを付け直した距離検知基板（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48759709/">2025-11-10</a>）</figcaption></figure>
+<p>もう一方も最終段トランジスタ不良だった。ハーネスを全く同じに作ったため、同じに間違えた。作業中に距離センサーコネクタの線が切れる別問題も発生した。コネクタ付け直しとトランジスタ付け直しで、こちらも復旧した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48759709/">2025-11-10</a>]</span>。</p>
+<h3>失敗4: フォトカプラの電流不足</h3>
+<p>距離計測基板単体は動くが、出力連動で動くはずのデジタルタイマーが動かなかった。接続間違いでないことは何度も確認した。</p>
+<p>原因は、デジタルタイマー入力段の仕様だった。EL817フォトカプラと手前に2kΩのチップ抵抗がある。ハイインピーダンスで電位だけ見ていると思い込んでいたが、LEDを点灯させられる程度に電流を流さないとだめなI/Fだった。距離計測基板出力ON時、フォトカプラ内LEDに10k＋2k＝12kΩが接続され、電流不足でフォトカプラをONにできなかった。</p>
+<p>Moddoreも似た回路で動いているため、そちらがギリギリでたまたま動いていると推定した。</p>
+<p>対処は、トリガー入力手前にもう一段トランジスタを入れてスイッチングすることだった。基板に素子追加は不可のため、空中配線でトランジスタを仕込んだハーネスを製作した。熱収縮チューブで3本足を絶縁し、全体を被覆した。連動動作を確認した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48771565/">2025-11-17</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/bd02ca9e2844b0fd.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/bd02ca9e2844b0fd.jpg" loading="lazy" alt="デジタルタイマー基板に接続したハーネス（空中配線のトランジスタは熱収縮チューブで被覆）"></a><figcaption>デジタルタイマー基板に接続したハーネス（空中配線のトランジスタは熱収縮チューブで被覆）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48771565/">2025-11-17</a>）</figcaption></figure>
+<h3>失敗5: トランジスタの逆付け</h3>
+<p>マイクロスイッチ押下時にラッチングリレーへLowレベルパルスが出力されるはずの部分で、パルスが出なかった。接続間違いでないことを何度も確認し、制御基板内に問題と判断した。回路を追うと、向きを逆にはんだ付けしたトランジスタを発見した。はんだ付け時に慎重に確認したはずだった。</p>
+<p>修正し、他も再チェックして問題なかった。全配線接続でLowレベルパルス出力を確認した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48779569/">2025-11-22</a>]</span>。</p>
+<h3>失敗6: 意地悪テストで見つかった問題</h3>
+<p>標準的使い方では動きそうだったが、意地悪テストをすると問題があった。壁接近検知回路で、一旦壁に近付いた後に再び壁から離れると、リニアアクチュエーターをまた下げ始める挙動である。通常は起きないが、壁接近前に障害物が横切って検知され、その後なくなると発生し得る。本人が横切る場合等である。</p>
+<p>対処はラッチ回路の追加である。一旦壁接近を検知したら状態を保持し、二度と検知前に戻らないようにした。基板最終出力段のダイオードを外し、代わりにラッチ回路を入れた。追加回路は小ユニバーサル基板に作り、ホットボンドで2階建てに貼り付けた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48784259/">2025-11-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/fc20d3d8c0f3750b.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/fc20d3d8c0f3750b.jpg" loading="lazy" alt="小ユニバーサル基板のラッチ回路を2階建てに貼り付けた距離検知基板"></a><figcaption>小ユニバーサル基板のラッチ回路を2階建てに貼り付けた距離検知基板（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48784259/">2025-11-24</a>）</figcaption></figure>
+<h3>失敗7: 壁検知が動かない</h3>
+<p>制御箱が完成し、シーケンス動作確認をした。車消失検知、タイヤ下降、回転、時間経過で停止、タイヤ上昇、自ら電源OFF。必要なパスは一通り通っていた。だが壁接近検知で停止する別ロジックが動いていなかった。箱に組む前のテスター確認では動いていたため、原因不明だった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48820026/">2025-12-15</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/4a955d2d7879fcbd.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/4a955d2d7879fcbd.jpg" loading="lazy" alt="配線を終えた制御箱の内部"></a><figcaption>配線を終えた制御箱の内部（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48820026/">2025-12-15</a>）</figcaption></figure>
+<p>原因は、距離センサー出力電圧の比較回路が閾値を超えていなかったことだった。ポテンショメーターを回して調整すると動作した。いじった覚えがなかったが、記憶を辿ると、テスターだけで分圧抵抗をいじったのを忘れていた。やったことはドライバーで調整しただけだった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48828473/">2025-12-20</a>]</span>。</p>
+<h3>その他の失敗</h3>
+<table>
+<tr><th>失敗</th><th>原因と対処</th><th>出典</th></tr>
+<tr><td>アルミ部品の塗料がはじいてまだら</td><td>急いで下地処理を適当にやったため。#320耐水ペーパーで水研ぎし、足付けをしっかり行って再塗装</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48759709/">2025-11-10</a></td></tr>
+<tr><td>電源コードのコネクタ買い間違い</td><td>メガネ型コネクタの雄雌セットを買ってしまった。延長コードを切って付け替え</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48820026/">2025-12-15</a></td></tr>
+<tr><td>距離計測基板のダイオード不良化</td><td>無負荷では良いが他と繋ぐとおかしくなった。SA-GIRLでは不要なため導線で直結</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48771565/">2025-11-17</a></td></tr>
+</table>
+
+<h2 id="s9">9. 完成と動作確認</h2>
+<p>模擬確認では、手で車消失を模擬するとタイヤが下がって回り始めた。反対側に回り込んで手で壁接近を模擬すると、回転停止、タイヤ上昇、電源OFFとなった。タイマー時間経過でも停止した。</p>
+<figure><a href="https://minkara.pages.dev/images/5e1ecb2ade9eb2ed.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/5e1ecb2ade9eb2ed.jpg" loading="lazy" alt="駆動系を横向きにしてタイヤを浮かせたシーケンス動作確認"></a><figcaption>駆動系を横向きにしてタイヤを浮かせたシーケンス動作確認（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48820026/">2025-12-15</a>）</figcaption></figure>
+<p>実機組立では、アルミフレームに穴を開けナッターでナット4つを埋め込み、ノズルフレームに台座MDF板を取り付けてねじ留めした。制御箱は側面に取り付け、ケーブルを接続して組み立てが完成した。</p>
+<p>最終動作確認は、車の前後移動を手押しで行い、寒いのでシャッターを閉めて実施した。結果、ちゃんと後ろに下がった。前回不動でもう少しハマるかと思ったが、全体でもサクッと想定通り動作した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48828473/">2025-12-20</a>]</span>。</p>
+<p>製作開始から3ヶ月弱で完成した。今後のドライブでは、帰宅して車をしまう所作がスムーズになりそうだった。基本的には使わないが、何かあったとき用に手動上下も可能である。</p>
+<p>電気系がいろいろダメで進まない期間が長かったが、最後は急激に完成した。基幹パーツの半完成部品が安く手に入る世の中になったのが味噌である。アリエクで安く売られていなかったら、作ろうとは思わなかった。知識不足の自覚があっても、ゴリ押しで作ろうという気にさせてくれる。</p>
+
+<h2 id="s10">10. 改良</h2>
+<h3>エルボー車輪</h3>
+<p>完成で十分と言えば十分だったが、排気ダクトホースの動きが良くないため改良した。スピットファイア側ノズルからは約1.5mダクトホースが伸び、45°エルボーを取り付け、送風機から垂れるホースを斜め上から挿し込む。エルボーに両側の荷重が集中し、摩擦が大きく容易に動かなかった。手動でもSA-GIRLでも同じだった。</p>
+<p>対処は、45°エルボーに車輪を付けることだった。材料は用途不明で余っていた固定車輪と木工用補強金具である。金具を手で曲げて湾曲させ、両側に車輪をリベット留めした。柔らかいゴム製隙間埋めを貼り、タイラップで固定した。</p>
+<p>結果、エルボーはある程度一緒に下がるようになった。やややっつけ的作業だが、ひとまずいい。耐久性はないだろう <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/ebafa8826ae96389.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/ebafa8826ae96389.jpg" loading="lazy" alt="車輪で45°エルボーを支える改良（横から見た状態）"></a><figcaption>車輪で45°エルボーを支える改良（横から見た状態）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>）</figcaption></figure>
+<h3>マイクロスイッチカバー</h3>
+<p>上下端検知マイクロスイッチ周りが露出していた。引っ掛けて壊す懸念と、長期的に埃が入って動作不良になる懸念から、カバーを追加した。プラ系材料が手元になく、玄関用しめ飾りの台紙（厚紙）で製作した。墨付け、折り曲げ貼り付け、試着、厚紙重ね貼り補強、リブ追加、塗装。それなりに頑丈で、水濡れしない場所なので結構もつはずである。気が向いたら、追々プラ系で作り直してもいい <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48844164/">2025-12-29</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/3dac21e8053c96cb.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/3dac21e8053c96cb.jpg" loading="lazy" alt="厚紙で作って塗装し、マイクロスイッチ周りに嵌めたカバー"></a><figcaption>厚紙で作って塗装し、マイクロスイッチ周りに嵌めたカバー（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48844164/">2025-12-29</a>）</figcaption></figure>
+<h3>制御箱移設</h3>
+<p>上面スイッチを押しやすいよう箱を上に寄せて付けたが、取っ手が握りにくくなり、マフラーエンドに合わせる操作がやりにくかった。制御箱を下に下げて取り付け直した。電源コードが邪魔なため、メガネ型L字コネクタでコード向きを変更した。</p>
+<h3>エンブレム装飾</h3>
+<p>ホイールセンターキャップ用に作って失敗した金属3Dプリントエンブレムを、SA-GIRLの飾りに転用した。黒塗装し、1000番紙ヤスリで最上面を削り、金属光沢程度で終了した。制御箱横面ど真ん中に貼り付けた。まあまあいい感じだが、その面を見ることはほとんどない。</p>
+<figure><a href="https://minkara.pages.dev/images/5fd41baa83048f14.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/5fd41baa83048f14.jpg" loading="lazy" alt="制御箱の横面に貼り付けた金属3Dプリントのエンブレム"></a><figcaption>制御箱の横面に貼り付けた金属3Dプリントのエンブレム（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48844164/">2025-12-29</a>）</figcaption></figure>
+<h3>動作時間延長</h3>
+<p>しっかり下がるよう、動作時間を前回の2倍の80秒に変更した。これくらい下がれば、駐車時に邪魔になることは全くない。障害物で止まる様子も確認したが、実際には80秒動作で壁まで近付くことはなく、このモードになることはほぼない。結構苦労して作ったところだが、ちょっとやり過ぎだったかもしれない。</p>
+<p>2025年12月29日、改良も含め、SA-GIRLは年内に製作を完全に終えた。後は使うだけである。</p>
+
+<h2 id="s11">11. 評価と残課題</h2>
+<p>SA-GIRLは、Moddoreの経験が活きた製作である。電気周りの知恵が付いたため、今回はあまり失敗せず作りたい、という意図があった。実際には失敗が連鎖した。だがModdoreと違い、設計の根本を覆す失敗はなかった。電磁クラッチの滑りのような、方式そのものの破綻は起きなかった。</p>
+<p>失敗の主因は、部品初期不良、自らの誤配線と逆付けと調整忘れ、I/F電流仕様の思い込み、はんだとはんだごての老朽化、下地処理不足の塗装、寸法不整合である。いずれも、確認不足と思い込みに起因する。間違いはないと思っているところで失敗する、という自己観察が繰り返し現れる。</p>
+<p>設計思想は一貫している。適当に下がっていればよい。真っ直ぐ下がらなくてよい。壁検知は実運用ではほぼ作動せず、作り過ぎだった可能性がある。だが、意地悪テストで見つけた問題に対処し、ラッチ回路を追加した。使わない機能でも、正しく動くようにしておく姿勢である。</p>
+<p>残課題は小さい。カバーのプラ系作り直しは気が向いたら。エルボー車輪の耐久性はない見込み。マイクロスイッチ位置の上下調整の要否は、検討事項のまま実施記載がない。完成後の長期使用報告、故障、修理の記事は、タイトル走査の範囲では確認できなかった。</p>
+<p>メーカー技術者の矜持の持ち主だったら、許せないことだらけである。アリエクで謎に安く買える部材の集合体で、電気はよく分からんのに基礎知識だけで無理矢理ゴリ押ししている。それが本人の評価である。だが、動いている。帰宅時の所作はスムーズになった。それで十分である。</p>
+<h2 id="s12">12. 出典記事一覧</h2>
+<p>本書の素材とした記事25件（前史4件・中核21件）である。リンク先は公開アーカイブである。</p>
+<table>
+<tr><th>年月日</th><th>タイトル</th></tr>
+<tr><td>2025-03-29</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48339294/">スピティライフ助走開始</a></td></tr>
+<tr><td>2025-04-13</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48369310/">排気ガス排出ノズル製作</a></td></tr>
+<tr><td>2025-04-19</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48380313/">人気カフェは心地良く、排気ガス排出ノズルアタッチメントも完成</a></td></tr>
+<tr><td>2025-05-04</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48409331/">ノズルの先っぽのゴム化</a></td></tr>
+<tr><td>2025-09-26</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48678346/">邪魔対策</a></td></tr>
+<tr><td>2025-09-30</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48687090/">SA-GIRLとしよう</a></td></tr>
+<tr><td>2025-10-07</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48699163/">午前休の隙間時間で部品テスト</a></td></tr>
+<tr><td>2025-10-09</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48702049/">SA-GIRL制御基板の回路設計</a></td></tr>
+<tr><td>2025-10-11</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48705749/">駆動系の部材を作る</a></td></tr>
+<tr><td>2025-10-12</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48707876/">製作続き、ランチドライブも</a></td></tr>
+<tr><td>2025-10-15</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48713392/">人生2回目のプリント基板発注</a></td></tr>
+<tr><td>2025-10-19</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48720743/">駆動部メカ系、概ね完成</a></td></tr>
+<tr><td>2025-10-25</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48730234/">壁に近づいたことを検知する方</a></td></tr>
+<tr><td>2025-11-06</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48751778/">SA-GIRLもボチボチ製作中</a></td></tr>
+<tr><td>2025-11-09</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48758117/">ケースにハーネスに</a></td></tr>
+<tr><td>2025-11-10</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48759709/">今日はあれやこれやいろいろと</a></td></tr>
+<tr><td>2025-11-17</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48771565/">ごちゃごちゃの電気が動きました</a></td></tr>
+<tr><td>2025-11-22</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48779569/">よくある土曜日</a></td></tr>
+<tr><td>2025-11-24</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48784259/">サンフジに　川崎タンタン　再塗装　ラッチ回路も　動くなりけり</a></td></tr>
+<tr><td>2025-11-29</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48792336/">ラッチングリレーが動いたり、オイル足したり</a></td></tr>
+<tr><td>2025-12-05</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48802652/">箱に組み付け中</a></td></tr>
+<tr><td>2025-12-15</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48820026/">SA-GIRL動作確認‥‥おっ動いた!‥‥けど‥‥</a></td></tr>
+<tr><td>2025-12-20</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48828473/">ようやく下がりました!!</a></td></tr>
+<tr><td>2025-12-23</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">小改良</a></td></tr>
+<tr><td>2025-12-29</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48844164/">SA-GIRLの改良いくつか</a></td></tr>
+</table>
+<footer>本書は、みんカラブログ記事から抽出・再構成したものである。記事に書かれていない事項は推測で補っていない。型番・個別価格・総コスト等、記載のない事項はその旨を本文に明記した。</footer>
+</main>
+</body>
+</html>
