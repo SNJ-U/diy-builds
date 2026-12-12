@@ -13,11 +13,14 @@ h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid #555;padding-bottom:
 h2{font-size:1.25rem;margin-top:2.2rem}
 a{color:#0b5cad;text-decoration:none}
 a:hover{text-decoration:underline}
-.card{border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.3rem;margin:1rem 0;background:var(--soft)}
-.card h2{margin-top:0}
+.lead{font-size:1.04rem;color:#222}
+.meta{font-size:.88rem;color:var(--mut);margin:.2rem 0 .6rem}
+.card{border:1px solid var(--line);border-radius:8px;padding:1.15rem 1.35rem;margin:1.1rem 0;background:var(--soft)}
+.card h2{margin-top:0;font-size:1.2rem}
+.aside{border-left:4px solid #777;padding:.7rem 1rem;margin:1rem 0;background:#fafafa;font-size:.95em}
 table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93em}
-th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
-th{background:var(--soft)}
+th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}
+thead th,th{background:var(--soft)}
 footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
 @media(max-width:600px){body{font-size:15px}h1{font-size:1.4rem}}
 </style>
@@ -25,29 +28,36 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:v
 <body>
 <main>
 <h1>排気ガス排出ノズル自動化装置</h1>
-<p>ガレージ内でシャッターを閉め切って暖気運転をするために、マフラーエンドから排気ガスを直接吸い出して屋外へ排出するシステムがある。出発後に残るノズルを片付ける装置を、2台分作った。方式は正反対である。一つは腕で引き戻し、もう一つは自ら下がる。</p>
-<p>本サイトは、みんカラのブログ記事から内容を抽出し、製作物単位で構造化し直した文書である。単なる手順書ではない。なぜそうするのか、理由と動機と原理に踏み込み、失敗を網羅し、改良と修理まで記載した。</p>
+<p class="lead">シャッターを閉めたガレージで暖気運転を行うため、マフラーエンドから排気ガスを直接吸い出して屋外へ逃がすシステムがある。出発後に残るノズルを自動で片付ける装置として、2台を製作した。狙いは同じでもアプローチは正反対で、一方は壁際の定位置へ引き戻し、もう一方は自走して後ろへ下がる。</p>
+<p>本サイトは、みんカラのブログ記事を製作物単位で再構成した記録である。単なる手順書ではなく、なぜその方式を選んだのかという動機や原理、現場で起きた失敗、そして後日の修理・改良までを一本の流れとしてまとめている。</p>
 
 <div class="card">
 <h2><a href="moddore.html">Moddore ― 排気ガス排出ノズル自動戻し装置</a></h2>
-<p>対象車はフェラーリF355。パラレルリンク機構により、ノズルは向きを保ったまま面内を自由に動く。どこへ動かしても、モーター1個で壁際の定位置まで引き戻せる。構想2023年10月、完成2024年5月。車の有無を距離センサーで検知する自動化、接着剥がれとリンク捻じれによる故障と修理までを含む。素材記事100件。</p>
+<p class="meta">対象車: フェラーリF355 ／ 構想 2023年10月・完成 2024年5月（2026年9月に大修理） ／ 素材記事 100件</p>
+<p>パラレルリンク機構でノズルの向きを保ったまま面内を自由に動かせるようにし、どの位置からでもモーター1個で壁際の定位置へ引き戻す。距離センサーによる車有無検知の自動化から、接着剥がれやリンク捻じれによる故障・修理の顛末までを収録する。</p>
 </div>
 
 <div class="card">
 <h2><a href="sa-girl.html">SA-GIRL ― 自走式排気ガス排出ノズル自動後退装置</a></h2>
-<p>対象車はトライアンフ・スピットファイアMk3。キャスター付きフレームに駆動輪を付け、車の消失を検知して自走で後退する。制御はマイコンもPLCも使わず、トランジスタと抵抗のディスクリート回路である。2025年9月〜12月製作。素材記事25件。</p>
+<p class="meta">対象車: トライアンフ・スピットファイアMk3 ／ 製作 2025年9月〜12月 ／ 素材記事 25件</p>
+<p>キャスター付きノズルフレームに駆動輪を組み込み、車の消失を検知すると自走で後退する。マイコンやPLCを使わず、トランジスタと抵抗を中心とするディスクリート回路と半完成基板の組み合わせで、待機電流ゼロのシーケンスを実現した。</p>
 </div>
 
 <h2>二つの装置の比較</h2>
 <table>
-<tr><th></th><th>Moddore</th><th>SA-GIRL</th></tr>
-<tr><td>対象車</td><td>フェラーリF355</td><td>トライアンフ・スピットファイアMk3</td></tr>
-<tr><td>方式</td><td>固定されたリンク機構で壁際に引き寄せる</td><td>駆動輪を接地させ自走で後退する</td></tr>
-<tr><td>名前の意味</td><td>「戻れ」（命令形）</td><td>「下がる」（自動詞）</td></tr>
-<tr><td>位置決め</td><td>定位置へ正確に戻る</td><td>適当に下がる。不正確でよい</td></tr>
-<tr><td>制御</td><td>市販タイマー・リレー基板＋ディスクリート回路。後に距離検知基板を追加</td><td>ディスクリート回路を中心に、半完成基板と組み合わせ</td></tr>
-<tr><td>製作期間</td><td>約半年、約100時間</td><td>約3ヶ月弱</td></tr>
+<thead>
+<tr><th scope="col">比較項目</th><th scope="col">Moddore</th><th scope="col">SA-GIRL</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">対象車</th><td>フェラーリF355</td><td>トライアンフ・スピットファイアMk3</td></tr>
+<tr><th scope="row">方式</th><td>固定ベースからリンク機構で壁際に引き寄せる</td><td>駆動輪を接地させて自走で後退する</td></tr>
+<tr><th scope="row">名前の意味</th><td>「戻れ」（命令形）</td><td>「下がる」（自動詞）</td></tr>
+<tr><th scope="row">位置決め</th><td>定位置へ正確に戻す</td><td>適当に下がる。不正確でよい</td></tr>
+<tr><th scope="row">制御</th><td>市販タイマー・リレー基板＋ディスクリート回路（後に距離検知基板を追加）</td><td>ディスクリート回路を軸に、半完成基板・ラッチングリレーと組み合わせ</td></tr>
+<tr><th scope="row">製作期間</th><td>約半年・約100時間</td><td>約3ヶ月弱</td></tr>
+</tbody>
 </table>
+<div class="aside">読み分けの目安: 駐車位置の制約が厳しく定位置回収が向くF355側にはリンク式のModdoreを、駐車自由度が高く後方へ逃がしやすいスピットファイア側には自走式のSA-GIRLを充てた。</div>
 <p>共通するのは、ちょっとした面倒を消すための装置であること。市販品が存在しないこと。安い部材と半完成部品の組み合わせで、知識不足をゴリ押しで補って作ったことである。</p>
 <footer>各文書の出典は、みんカラ公開アーカイブのブログ記事である。記事に書かれていない事項は推測で補っていない。</footer>
 </main>
