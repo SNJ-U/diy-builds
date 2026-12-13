@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETCアンテナ台座 ― スピットファイアの灰皿穴に嵌める</title>
+<style>
+:root{--ink:#222;--mut:#666;--acc:#3d6b35;--line:#ddd;--bg:#fff;--soft:#f3f6f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+main{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:.6rem}
+h2{font-size:1.3rem;margin-top:2.6rem;border-left:5px solid var(--acc);padding-left:.6rem}
+h3{font-size:1.08rem;margin-top:1.8rem}
+p{margin:.8rem 0}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.src{font-size:.82em;color:var(--mut)}
+.src a{color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93em}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1rem 1.4rem}
+.toc ol{margin:.4rem 0;padding-left:1.4rem}
+.meta{font-size:.88rem;color:var(--mut)}
+.lead{font-size:1.05rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
+@media(max-width:600px){body{font-size:15px}h1{font-size:1.4rem}}
+figure{margin:1.2rem 0}
+figure a{display:block;cursor:zoom-in}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:.85em;color:var(--mut);margin-top:.4rem}
+.note-box{background:var(--soft);border-left:4px solid var(--acc);padding:.75rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.95em}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="index.html">← 製作記録トップへ戻る</a></p>
+<h1>ETCアンテナ台座 ― スピットファイアの灰皿穴に嵌める</h1>
+<p class="lead">トライアンフ・スピットファイアMk3に取り付けたETC車載器のアンテナを、ダッシュボード中央の灰皿を外した穴に嵌め込む台座で固定した記録である。MDF板で作ったVer.1と、3D CADで設計して3Dプリントサービスで製造したVer.2の二世代があり、今はVer.2をそのまま常用している。</p>
+<p>本書は、みんカラのブログ記事4件、整備手帳1件、パーツレビュー2件（2025年9月〜11月）を構造単位で再編した記録である。各事実には出典記事へのリンクを添えている。</p>
+<nav class="toc"><strong>目次</strong>
+<ol>
+<li><a href="#s1">概要</a></li>
+<li><a href="#s2">背景と制約 ― 付けるところがない</a></li>
+<li><a href="#s3">方式の選択 ― 灰皿の穴を使う</a></li>
+<li><a href="#s4">Ver.1 ― MDF板で作る</a></li>
+<li><a href="#s5">Ver.1の評価 ― 機能はよい、見た目が野暮ったい</a></li>
+<li><a href="#s6">Ver.2の設計 ― 3D CADで考え直す</a></li>
+<li><a href="#s7">Ver.2の製造 ― 素材と発注</a></li>
+<li><a href="#s8">失敗と手直し</a></li>
+<li><a href="#s9">完成とその後</a></li>
+<li><a href="#s10">評価と残課題</a></li>
+<li><a href="#s11">出典記事一覧</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 概要</h2>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>対象車</td><td>トライアンフ・スピットファイアMk3</td></tr>
+<tr><td>車載器</td><td>Panasonic CY-ET2620GD（ETC2.0）。F355に付けたものと同じ機種 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8378981/note.aspx">2025-09-20</a>]</span></td></tr>
+<tr><td>アンテナ</td><td>38.7×32.0×18.1mm、スピーカー内蔵。ダッシュボード設置時は貼り付け面が斜め前を向き、推奨角度20〜60° <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48667682/">2025-09-20</a>]</span></td></tr>
+<tr><td>方式</td><td>ダッシュボード中央の灰皿を外し、灰皿と同じように嵌め込む台座を自作。配線はダッシュボード下に隠す</td></tr>
+<tr><td>Ver.1</td><td>MDF板＋0.5mm厚アルミ板の嵌め込み抑え。つや消し黒。2025年9月製作、評価2/5</td></tr>
+<tr><td>Ver.2</td><td>FreeCAD設計、JLC3DP製造、ナイロン12（PA12-HP）粉末造形。2025年10月設計・11月設置、評価5/5。費用535円</td></tr>
+</table>
+<p>結論から言えば、これは「付ける場所がない車に、どう付けるか」の記録である。機能だけならVer.1で足りていた。作り直した理由は見た目である。野暮ったいものがダッシュボードの真ん中にあるのは、我慢がならない。</p>
+<figure><a href="https://minkara.pages.dev/images/526fb0cfa2ed36b1.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/526fb0cfa2ed36b1.jpg" loading="lazy" alt="Ver.2台座をダッシュボード中央に嵌め込んだ設置状態"></a><figcaption>Ver.2台座をダッシュボード中央に嵌め込んだ設置状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13685221/parts.aspx">2025-11-07</a>）</figcaption></figure>
+
+<h2 id="s2">2. 背景と制約 ― 付けるところがない</h2>
+<div class="note-box">本章の読みどころ: 現代の車ならフロントガラス上部に貼って終わる話が、1968年の車では成立しない理由を押さえる。</div>
+<p>ドイツから来たスピットファイアにはETCがなかった。高速を使うために取り付ける。車載器はF355と同じPanasonic CY-ET2620GDを選んだ。</p>
+<p>問題はアンテナの設置場所である。天井がなく、Aピラーに内張りもない。フロントガラス上部に貼れば配線を隠せない。ダッシュボードの天板は鉄板に合皮を貼ったもので、電波を遮断するから裏側に隠すこともできない。金属からは20mm離す必要がある <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48671593/">2025-09-22</a>]</span>。奥行きの小さいダッシュボードに、付属のプラスチックブラケットを直接貼るのも避けたい。</p>
+<figure><a href="https://minkara.pages.dev/images/dbeee49c0a76261a.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/dbeee49c0a76261a.jpg" loading="lazy" alt="スピットファイアのダッシュボード。中央に灰皿がある"></a><figcaption>スピットファイアのダッシュボード。中央に灰皿がある（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48667682/">2025-09-20</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/cef963321460adcd.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/cef963321460adcd.jpg" loading="lazy" alt="アンテナの製品図。38.7×32.0×18.1mm、付属のダッシュボードブラケット"></a><figcaption>アンテナの製品図。38.7×32.0×18.1mm、付属のダッシュボードブラケット（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48667682/">2025-09-20</a>）</figcaption></figure>
+
+<h2 id="s3">3. 方式の選択 ― 灰皿の穴を使う</h2>
+<p>着想は、ダッシュボード中央の使わない灰皿を外し、その穴に灰皿と同じように嵌め込む台座を作ることである。配線はダッシュボード下を通して隠せる。台座は配線をいじらず、下の穴からアンテナを抜いて取り外せる。作り直しが可能な構造であることが、後のVer.2への移行を容易にした。</p>
+<p>灰皿の寸法はノギスで測った。写真の読みで118.9mmと52.8mmである。本文に数値の記載はない。</p>
+<figure><a href="https://minkara.pages.dev/images/5f303eee30d1246b.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/5f303eee30d1246b.jpg" loading="lazy" alt="灰皿の寸法をノギスで測定。118.9mmの表示"></a><figcaption>灰皿の寸法をノギスで測定。118.9mmの表示（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48667682/">2025-09-20</a>）</figcaption></figure>
+
+<h2 id="s4">4. Ver.1 ― MDF板で作る</h2>
+<p>材料は、消火器台製作の余りのMDF板である。灰皿と同寸に切り出し、三角の壁と上面板を接着し、エポキシ接着剤にタルクを混ぜた自家製パテで谷を埋めて削り、成形した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48667682/">2025-09-20</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/e15824ee06dbe071.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/e15824ee06dbe071.jpg" loading="lazy" alt="MDF板のベースに三角の壁と上面板を貼り付けた台座"></a><figcaption>MDF板のベースに三角の壁と上面板を貼り付けた台座（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48667682/">2025-09-20</a>）</figcaption></figure>
+<p>嵌め込み部は工夫した。0.5mm厚のアルミ板を30mm幅に2枚切り出し、両端を折り曲げて裏側に接着し、灰皿形状のバネ様の抑えとした。試し嵌めで適度な抵抗を確認している。</p>
+<figure><a href="https://minkara.pages.dev/images/758c8cd2bbd7b6d3.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/758c8cd2bbd7b6d3.jpg" loading="lazy" alt="台座の裏面。アルミ板を丸く曲げた嵌め込み抑えを貼り付けた状態"></a><figcaption>台座の裏面。アルミ板を丸く曲げた嵌め込み抑えを貼り付けた状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48667682/">2025-09-20</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/b0a96d1571a6e98b.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/b0a96d1571a6e98b.jpg" loading="lazy" alt="塗装前の台座を車に試し嵌めした状態"></a><figcaption>塗装前の台座を車に試し嵌めした状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48667682/">2025-09-20</a>）</figcaption></figure>
+<p>本体側の配線も並行して行った。ヒューズボックスから電源が取れないため、カーステ裏でACCとバッテリー直を横取りした。助手席前の棚を外すのに苦労し、戻しはボルト・ナット固定で裏側のナット問題に大変苦労したという。棚は鉄板曲げと合皮、ハードボード製で、プラスチックは使われていない <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8378981/note.aspx">2025-09-20</a>]</span>。</p>
+<p>塗装はつや消し黒である。アルミ嵌め込み部をマスキングし、段ボール製の「台座の台座」で保持して、ガレージ前の土間コンで複数回塗り、丸一日乾燥させた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48671593/">2025-09-22</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/2181d601d36002c9.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/2181d601d36002c9.jpg" loading="lazy" alt="つや消し黒に塗装したVer.1台座"></a><figcaption>つや消し黒に塗装したVer.1台座（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48671593/">2025-09-22</a>）</figcaption></figure>
+<p>アンテナは強力両面テープで斜めに貼り付けた。角度は前方へ約50°である。配線を上から入れて助手席側へ通し、余長を束ねてダッシュ内に隠し、本体は運転席側ダッシュ下に設置した。近所の修理工場で約30分かけてセットアップを完了している。</p>
+<figure><a href="https://minkara.pages.dev/images/a1881b2aa66b8fe4.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/a1881b2aa66b8fe4.jpg" loading="lazy" alt="Ver.1設置後の室内。ダッシュボード中央に台座とアンテナが見える"></a><figcaption>Ver.1設置後の室内。ダッシュボード中央に台座とアンテナが見える（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48671593/">2025-09-22</a>）</figcaption></figure>
+
+<h2 id="s5">5. Ver.1の評価 ― 機能はよい、見た目が野暮ったい</h2>
+<p>配線はスッキリした。だが台座とアンテナはスッキリしなかった。厚いMDFでボテッとして、角度も高さも出っ張り、取ってつけた感がある。表面仕上げの粗も、近くでは目立つ。合皮素材を貼れれば良い、という感想が残っている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48671593/">2025-09-22</a>]</span>。</p>
+<p>パーツレビューの評価は2/5である。機能は問題ないが、見た目がイマイチで、約1ヶ月で作り直し交換した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13685202/parts.aspx">2025-11-07</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/472c74fe2d815fa3.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/472c74fe2d815fa3.jpg" loading="lazy" alt="Ver.1台座の設置状態。出っ張りが目立つ"></a><figcaption>Ver.1台座の設置状態。出っ張りが目立つ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48735576/">2025-10-28</a>）</figcaption></figure>
+<p>なお、Ver.1製作の時点でコメント欄で3Dプリンター導入を勧められ、「年に1回あるかないか、買わない。困ったら委託製作サービス」と返答している。これが後のVer.2への伏線になった。</p>
+
+<h2 id="s6">6. Ver.2の設計 ― 3D CADで考え直す</h2>
+<div class="note-box">本章の読みどころ: 角度を浅くする検討が行き詰まり、アンテナを90°回す発想で解ける過程を追う。</div>
+<p>1ヶ月使ったMDF台座がしっくりこないため、FreeCADで再設計した。日頃CADは触らない、という自己申告である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48735576/">2025-10-28</a>]</span>。</p>
+<p>現状の約50°を30°未満にする案は、ケーブルが台座に干渉し、スピーカーの露出も中途半端になるため却下した。灰皿の前後サイズが、アンテナの縦サイズに対して狭いのである。35°にして持ち上げる案も、現状と変わり映えせず却下した。</p>
+<p>解は、アンテナを90°回して横向きにすることだった。角度を浅くでき、出っ張りが減り、開口部もなくせる。ただしスピーカーがダッシュボード内を向いてしまう。そこで台座の両サイドに多数の穴を開け、下側の灰皿模し曲面板で音を反射して外へ出す設計にした。灰皿模しのバネ板が反射板になる、という気付きが横向き穴開けのきっかけだったという。</p>
+<figure><a href="https://minkara.pages.dev/images/82927b15cc8ef12c.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/82927b15cc8ef12c.jpg" loading="lazy" alt="CAD検討。アンテナを90°回して横向きにした案。黄色がアンテナ"></a><figcaption>CAD検討。アンテナを90°回して横向きにした案。黄色がアンテナ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48735576/">2025-10-28</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/110e4380bf358945.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/110e4380bf358945.jpg" loading="lazy" alt="両サイドに多数の穴を開け、音を出す横向き台座のCADモデル"></a><figcaption>両サイドに多数の穴を開け、音を出す横向き台座のCADモデル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48735576/">2025-10-28</a>）</figcaption></figure>
+<p>保持方法も変えた。両面テープを廃止し、パッチン（爪）で嵌め込む構造を筒状の内部に作り込んだ。厚みは勘で、強度は不明だったという。前面の斜面には、Inkscapeでトレースして手動修正したETCロゴのSVGを彫り込んだ。</p>
+<figure><a href="https://minkara.pages.dev/images/a1e8d6ed54128487.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/a1e8d6ed54128487.jpg" loading="lazy" alt="パッチン嵌め込み構造を作り込んだCADモデル"></a><figcaption>パッチン嵌め込み構造を作り込んだCADモデル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48735576/">2025-10-28</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/72b5ac4f35c1e63d.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/72b5ac4f35c1e63d.jpg" loading="lazy" alt="ETCロゴを前面斜面に彫り込んだCADモデル"></a><figcaption>ETCロゴを前面斜面に彫り込んだCADモデル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48735576/">2025-10-28</a>）</figcaption></figure>
+
+<h2 id="s7">7. Ver.2の製造 ― 素材と発注</h2>
+<p>製造はJLC3DPへ委託した。選定基準は安さと常用実績である。STEPファイルをアップロードするだけで注文でき、形状が細かすぎて作れないかもしれないという警告は、リスク許容でそのまま発注した。</p>
+<p>素材はナイロン12（PA12-HP Nylon）を選んだ。吸水性が低く、寸法精度が高く、温度変化や亀裂に強い。耐候性、耐紫外線もある。対抗のSLA LEDO 6060は紫外線に弱く、UVカットのないガラス越しに直射を受けるダッシュボードは屋外同等として不採用にした。粉末造形（MJF方式）のザラザラしたマット仕上げが、ダッシュボードに馴染むことも好都合だった。</p>
+<p>費用は、見積り$8.57に$9クーポンが適用されて製作費無料、送料・手数料込みで$3.5だった。パーツレビューでは購入価格535円と記載されている。</p>
+<figure><a href="https://minkara.pages.dev/images/d8dee1166826afac.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/d8dee1166826afac.jpg" loading="lazy" alt="届いたVer.2台座。ETCロゴの彫り込みが判読できる前面"></a><figcaption>届いたVer.2台座。ETCロゴの彫り込みが判読できる前面（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48745196/">2025-11-03</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/9688c606e9e496d6.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9688c606e9e496d6.jpg" loading="lazy" alt="Ver.2台座の裏側。灰皿模しの曲面が音の反射板になる"></a><figcaption>Ver.2台座の裏側。灰皿模しの曲面が音の反射板になる（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48745196/">2025-11-03</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/44a55f15233dfb7a.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/44a55f15233dfb7a.jpg" loading="lazy" alt="筒状内部のパッチン構造。射出成形では金型から抜けず作れない形"></a><figcaption>筒状内部のパッチン構造。射出成形では金型から抜けず作れない形（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48745196/">2025-11-03</a>）</figcaption></figure>
+<p>筒内の押さえとパッチンは、射出成形では金型から抜けず作れない。3Dプリントだからこその構造を意識した、という。</p>
+
+<h2 id="s8">8. 失敗と手直し</h2>
+<p>失敗は小さいが、記録しておく。MDF台座を外し、強力両面テープを剥がし、粘着残りをテープの粘着とパーツクリーナーで除去した。いざアンテナを挿し込もうとすると、パッチン先端の角に当たって入らない。抜き差しのクリアランス確認漏れである。両方の先端をヤスリで削って、挿入・嵌合に成功した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48745196/">2025-11-03</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/9e3ec46cf78c21de.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9e3ec46cf78c21de.jpg" loading="lazy" alt="アンテナを挿し込もうとしてパッチン先端に当たる様子"></a><figcaption>アンテナを挿し込もうとしてパッチン先端に当たる様子（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48745196/">2025-11-03</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/cd6762ba1083ba66.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/cd6762ba1083ba66.jpg" loading="lazy" alt="パッチン先端をヤスリで削ったところ"></a><figcaption>パッチン先端をヤスリで削ったところ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48745196/">2025-11-03</a>）</figcaption></figure>
+<p>アンテナ角のRの見誤りで、パッチンは少し緩くカタカタする。ただし落ちてくることはなさそうな程度には止まっている。パッチンの厚みはタイラップの固さをイメージした勘で、カチッとせずゆるゆるだという。</p>
+
+<h2 id="s9">9. 完成とその後</h2>
+<p>穴に嵌めて完成した。外観はスッキリし、マットな質感も周囲に馴染む。パーツレビューの評価は5/5である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13685221/parts.aspx">2025-11-07</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/414958b578c98225.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/414958b578c98225.jpg" loading="lazy" alt="穴に嵌め込み取り付けが完成したVer.2台座"></a><figcaption>穴に嵌め込み取り付けが完成したVer.2台座（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48745196/">2025-11-03</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/05e653161dc2fb38.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/05e653161dc2fb38.jpg" loading="lazy" alt="ガラス越しに見たVer.2台座。ETCロゴの彫り込みと両サイドの穴が見える"></a><figcaption>ガラス越しに見たVer.2台座。ETCロゴの彫り込みと両サイドの穴が見える（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48745196/">2025-11-03</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/b79f157cd6cb62e7.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/b79f157cd6cb62e7.jpg" loading="lazy" alt="Ver.1とVer.2の比較。手作りのVer.1に比べVer.2は薄い"></a><figcaption>Ver.1とVer.2の比較。手作りのVer.1に比べVer.2は薄い（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13685221/parts.aspx">2025-11-07</a>）</figcaption></figure>
+<p>音声ガイドが聞き取れるかは、2025年11月3日時点で未検証だった。その後の確認結果は、確認した記事内に記載がない。</p>
+<p>2026年10月の記事では、台座に使ったPA12-HP Nylonの熱変形温度175℃への言及と、表面粒状感を抑えたPA12S-HPとの質感比較写真がある <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>]</span> <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>]</span>。故障・交換・作り直しの記載は、確認した範囲でない。今もVer.2をそのまま常用している。</p>
+
+<h2 id="s10">10. 評価と残課題</h2>
+<p>この製作の本質は、灰皿という既存の穴を、配線を隠せて取り外し可能な取り付け点として転用したことにある。Ver.1で方式は成立し、Ver.2で形状と保持と音の出口まで詰めた。535円で、射出成形では作れない内部構造を持つ部品が手に入る。半完成部品と委託製造が安くなった世の中の、典型的な恩恵である。</p>
+<p>残課題は、パッチンの緩さと、音声ガイドの聞き取り確認である。どちらも実用上は問題になっていないようだが、記事の上では未解決のまま残っている。</p>
+<p>需要は「3個くらい」というのが本人の見立てである。</p>
+
+<h2 id="s11">11. 出典記事一覧</h2>
+<table>
+<tr><th>日付</th><th>記事</th></tr>
+<tr><td>2025-09-20</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48667682/">ETCアンテナをどこに付けようか‥‥</a></td></tr>
+<tr><td>2025-09-20</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8378981/note.aspx">ETC2.0車載器CY-ET2620GDの取り付け（整備手帳）</a></td></tr>
+<tr><td>2025-09-22</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48671593/">ETCアンテナはどうなった？</a></td></tr>
+<tr><td>2025-10-28</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48735576/">3D CADで台座を設計してみる</a></td></tr>
+<tr><td>2025-11-03</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48745196/">ETCアンテナの台座が野暮ったくなくなる</a></td></tr>
+<tr><td>2025-11-07</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13685202/parts.aspx">自作 ETCアンテナ台座 Ver.1（パーツレビュー）</a></td></tr>
+<tr><td>2025-11-07</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13685221/parts.aspx">自分で設計(3D CAD)、3Dプリントサービスで製造 ETCアンテナ台座 Ver.2（パーツレビュー）</a></td></tr>
+<tr><td>2026-10-19</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">1700円でワンオフ 〜3Dプリントの肉抜き節約術に激安配送〜（素材への言及）</a></td></tr>
+<tr><td>2026-10-24</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">コロ的ないい感じ（質感比較への言及）</a></td></tr>
+</table>
+<p class="meta"><a href="index.html">← 製作記録トップへ戻る</a></p>
+<footer>出典は、みんカラ公開アーカイブのブログ記事である。記事に書かれていない事項は推測で補っていない。</footer>
+</main>
+</body>
+</html>
