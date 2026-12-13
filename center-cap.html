@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ホイールセンターキャップ ― ないシールドエンブレムを金属3Dプリントで作る</title>
+<style>
+:root{--ink:#222;--mut:#666;--acc:#3d6b35;--line:#ddd;--bg:#fff;--soft:#f3f6f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+main{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:.6rem}
+h2{font-size:1.3rem;margin-top:2.6rem;border-left:5px solid var(--acc);padding-left:.6rem}
+h3{font-size:1.08rem;margin-top:1.8rem}
+p{margin:.8rem 0}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.src{font-size:.82em;color:var(--mut)}
+.src a{color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93em}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1rem 1.4rem}
+.toc ol{margin:.4rem 0;padding-left:1.4rem}
+.meta{font-size:.88rem;color:var(--mut)}
+.lead{font-size:1.05rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
+@media(max-width:600px){body{font-size:15px}h1{font-size:1.4rem}}
+figure{margin:1.2rem 0}
+figure a{display:block;cursor:zoom-in}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:.85em;color:var(--mut);margin-top:.4rem}
+.note-box{background:var(--soft);border-left:4px solid var(--acc);padding:.75rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.95em}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="index.html">← 製作記録トップへ戻る</a></p>
+<h1>ホイールセンターキャップ ― ないシールドエンブレムを金属3Dプリントで作る</h1>
+<p class="lead">トライアンフ・スピットファイアMk3のホイールセンターキャップに、シールドタイプのトライアンフ・エンブレムを配した記録である。そういうキャップは売られていないので、エンブレムだけをステンレス316Lの金属3Dプリントで作り、無地のブランクキャップに取り付けた。第一弾は焼結工程で変形して失敗し、モデリングし直した第二弾で完成した。</p>
+<p>本書は、みんカラのブログ3件、整備手帳2件、パーツレビュー1件（2025年12月〜2026年1月）を核心とし、前史と後日の言及3件を加えた計9件を構造単位で再編した記録である。各事実には出典記事へのリンクを添えている。</p>
+<nav class="toc"><strong>目次</strong>
+<ol>
+<li><a href="#s1">概要</a></li>
+<li><a href="#s2">背景と動機 ― つるんとしているのが寂しい</a></li>
+<li><a href="#s3">方式の選択 ― シールドタイプは売られていない</a></li>
+<li><a href="#s4">モデリング ― トレースして、書き直す</a></li>
+<li><a href="#s5">第一弾 ― 焼結で裏が真っ平らになる</a></li>
+<li><a href="#s6">失敗作の転用 ― SA-GIRLの飾りで仕上げテスト</a></li>
+<li><a href="#s7">モデリングし直し ― 面で貼らず、縁と柱で固定する</a></li>
+<li><a href="#s8">第二弾 ― 変形なし、仮組みして追加3個</a></li>
+<li><a href="#s9">仕上げ ― 緑に塗って、ツラだけ磨く</a></li>
+<li><a href="#s10">完成と評価</a></li>
+<li><a href="#s11">出典記事一覧</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 概要</h2>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>対象車</td><td>トライアンフ・スピットファイアMk3。ホイールはMinator製Miniliteレプリカ（8スポーク） <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13670999/parts.aspx">2025-10-26</a>]</span></td></tr>
+<tr><td>方式</td><td>無地のブランクセンターキャップに、自作の金属エンブレムを取り付ける</td></tr>
+<tr><td>エンブレム</td><td>シールドタイプのトライアンフ・エンブレム。FreeCADでモデリングし、JLC3DPへ委託。BJ法（Binder Jetting）、ステンレス316L <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584368/note.aspx">2025-12-28</a>]</span></td></tr>
+<tr><td>第一弾</td><td>2025年12月到着。裏を球面に凹ませたモデルが、焼結で裏は真っ平ら、表は中央が窪んで反った形になった。失敗</td></tr>
+<tr><td>第二弾</td><td>2026年1月到着。裏を概ね平面にし、縁全周の当て付け＋中央の柱で固定する構造に変更。変形なし。同じものを追加3個製作</td></tr>
+<tr><td>仕上げ</td><td>ボディ同色の緑に塗装し、最上面だけ600〜1500番とピカールで磨いてステンレス光沢を出す。黒シール材＋エポキシ接着剤で固定</td></tr>
+<tr><td>費用</td><td>総額9,235円。内訳はエンブレム製作7,403円、ブランクキャップ552円、塗料1,280円 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13792389/parts.aspx">2026-01-27</a>]</span></td></tr>
+<tr><td>評価</td><td>パーツレビュー5/5。難易度★★（中級）、作業時間は3Dプリント編12時間以上、仕上げ編6時間以内と記録されている</td></tr>
+</table>
+<p>結論から言えば、これは「売られていない意匠を、売られていない理由ごと引き受けて作る」記録である。失敗の原因はエンブレムの絵柄ではなく、焼結という工程に対して無理のある裏面形状だった。直したのは絵柄ではなく、力の受け方と、焼かれるときの置かれ方である。</p>
+<figure><a href="https://minkara.pages.dev/images/059c71f5ec041304.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/059c71f5ec041304.jpg" loading="lazy" alt="完成したセンターキャップ。緑地にステンレス光沢のシールドエンブレム"></a><figcaption>完成したセンターキャップ。緑地にステンレス光沢のシールドエンブレム（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13792389/parts.aspx">2026-01-27</a>）</figcaption></figure>
+
+<h2 id="s2">2. 背景と動機 ― つるんとしているのが寂しい</h2>
+<div class="note-box">本章の読みどころ: 機能部品ではなく装飾部品である。だからこそ「何もない」ことが問題になる。</div>
+<p>きっかけは二つある。一つは、金属3Dプリントを試してみたかったことである。機械的な機能部品を作ってみたいが、現時点で思いつく題材がなく、その前に装飾部品を作ってみることにした <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>]</span>。灰皿穴にETCアンテナ台座を3Dプリントで作ってから、金属3Dプリントも試したくなった流れが大きかった、とも後で振り返っている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13792389/parts.aspx">2026-01-27</a>]</span>。</p>
+<p>もう一つは、ホイールセンターキャップがつるんと何もないのが、前々から少し寂しかったことである。20代の頃のAlpina B6 2.7も、長年乗ったPorsche 996も、今のFerrari F355も、センターキャップにはメーカーエンブレムが配されている。30年以上見続けて、ここにエンブレムがあるのが自然だと刷り込まれた。外装にメッキパーツの多いスピットファイアでは、金属光沢のエンブレムが足元のアクセントにもなる <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584368/note.aspx">2025-12-28</a>]</span>。</p>
+<p>前史として、キャップ自体は2025年10月に交換済みだった。購入時から付いていたMinator製ホイールの右リア・センターキャップは塗装が割れており、触れた拍子に一部剥がれた。Minator専用キャップは円錐台形に出っ張るが、平らな方がスッキリするので、サイズの合う59mmの汎用品を探し、色合わせの不安からメッキ調を選んだ。4個セット529円、評価は5/5だった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13670999/parts.aspx">2025-10-26</a>]</span>。このメッキ調キャップが、後に「ツルンと何もないやつ」と呼ばれるものである。</p>
+<figure><a href="https://minkara.pages.dev/images/d8dda821a4677307.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/d8dda821a4677307.jpg" loading="lazy" alt="塗装が割れて剥がれた交換前のセンターキャップ"></a><figcaption>塗装が割れて剥がれた交換前のセンターキャップ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13670999/parts.aspx">2025-10-26</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/6843323e426e09eb.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/6843323e426e09eb.jpg" loading="lazy" alt="59mmメッキ調キャップを付けたホイール。何もない鏡面が映り込む"></a><figcaption>59mmメッキ調キャップを付けたホイール。何もない鏡面が映り込む（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13670999/parts.aspx">2025-10-26</a>）</figcaption></figure>
+
+<h2 id="s3">3. 方式の選択 ― シールドタイプは売られていない</h2>
+<p>トライアンフ用のホイールセンターキャップ自体は売られている。ただし月桂樹タイプである。月桂樹モチーフはスピットファイア1500の頃から使われ始めたのではないか、というのが本人の見立てで、より古いMk3に付けるのはイマイチに思う。何よりも、シールドタイプの方がデザインがカッコいい <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/06c2f8645364fbe1.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/06c2f8645364fbe1.jpg" loading="lazy" alt="市販されている月桂樹タイプのトライアンフ用センターキャップ"></a><figcaption>市販されている月桂樹タイプのトライアンフ用センターキャップ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>）</figcaption></figure>
+<p>シールドタイプのエンブレムは、縦縞のグリルをモチーフに伝統的な盾の形に落とし込んだもので、1950年代にデザインされたとされる。ボンネット先端やステアリング中央にも配されている意匠である。なお、バイクのトライアンフとは別会社で、エンブレムも別物である。車もバイクも作っていた昔のトライアンフから1936年にバイク部門が切り離され、それ以降は資本関係もない <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/c67d9aa716212f26.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/c67d9aa716212f26.jpg" loading="lazy" alt="ボンネット先端のシールドタイプ・エンブレム"></a><figcaption>ボンネット先端のシールドタイプ・エンブレム（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>）</figcaption></figure>
+<p>少し探した範囲では、シールドタイプのホイールセンターキャップは売られていない。ないなら作ってしまえ、である。作り方は、無地のブランクキャップを用意し、そこに金属製エンブレムを取り付ける方式にした。ちょうど良いサイズの円形金属エンブレムは見つからないので、エンブレム自体を金属3Dプリントの製造受託サービスで作る。本格的な金属3Dプリントは家庭ではできないため、工業用プリンターを持つ業者に依頼し、こちらはモデリングしてCADデータを送るだけである。プリントに必要な前処理は業者が行う <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584368/note.aspx">2025-12-28</a>]</span>。</p>
+<p>素材はステンレス316L、方式はBJ法（Binder Jetting）を選んだ。金属粉を液状バインダーで固めて形を作り、脆い立体を炉で焼いて最終形にする。アルミの3DプリントはJLC3DPになく、ステンレスの方が綺麗な光沢になるので好都合でもあった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>]</span>。この「後で焼く」という工程が、第一弾の失敗の舞台になる。</p>
+
+<h2 id="s4">4. モデリング ― トレースして、書き直す</h2>
+<div class="note-box">本章の読みどころ: 自動トレースで済ませず、線の間隔まで揃え直すところに、この製作の性格が出ている。</div>
+<p>エンブレムのデザインには揺らぎがあり、カチッと幾何図形として固まっていない。微妙に違う形がいくつもある中から、これがいいかなと思うものをベースにした <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>]</span>。</p>
+<p>まず、ネットで拾ったエンブレム画像を無償ソフトInkscapeでトレースし、輪郭のベクトル図形を作る。白黒・濃淡画像から境界線（BRep）を自動生成する機能を使い、右側の羽根については白黒エッジのところを出っ張らせたいので、そこだけ入れ替える別図形も作った <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584368/note.aspx">2025-12-28</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/f74f6b579c934ea7.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/f74f6b579c934ea7.jpg" loading="lazy" alt="エンブレム輪郭をトレースして生成した境界線の図"></a><figcaption>エンブレム輪郭をトレースして生成した境界線の図（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584368/note.aspx">2025-12-28</a>）</figcaption></figure>
+<p>ベクトル図形（.svg）をFreeCADにインポートすると、3D CAD上の2D図形（sketch）に変換できる。ただし自動生成されたBRepは、線と線の間隔が均一でなく、連続した部位の曲率変化も滑らかでない。全ての線がベジェ曲線だった。</p>
+<figure><a href="https://minkara.pages.dev/images/968e6416e0af9007.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/968e6416e0af9007.jpg" loading="lazy" alt="FreeCADに取り込んだ自動生成BRep。線間隔が不均一"></a><figcaption>FreeCADに取り込んだ自動生成BRep。線間隔が不均一（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584368/note.aspx">2025-12-28</a>）</figcaption></figure>
+<p>そのままでも誤差として問題にならないレベルかもしれない。だが幅が不均一なまま製造するのは気持ち悪いので、sketchを書き直した。図形を直線と楕円弧のみで描き直し、線と線の間隔が同じになるよう値を入力し直し、途切れ途切れの曲線部は同一の楕円から切り取った楕円弧にした。</p>
+<figure><a href="https://minkara.pages.dev/images/929a3b6d4b22835e.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/929a3b6d4b22835e.jpg" loading="lazy" alt="直線と楕円弧で書き直したsketchから作ったCADモデル"></a><figcaption>直線と楕円弧で書き直したsketchから作ったCADモデル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584368/note.aspx">2025-12-28</a>）</figcaption></figure>
+<p>sketchを直交方向に押し出して厚みのある立体にし、ブランクキャップに貼り付けるためのベース板の上に配置する。エンブレムの高い出っ張りは平面ツライチにして、磨く後加工がしやすいようにした。貼り付け先のキャップ表面が球面状に膨らんでいるので、それにフィットさせるため、ベース板の裏側を球面に凹ませたモデルにした <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>]</span>。面と面をぴったり合わせて貼る、という素直な設計である。この素直さが、焼結工程とは相性が悪かった。</p>
+<figure><a href="https://minkara.pages.dev/images/95207b6df6f7acaa.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/95207b6df6f7acaa.jpg" loading="lazy" alt="第一弾モデルを横から見た図。裏側が球面に凹んでいる"></a><figcaption>第一弾モデルを横から見た図。裏側が球面に凹んでいる（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>）</figcaption></figure>
+
+<h2 id="s5">5. 第一弾 ― 焼結で裏が真っ平らになる</h2>
+<p>JLC3DPにデータ入稿し、まずは試しに1個だけ作った。2025年12月21日に届いたエンブレムは、ほぼ思った通りにできていた。表面がザラザラなのは想定通りで、金属粉を使うBJ法の名残りである。</p>
+<figure><a href="https://minkara.pages.dev/images/e1fefd1e3325ba71.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/e1fefd1e3325ba71.jpg" loading="lazy" alt="届いた第一弾エンブレムを手に持ったところ"></a><figcaption>届いた第一弾エンブレムを手に持ったところ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>）</figcaption></figure>
+<p>想定外だったのは裏面である。球面に凹ませたはずが、真っ平らになっていた。裏面には年輪状の跡がクッキリ残っているので、金属粉を固める段階では窪んだ球面を形成していたはずである。それなのに、定規を当てると隙間がまったくないと思えるレベルで平らになっていた。</p>
+<figure><a href="https://minkara.pages.dev/images/52fe060ae286e343.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/52fe060ae286e343.jpg" loading="lazy" alt="第一弾の裏面に定規を当てたところ。隙間なく平ら"></a><figcaption>第一弾の裏面に定規を当てたところ。隙間なく平ら（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>）</figcaption></figure>
+<p>反対側の表は、真ん中が窪んで反っていた。平らな当て木を使って最も出っ張った面を磨く計画だったが、これではできない。紙ヤスリを当て木なしで指で当てて少し磨いてみると、削るのは難しいが、ちゃんと磨けばステンレス光沢のいい感じの仕上がりになりそうなことは分かった。</p>
+<figure><a href="https://minkara.pages.dev/images/10cfdd2d531a9f28.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/10cfdd2d531a9f28.jpg" loading="lazy" alt="第一弾を横から見たところ。表の中央が窪んで反っている"></a><figcaption>第一弾を横から見たところ。表の中央が窪んで反っている（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>）</figcaption></figure>
+<p>原因は、本人の推測としてこう記録されている。BJ法では、バインダーで固めた脆い立体を炉で焼く焼結工程があり、最大20%も収縮しながら金属粉同士が強固に結合する。その過程で、裏側の球面を下にして平板の上に置かれ、平板に倣うように変形したのではないか。確定した原因として書かれているわけではない。収縮自体は事前にシミュレーションして、焼結後にちょうどいいサイズになるようモデルを加工するそうで、精度も強度も素晴らしい製法だという。失敗したのは、底面が球面状に凹んでいるという形状がトリッキーだったのかもしれない、という振り返りである <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>]</span>。</p>
+<p>センターキャップに仮留めしてみると見た目は良さそうだが、裏面を密着させられないので、ちゃんとした固定は無理だと判断した。ホイールキャップからエンブレムが脱落するようなことは起こしてはならない。なお、レーザーで直接金属粉を溶解するSLM方式ならこんな変形はしないのか、という問いは記事に残されたままで、検証はされていない。</p>
+<figure><a href="https://minkara.pages.dev/images/282d5c8995878cfe.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/282d5c8995878cfe.jpg" loading="lazy" alt="第一弾エンブレムをホイールに仮留めしたところ"></a><figcaption>第一弾エンブレムをホイールに仮留めしたところ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">2025-12-21</a>）</figcaption></figure>
+
+<h2 id="s6">6. 失敗作の転用 ― SA-GIRLの飾りで仕上げテスト</h2>
+<p>失敗した1個目は、もったいないので捨てなかった。2025年12月29日、センターキャップの作り直しがまだ進行中の段階で、SA-GIRLの制御箱の飾りにすることにし、作り直し中のセンターキャップでやりたい仕上げのテストを兼ねた。黒に塗装し、1000番の紙ヤスリでエンブレムの最上面を削り、ピカールで磨く。真ん中が窪んでいるので削るのは難しく、鏡面は早々にあきらめて金属光沢程度で止めたが、塗装してから出っ張り面を磨くと良さそうだという感触は得られた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48844164/">2025-12-29</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/f7880ac3dd46966a.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/f7880ac3dd46966a.jpg" loading="lazy" alt="黒塗装して最上面を磨いた失敗作エンブレム"></a><figcaption>黒塗装して最上面を磨いた失敗作エンブレム（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48844164/">2025-12-29</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/959bc82c9d29f428.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/959bc82c9d29f428.jpg" loading="lazy" alt="SA-GIRLの制御箱側面に貼り付けた失敗作エンブレム"></a><figcaption>SA-GIRLの制御箱側面に貼り付けた失敗作エンブレム（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48844164/">2025-12-29</a>）</figcaption></figure>
+<p>制御箱のその面を見ることはほとんどないので、目に入る機会は少ない。それでも、失敗作が仕上げ方法の予行演習になり、置き場所も得た。第一弾は無駄にはならなかった。</p>
+
+<h2 id="s7">7. モデリングし直し ― 面で貼らず、縁と柱で固定する</h2>
+<div class="note-box">本章の読みどころ: 直し方は二重である。固定の仕方を変えることと、焼結時にどう置かれるかを設計に織り込むこと。</div>
+<p>第二弾では、裏面を球面にするのをやめた。概ね平面で、周辺だけ円弧の回転体にし、真ん中に柱を立てた。ベース板は均一な厚さにした。表側は第一弾とほとんど変わらないが、周囲のなだらかに丸める部分の曲率半径を少し大きくし、エンブレムぎりぎりまでのRにした <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48857337/">2026-01-03</a>]</span> <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584368/note.aspx">2025-12-28</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/52c98cf5191b51db.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/52c98cf5191b51db.jpg" loading="lazy" alt="断面の比較。左が第一弾、右が中央に柱を立てた修正後"></a><figcaption>断面の比較。左が第一弾、右が中央に柱を立てた修正後（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584368/note.aspx">2025-12-28</a>）</figcaption></figure>
+<p>固定方法も変えた。当初は面の形を合わせて面全体で貼り付ける考えだったが、エンブレムの周囲全周をブランクキャップに線状に当て付けて力を受ける構造にし、中心の柱で引き寄せて固定する。ブランク側の真ん中に穴を開け、柱を通して裏で接着すれば、脱落防止になる。</p>
+<figure><a href="https://minkara.pages.dev/images/5ec6f3832d7d07f9.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/5ec6f3832d7d07f9.jpg" loading="lazy" alt="第二弾モデルの裏側。概ね平面で、中央に固定用の柱"></a><figcaption>第二弾モデルの裏側。概ね平面で、中央に固定用の柱（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48857337/">2026-01-03</a>）</figcaption></figure>
+<p>焼結時の狙いも織り込んだ。裏面の平面部分が接する何らかの土台の上に置かれて焼かれることを期待する形状である。真ん中に出っ張った柱があるため、そのまま平板の上に置くこともできない。球面に合う汎用土台はなさそうだが、平面ならあるだろう、という見込みだった。製造工程は想像するしかないが、結果として変形はなくなった。</p>
+<p>費用の面でも学びがあった。JLC3DPの料金は使った材料の量（Volume）に比例し、構造の複雑さは関係しない。柱があって複雑な修正後の方が、板の厚みで体積の大きい修正前より安かった。送料を抜いた製造費で、修正前$13.79、修正後$11.60である。「3Dプリントする上では、如何に体積を小さく作るのかが重要である」というのが結論だった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584368/note.aspx">2025-12-28</a>]</span>。</p>
+
+<h2 id="s8">8. 第二弾 ― 変形なし、仮組みして追加3個</h2>
+<p>2026年1月3日、第二弾が届いた。裏は設計通りに凹んでいて、第一弾と違って表面が窪んで反っていることもなかった。平面が出ているので磨きやすそうである。裏面をよく見ると何かの跡が残っており、思った通り、この面で力を受けるように何かの土台の上に載せられて焼結されたのではないか、と推測している。「バッチリいい感じに仕上がった」という評価だった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48857337/">2026-01-03</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/ae0f0e16630b420d.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/ae0f0e16630b420d.jpg" loading="lazy" alt="第二弾エンブレムを手に持ったところ。表面の反りはない"></a><figcaption>第二弾エンブレムを手に持ったところ。表面の反りはない（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48857337/">2026-01-03</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/fc9fe23147230949.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/fc9fe23147230949.jpg" loading="lazy" alt="第二弾エンブレムの裏側。設計通りに凹み、中央に柱がある"></a><figcaption>第二弾エンブレムの裏側。設計通りに凹み、中央に柱がある（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48857337/">2026-01-03</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/736dc89e390f75e7.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/736dc89e390f75e7.jpg" loading="lazy" alt="第二弾の裏面拡大。中央の柱と、土台に載った跡らしきもの"></a><figcaption>第二弾の裏面拡大。中央の柱と、土台に載った跡らしきもの（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48857337/">2026-01-03</a>）</figcaption></figure>
+<p>黒いブランクキャップも用意していた。4個で547円、AliExpressである。マスキングテープを貼ってコンパスでセンターを出し、手で慎重に呼び穴を開け、柱と同じφ3mmの穴を開けた。柱を挿し込んで仮組みするとサイズもちょうど良く、穴を抜けてきた柱を接着すれば固定できそうだった。</p>
+<figure><a href="https://minkara.pages.dev/images/28eb7fa2ed130ac0.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/28eb7fa2ed130ac0.jpg" loading="lazy" alt="ブランクキャップに第二弾エンブレムを仮組みしたところ"></a><figcaption>ブランクキャップに第二弾エンブレムを仮組みしたところ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48857337/">2026-01-03</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/838ab7615e680b1e.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/838ab7615e680b1e.jpg" loading="lazy" alt="ブランクキャップ裏側。中央の穴を通ってきた柱"></a><figcaption>ブランクキャップ裏側。中央の穴を通ってきた柱（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48857337/">2026-01-03</a>）</figcaption></figure>
+<p>この形状で良さそうなので、同じものを追加で3個、リピート製作を依頼した。修正版の費用は1個目が14.6ドル、追加3個が30.59ドルで、いずれも送料込み、クーポン値引きありである。パーツレビューの内訳では、エンブレム製作7,403円（最初の1個$12.01＋送料$2.58、残り3個$28.35＋送料$2.24）と記録されている。失敗した第一弾の製造費は、この総額の内訳には入っていない。</p>
+
+<h2 id="s9">9. 仕上げ ― 緑に塗って、ツラだけ磨く</h2>
+<div class="note-box">本章の読みどころ: ザラザラの地を消すのではなく生かす。塗ってから一番上だけ磨くことで、色と金属光沢を両立させる。</div>
+<p>追加3個が届き、4個揃ったところで仕上げに入った。金属3Dプリントしたままの表面は粒状にザラザラしている。その地を生かしつつ、エンブレム最上面を磨いて金属光沢を出し、地の部分はボディと同じ緑に塗装する仕上げにした <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584379/note.aspx">2026-01-24</a>]</span>。</p>
+<p>塗装は、エンブレム裏の柱を段ボールに刺して固定し、土間コンの上にマスカーを敷いて行った。塗料はホームセンターで売っていた、屋外使用に耐えられそうな高耐久ラッカースプレーである。ステンレスへの塗装では通常ブラサフかミッチャクロンを吹いた方がよいが、表面が粒状に凸凹している上にサンドブラスト仕上げなので、塗料が食いつくのではないかと考え、下地剤なしで直接吹いた。捨て吹きから始め、薄く塗り重ねて、しっかり厚くなるまで塗った <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/25011b88433fbc3d.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/25011b88433fbc3d.jpg" loading="lazy" alt="段ボールに柱を刺して固定した4個のエンブレム。塗装準備"></a><figcaption>段ボールに柱を刺して固定した4個のエンブレム。塗装準備（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/efd9868b7529fd15.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/efd9868b7529fd15.jpg" loading="lazy" alt="使用した緑の高耐久ラッカースプレー"></a><figcaption>使用した緑の高耐久ラッカースプレー（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/001e99a5d596ba40.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/001e99a5d596ba40.jpg" loading="lazy" alt="緑を塗り重ねた4個のエンブレム"></a><figcaption>緑を塗り重ねた4個のエンブレム（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>）</figcaption></figure>
+<p>キャップはボディから離れた場所にあるので、色は大体合っていればいいと思っていた。ところが塗ったエンブレムをトランクに置いてみると、適当に買った塗料のわりにはかなり色が合っていた。偶然である。</p>
+<figure><a href="https://minkara.pages.dev/images/13765ba33d818554.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/13765ba33d818554.jpg" loading="lazy" alt="トランクに置いて色の合い具合を確認した塗装済みエンブレム"></a><figcaption>トランクに置いて色の合い具合を確認した塗装済みエンブレム（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>）</figcaption></figure>
+<p>塗装から6日後、磨きに入った。周囲をマスキングテープでガードし、一番上の面（ツラ）の塗装を剥がしつつ、600番、800番、1000番、1500番の順に削って磨く。完全な鏡面は目指さず、最後にピカールで少し磨いて、「少し使用された感のある磨かれた金属」程度に止めた。製造時から少し低いところや、細い線が途切れ途切れになっているところがあったため、削るのは程々にしておいた。手磨きは大変なので、光沢はこれくらいでやめた、とも書かれている。</p>
+<figure><a href="https://minkara.pages.dev/images/c1a02559be62588d.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/c1a02559be62588d.jpg" loading="lazy" alt="周囲をマスキングテープでガードした塗装済みエンブレム"></a><figcaption>周囲をマスキングテープでガードした塗装済みエンブレム（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/a5f1c032b208161c.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/a5f1c032b208161c.jpg" loading="lazy" alt="1000番まで削った4個のエンブレム。ツラに金属光沢が出てきた"></a><figcaption>1000番まで削った4個のエンブレム。ツラに金属光沢が出てきた（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/8d4d7743f46c1e5b.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/8d4d7743f46c1e5b.jpg" loading="lazy" alt="磨き仕上げを終えた4個のエンブレム"></a><figcaption>磨き仕上げを終えた4個のエンブレム（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>）</figcaption></figure>
+<p>固定は、ブランクキャップ周囲の溝に黒いシール材をヘラで入れ込み、エンブレムを嵌め込んで、はみ出たシール材をこそぎ取る。雨の日には乗らないが、水が入らないようにした。さらに、貫通させた中心の柱の根元にエポキシ接着剤を盛って、抜け止めにした。</p>
+<figure><a href="https://minkara.pages.dev/images/bdc271b80b6cd61b.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/bdc271b80b6cd61b.jpg" loading="lazy" alt="ブランクキャップの溝に黒いシール材を入れ込んだところ"></a><figcaption>ブランクキャップの溝に黒いシール材を入れ込んだところ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/022d5f050eaf3ba7.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/022d5f050eaf3ba7.jpg" loading="lazy" alt="キャップ裏側。中央の柱の根元にエポキシ接着剤を盛った抜け止め"></a><figcaption>キャップ裏側。中央の柱の根元にエポキシ接着剤を盛った抜け止め（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>）</figcaption></figure>
+
+<h2 id="s10">10. 完成と評価</h2>
+<p>接着剤が固まるのを待って、それまで付けていたメッキ調キャップを外し、新しいセンターキャップを嵌めた。評価は「そこそこうまくできた」。一方で、思ったより地味で目立たず、ボディ同色にしない方が良かったかもしれない、とも書かれている。青と白と金のオリジナル色のエンブレムの方が映えるかもしれないが、作るのは難しそうだ、という留保付きである <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/e98fa581afd0c8c5.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/e98fa581afd0c8c5.jpg" loading="lazy" alt="新しいセンターキャップを嵌めたホイール"></a><figcaption>新しいセンターキャップを嵌めたホイール（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">2026-01-24</a>）</figcaption></figure>
+<p>翌日、ランチドライブ先の駐車場で、真横から車を眺めた。日中の太陽の下で見たサイドショットは「いい感じ」だった。じっくり見ないと分からないようなカスタムだが、ナチュラルで嫌味がなく、さり気なくてよい。ボディ同色は地味過ぎたかとも思ったが、やはりこれで良い。ちょっとしたことだが気分も上がる <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48894995/">2026-01-25</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/8b55a883bf447d6d.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/8b55a883bf447d6d.jpg" loading="lazy" alt="翌日、太陽の下で見たサイドショット"></a><figcaption>翌日、太陽の下で見たサイドショット（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48894995/">2026-01-25</a>）</figcaption></figure>
+<p>パーツレビューの評価は5/5である。ぱっと見では分からない些細なカスタムだが、ナチュラルにうまくまとまり、足下に小さなアクセントができてサイドビューが少しスッキリした気がする。他の車にはない個性が少し出せた。ただし「アラがわかってしまうので、あまりに近くから凝視してはいけません」とも書かれている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13792389/parts.aspx">2026-01-27</a>]</span>。</p>
+<p>残課題として記録に残るのは、色の選択である。緑の補色である赤紫はどぎついので濃いめの黄色もよいかもしれない、カラーバリエーションを増やすより先々に気が向いたら塗り直しだろう、新たに作るならデザインも手直ししてオリジナルカラー（青白）にチャレンジするかもしれない。いずれもコメント返答での言及で、実行された記録は確認した範囲にない。</p>
+<p>この製作で得たものは、キャップそのものだけではない。焼結工程では置かれ方が形を決めること、料金は体積で決まること、自動トレースの不均一は自分で書き直せば消えること。金属3Dプリントの試作として始めた装飾部品が、次に機能部品を作るときの前提知識を一通り運んできた。結びの言葉はこうである。「メーカーエンブレムがホイールセンターキャップにあると、なんとなく落ち着きます」 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584379/note.aspx">2026-01-24</a>]</span>。</p>
+
+<h2 id="s11">11. 出典記事一覧</h2>
+<table>
+<tr><th>日付</th><th>記事</th></tr>
+<tr><td>2025-10-26</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13670999/parts.aspx">不明 59mmセンターキャップ（メッキ調）（パーツレビュー、前史）</a></td></tr>
+<tr><td>2025-12-21</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48830695/">う〜ん、第一弾は失敗</a></td></tr>
+<tr><td>2025-12-28</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584368/note.aspx">ステンレス製エンブレム付きホイールセンターキャップの製作 ～エンブレムの3Dプリント編～（整備手帳）</a></td></tr>
+<tr><td>2025-12-29</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48844164/">SA-GIRLの改良いくつか（失敗作の転用）</a></td></tr>
+<tr><td>2026-01-03</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48857337/">よーし、第二弾はいい感じ</a></td></tr>
+<tr><td>2026-01-24</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48893204/">ホイールセンターキャップ完成</a></td></tr>
+<tr><td>2026-01-24</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8584379/note.aspx">ステンレス製エンブレム付きホイールセンターキャップの製作 ～キャップへの仕上げ編～（整備手帳）</a></td></tr>
+<tr><td>2026-01-25</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48894995/">よだれ鶏とか（翌日の評価）</a></td></tr>
+<tr><td>2026-01-27</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13792389/parts.aspx">自作 トライアンフ エンブレム ホイールセンターキャップ（パーツレビュー）</a></td></tr>
+</table>
+<p class="meta"><a href="index.html">← 製作記録トップへ戻る</a></p>
+<footer>出典は、みんカラ公開アーカイブのブログ記事である。記事に書かれていない事項は推測で補っていない。</footer>
+</main>
+</body>
+</html>
