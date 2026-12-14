@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跳ね馬入りメッシュ球体シフトノブ ― F355用、ジオデシック・スフィアで作る</title>
+<style>
+:root{--ink:#222;--mut:#666;--acc:#8a6d00;--line:#ddd;--bg:#fff;--soft:#f7f5ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+main{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:.6rem}
+h2{font-size:1.3rem;margin-top:2.6rem;border-left:5px solid var(--acc);padding-left:.6rem}
+h3{font-size:1.08rem;margin-top:1.8rem}
+p{margin:.8rem 0}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.src{font-size:.82em;color:var(--mut)}
+.src a{color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93em}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1rem 1.4rem}
+.toc ol{margin:.4rem 0;padding-left:1.4rem}
+.meta{font-size:.88rem;color:var(--mut)}
+.lead{font-size:1.05rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
+@media(max-width:600px){body{font-size:15px}h1{font-size:1.4rem}}
+figure{margin:1.2rem 0}
+figure a{display:block;cursor:zoom-in}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:.85em;color:var(--mut);margin-top:.4rem}
+.note-box{background:var(--soft);border-left:4px solid var(--acc);padding:.75rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.95em}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="index.html">← 製作記録トップへ戻る</a></p>
+<h1>跳ね馬入りメッシュ球体シフトノブ ― F355用、ジオデシック・スフィアで作る</h1>
+<p class="lead">フェラーリF355用に、ジオデシック・スフィアを基にした穴開きメッシュ球体のシフトノブを作った記録である。スピットファイア用（<a href="spitfire-shift-knob.html">エンブレム付き球体シフトノブ</a>）がうまく作れたので、もう一台のMT車用にも作りたくなった。ただし同じ中空球体では味気ない。そこで網状の球体に跳ね馬を配置した。デザイン見直しで2個作り、完成してからネジピッチの思い込みに気付き、手直しして装着した。</p>
+<p>本書は、みんカラのブログ7件、整備手帳2件、パーツレビュー1件（2026年4月〜6月）を核心とし、関連1件と前史1件を加えた計12件を構造単位で再編した記録である。各事実には出典記事へのリンクを添えている。整備手帳の日付は設定された作業日で、実際の投稿時期とはずれている。その場合は本文で区別する。</p>
+<nav class="toc"><strong>目次</strong>
+<ol>
+<li><a href="#s1">概要</a></li>
+<li><a href="#s2">背景と動機 ― 第二弾、ただし同じものは作らない</a></li>
+<li><a href="#s3">方式の選択 ― ジオデシック・スフィアとBJ法</a></li>
+<li><a href="#s4">1個目のモデリングと製造 ― 三角メッシュ、跳ね馬6頭</a></li>
+<li><a href="#s5">デザイン見直し ― 2個目、六角・五角メッシュ、跳ね馬5頭</a></li>
+<li><a href="#s6">完成、そしてネジピッチ間違い</a></li>
+<li><a href="#s7">手直し ― 埋め戻して切り直す</a></li>
+<li><a href="#s8">装着と評価</a></li>
+<li><a href="#s9">スピットファイア用との比較</a></li>
+<li><a href="#s10">出典記事一覧</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 概要</h2>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>対象車</td><td>フェラーリF355</td></tr>
+<tr><td>純正ノブ</td><td>アルミ無垢の球体。直径は自作とほぼ同じ（設計47.0mm）。重量148g。2022年時点で傷と腐食、メッキ剥げがあった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/7158676/note.aspx">2022-12-18</a>]</span></td></tr>
+<tr><td>1個目</td><td>正二十面体の三角メッシュ（分割数n=2）、60°毎に跳ね馬6頭、長方形ベース板にシフトパターン。重量95g</td></tr>
+<tr><td>2個目</td><td>六角・五角メッシュ（n=3の面中心点を結んだ形）、72°毎に跳ね馬5頭、五角形ベース板。重量85g。こちらを常用に決定</td></tr>
+<tr><td>製造</td><td>FreeCADでモデリングし、JLC3DPへ委託。BJ法、ステンレス316L。製作費$20.17、送料手数料込み$23.31 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/8664336/note.aspx">2026-05-20</a>]</span></td></tr>
+<tr><td>ネジ</td><td>M10細目1.25mmピッチ。並目1.5mmと思い込んで作り、完成後に気付いて手直しした</td></tr>
+<tr><td>仕上げ</td><td>紙やすりと青棒で鏡面。墨入れは当初ネイル用ジェル、剥がれたためラッカーで補修</td></tr>
+<tr><td>費用</td><td>常用する馬5頭版1個分で約4,000円（3Dプリント約$23＋紙やすり数百円、労力除く）。2個分の総額は記載なし <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/13959031/parts.aspx">2026-06-03</a>]</span></td></tr>
+<tr><td>評価</td><td>パーツレビュー5/5。メッシュと馬の溝が滑り止めになり、軽量化でギアの感触が伝わりやすくなった気がする（留保付き）</td></tr>
+</table>
+<p>結論から言えば、これは「同じものをもう1個作るのではなく、作れる形の限界を試す」記録である。穴開きの網状球体は、切削でも鋳造でも簡単には作れない。3Dプリントだからこそ作れる形であり、しかも価格は複雑さではなく材料量で決まるため、穴を開けた方が安い。失敗はデザインの非対称性への不満、ネジピッチの思い込み、墨入れの硬化不良の3つで、作り直しと手直しで乗り切った。</p>
+<figure><a href="https://minkara.pages.dev/images/b3b89d09d74f96e8.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/b3b89d09d74f96e8.jpg" loading="lazy" alt="六角・五角メッシュ馬5頭版を装着。こちらを常用に決定"></a><figcaption>六角・五角メッシュ馬5頭版を装着。こちらを常用に決定（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49107203/">2026-05-24</a>）</figcaption></figure>
+
+<h2 id="s2">2. 背景と動機 ― 第二弾、ただし同じものは作らない</h2>
+<div class="note-box">本章の読みどころ: 動機は純正への不満ではなく、スピットファイア用がうまく作れたことである。だからこそ、同じものを作る理由がなかった。</div>
+<p>前史として、純正球体ノブは2022年12月の時点で傷だらけで、パターンと文字の彫りの周囲に腐食が進行し、メッキが剥げていた。ダイソーの青棒とフェルトディスク（合わせて330円）で磨いて「まあまあ綺麗」になったが、腐食部はガビガビで、メッキを剥がして磨いて再メッキしないと無理っぽい、と判断されている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/7158676/note.aspx">2022-12-18</a>]</span>。ただし、この腐食が2026年の自作の直接の動機として挙げられているかは、核心記事に記載がない。道具と経験の引き継ぎは確認できる。このとき買った青棒セットが、スピットファイア用で再使用され、その研磨台と手順がF355用に引き継がれた。</p>
+<figure><a href="https://minkara.pages.dev/images/9364e772e530c9b8.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9364e772e530c9b8.jpg" loading="lazy" alt="傷と腐食が目立つ純正球体ノブとシフトゲート"></a><figcaption>傷と腐食が目立つ純正球体ノブとシフトゲート（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/7158676/note.aspx">2022-12-18</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/8a7dfe3ab1cc3f9c.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/8a7dfe3ab1cc3f9c.jpg" loading="lazy" alt="ダイソーのフェルトディスクと青棒（仕上研磨剤）"></a><figcaption>ダイソーのフェルトディスクと青棒（仕上研磨剤）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/7158676/note.aspx">2022-12-18</a>）</figcaption></figure>
+<p>直接の動機は、スピットファイア用ステンレスノブが「思いの外、綺麗にうまく作れた」ことである。もう一台のMT車である355用にも作りたくなった。2026年4月1日のブログでは「シフトノブ第二弾」と表現されている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49010651/">2026-04-01</a>]</span>。</p>
+<p>ただし、同じ中空球体では「ちょっと味気ない」「面白みに欠ける」。そこでジオデシック・スフィアを基にしたメッシュ（穴開き）球体にし、装飾として跳ね馬を配置することにした。外形は、純正の球体ノブの握り心地がちょうどいいため、純正と同じ直径の球（47.0mm）を維持した。球体が良い理由はスピットファイア用で明言されている。どのポジションでも手触りが同じで、掌で包むように掴め、均等で制御の効いた力を伝えられる。</p>
+<p>商標のため売ることはできない、という認識もコメント返答で繰り返し明言されている。マニュアルフェラーリ乗りはオリジナル志向が強く、そんなに欲しがられないのではないか、という本人の推測も添えられている。</p>
+
+<h2 id="s3">3. 方式の選択 ― ジオデシック・スフィアとBJ法</h2>
+<p>ジオデシック・スフィアは、正二十面体の三角形分割を基にした球体である。緯度・経度分割では赤道付近が粗く極が密になるのに対し、正二十面体の分割は球面全体をほぼ均等に分割でき、「幾何的な均一性が大変に美しい」というのが選択理由である。モントリオール・バイオスフィア（1967年万博アメリカ館）は16分割らしい、という本人の数え方による推測も書かれている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49010651/">2026-04-01</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/64cc01d9b9d664cd.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/64cc01d9b9d664cd.jpg" loading="lazy" alt="分割数を変えたジオデシック・スフィアのモデル5種"></a><figcaption>分割数を変えたジオデシック・スフィアのモデル5種（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49010651/">2026-04-01</a>）</figcaption></figure>
+<p>CADでは、球から20面を削り出して正二十面体を作る方法で開始した。リンクが直線だと分割数が小さいときにカクカクするため、リンクを球面に沿わせた。モデリング方法を変えたが詳細は述べない、と明記されている。分割数n=4以上は繊細すぎ、作りたいものは「割と武骨」なのでn=3以下に絞った。くり抜く三角形の角を丸め、リンク断面も丸める案は「やりすぎ」で、触ったときに滑らかな球を感じる方を選んだ。最終的にn=2である。しっかり大きな穴がある方がデザインがはっきりする。n=1は穴が大き過ぎて、握ったときに球体に感じない恐れがあるため不採用だった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49014070/">2026-04-02</a>]</span>。</p>
+<p>製造方式はBJ法（Binder Jetting、粉末にバインダーを噴射してグリーン体を作り焼結する方式）を選んだ。スピットファイア用のSLM法とは逆の選択である。理由は2つある。一つは、ホイールセンターキャップで使ったBJ法の方が表面の粗さが若干少なかったこと。もう一つは、内部が丸見えになる構造のため、サポート材を残したくなかったこと。BJ法はバインダーのない所にも粉が充填されたまま造形されるため、サポート材が不要である。スピットファイア用では内部に針金状サポートが残り、雌ネジにも塞ぎができた。その経験がここに効いている。</p>
+<p>素材はステンレス316Lである。整備手帳には組成の説明まで書かれている。クロム18%、ニッケル12%、モリブデン2〜3%などで、Lは炭素0.030%以下。医療用サージカルステンレスで、手で頻繁に触るノブに適する、という見解である。純正はアルミ無垢で銀白色・白っぽい光沢、ステンレスは黒っぽい銀色で深みのある光沢だという。</p>
+
+<h2 id="s4">4. 1個目のモデリングと製造 ― 三角メッシュ、跳ね馬6頭</h2>
+<p>1個目は、正二十面体の1つの面（三角形）を底面基準とし、軸中心に120°対称の構造である。その60°毎に跳ね馬6頭を配置した。ブログタイトルの「Sei cavalli rampanti」は、6頭の跳ね馬という意味である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49014070/">2026-04-02</a>]</span>。</p>
+<p>跳ね馬は、ネットで見つけたフェラーリエンブレムの跳ね馬輪郭をトレースしてベクトル化した。スピットファイア用と同じく、2D図形から錐台を作り球面との論理積を取る方法で、球面に沿ったプレート状に埋め込む。たてがみ・尻尾の細部を繋ぐため、段差のある台座的構造も作り込んだ。馬の表面と球面に高さ差があると手に引っかかるため高さ差なしとし、代わりに馬の周囲輪郭を0.4mm彫り込んで溝を作った。溝用に馬の周囲を囲む外枠ベクターを作り、同じく球面投影した薄いプレートで球体を削り、馬モデルを追加する手順が詳述されている。スピットファイアはレバーが斜めのためエンブレムも斜め配置したが、355はレバーがほぼ垂直なので、馬も垂直姿勢のままである。</p>
+<figure><a href="https://minkara.pages.dev/images/fdce6dfac48e83fa.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/fdce6dfac48e83fa.jpg" loading="lazy" alt="トレースした跳ね馬の輪郭"></a><figcaption>トレースした跳ね馬の輪郭（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49014070/">2026-04-02</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/e8f3916ffe13f741.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/e8f3916ffe13f741.jpg" loading="lazy" alt="跳ね馬を錐台状に立体化し、球面へ投影する"></a><figcaption>跳ね馬を錐台状に立体化し、球面へ投影する（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49014070/">2026-04-02</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/6108fb5d3776bab1.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/6108fb5d3776bab1.jpg" loading="lazy" alt="60°毎に跳ね馬6頭を配置した1個目のモデル"></a><figcaption>60°毎に跳ね馬6頭を配置した1個目のモデル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49014070/">2026-04-02</a>）</figcaption></figure>
+<p>下部にはM10雌ネジを切ったナット構造を埋め込み、接合面積が小さく弱いのではないかという懸念から、120°毎にナット上部を球面に繋ぐ支えを追加した。上部には6速シフトパターン（Rは2速の横、左手前）を入れるが、穴開き球体のままでは彫り込めないため、長方形ベース板を配置した。後にこれが不満点になる。</p>
+<p>見積もり後のモデルレビューでは、焼結工程でクラック・変形が生じるかもしれない等3点の指摘を受けた。対策として薄肉化（全体3mm厚から上半球2mm、底部3mm、その間は2〜3mmで滑らかに接続）と内部構造の追加（対向する馬同士を繋ぐ横架材3本を中央でクロス、ナットからシフトパターンを支える柱6本）を行った。追加構造の体積は、薄肉化で減らした分より小さい。再レビューでも同じ指摘を受けたが、「JLC3DPもやったことがない形のためにビビっているだけなんじゃないか」という本人の判断で最終形とした。</p>
+<figure><a href="https://minkara.pages.dev/images/130fafa64e917fe9.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/130fafa64e917fe9.jpg" loading="lazy" alt="左は外観、右は内部の横架材と柱が見えるモデル"></a><figcaption>左は外観、右は内部の横架材と柱が見えるモデル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49014070/">2026-04-02</a>）</figcaption></figure>
+<p>結果は、歪み・クラックなし、馬の細部も十分、内部横架材・柱もきれいにできた。直径は設計通り47.0mmちょうどだった。雌ネジもきれいに形成され、「BJ法で作った方が仕上がりがいいんじゃないですかね」という評価である。焼結収縮は事前に予測・補正されていたのだろう、という本人の推測も添えられている。1個目の発注日・到着日の正確な日付は記載がなく、2026年4月2日のブログ時点で既に届いていた。</p>
+<figure><a href="https://minkara.pages.dev/images/53d73a4399cde99c.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/53d73a4399cde99c.jpg" loading="lazy" alt="BJ法で届いた1個目。シフトパターン面はマットな質感"></a><figcaption>BJ法で届いた1個目。シフトパターン面はマットな質感（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49014070/">2026-04-02</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/86fc33a5c0e74007.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/86fc33a5c0e74007.jpg" loading="lazy" alt="1個目の底面。雌ネジと三角メッシュ"></a><figcaption>1個目の底面。雌ネジと三角メッシュ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49014070/">2026-04-02</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/acd5253ebbbe45de.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/acd5253ebbbe45de.jpg" loading="lazy" alt="ノギスで測ると直径47.0mm、設計通り"></a><figcaption>ノギスで測ると直径47.0mm、設計通り（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49014070/">2026-04-02</a>）</figcaption></figure>
+<p>研磨は2026年4月11日、蕎麦ドライブから帰宅後に行った。まず雌ネジの加工である。モデル段階でネジ山を作り込んであるが、そのままではきつくてボルトが入らない。3Dプリント時の表面粗さ分だけ全体に太らせて作ってあるのだろう、という本人の推測である。手持ちセットのM10タップで切り直した。SLM製スピットファイア用はつぶれた山をさらう感覚で軽かったが、BJ製はこちらはかなりしっかりネジを切る感じだったという。この時点で、ピッチが違うことには気付いていない。</p>
+<p>研磨台はスピットファイア用と同じ、ドリルを木工用工作台に挟んだ即席台である。400→600→800→1000→1500番、青棒で鏡面にした。400番ペーパーが少なく早めに600番へ上げたため、凹凸が小さい割に時間がかかったという。石鹸で洗って完了。黒入れはまだだった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49030310/">2026-04-11</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/c423b3eab1396418.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/c423b3eab1396418.jpg" loading="lazy" alt="研磨台のドリルに付け、400番から削り始めた1個目"></a><figcaption>研磨台のドリルに付け、400番から削り始めた1個目（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49030310/">2026-04-11</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/fc09ea992790e930.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/fc09ea992790e930.jpg" loading="lazy" alt="研磨後の1個目を上から。墨入れはまだ"></a><figcaption>研磨後の1個目を上から。墨入れはまだ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49030310/">2026-04-11</a>）</figcaption></figure>
+
+<h2 id="s5">5. デザイン見直し ― 2個目、六角・五角メッシュ、跳ね馬5頭</h2>
+<div class="note-box">本章の読みどころ: 磨き上がってから気になり始めた非対称性が、作り直しの理由である。機能の失敗ではなく、見た目の統一感の問題だった。</div>
+<p>眺めるうちに、2つの不満点が気になり始めた。一つは、120°対称の構造に60°毎に馬を配置したため、メッシュ内での馬の配置が「頭が穴の真ん中」と「6本リンクの交点」の2通りになり、見た目が統一されていないこと。もう一つは、上面の長方形ベース板と網目パターンがバラバラで一体感がないことである。設計時は深く考えていなかったが、見れば見るほどイマイチに感じたという <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49052995/">2026-04-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/2c226ccdb1c1594c.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/2c226ccdb1c1594c.jpg" loading="lazy" alt="不満点だった上面の長方形ベース板と網目の不統一"></a><figcaption>不満点だった上面の長方形ベース板と網目の不統一（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49052995/">2026-04-24</a>）</figcaption></figure>
+<p>根本原因として、正二十面体の面を底面にした出発点が良くなかったと振り返り、頂点を底面中心にすれば72°対称になることに気付いた。さらに、三角形分割の辺を繋ぐ構造より、三角形の中心点を結んでできる六角形・五角形の組み合わせの方が「網感」が強調されるのではないかと考え、n=3の面中心点を結んだ形をベースにした。n=2で作るとサッカーボールと同じ形になる。</p>
+<p>2個目は72°毎に馬5頭で、馬は一回り大きくした。全ての馬と網の位置関係が同じである。上面は五角形ベース板で網構造と連続的・一体的になり、パターンは縦に少し詰めたため文字が縦方向に中心寄りになった。雌ネジのナットは同じものを埋め込んだ。この時点でピッチ間違いは引き継がれた。作り方も大きさも同じまま、デザイン違いをもう1個作った、と整備手帳に明記されている。2個目の内部構造・肉厚の詳細は記載がない。ただし後日、2個目の方が軽いのは下半分の肉厚を厚くするのをやめたのが大きいと思う、という本人の推測がある。</p>
+<figure><a href="https://minkara.pages.dev/images/b023e0bf720284a2.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/b023e0bf720284a2.jpg" loading="lazy" alt="新旧モデル正面比較。左が三角メッシュ、右が六角・五角メッシュで馬は一回り大きい"></a><figcaption>新旧モデル正面比較。左が三角メッシュ、右が六角・五角メッシュで馬は一回り大きい（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49052995/">2026-04-24</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/513010c27ffff7b7.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/513010c27ffff7b7.jpg" loading="lazy" alt="新旧モデル上面比較。右は五角形ベース板で網と一体感がある"></a><figcaption>新旧モデル上面比較。右は五角形ベース板で網と一体感がある（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49052995/">2026-04-24</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/e17809c2fef51e4c.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/e17809c2fef51e4c.jpg" loading="lazy" alt="届いた2個目の実物。六角・五角メッシュ、磨く前"></a><figcaption>届いた2個目の実物。六角・五角メッシュ、磨く前（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49052995/">2026-04-24</a>）</figcaption></figure>
+<p>コメント返答には、本当はメッシュ系の違うデザインもいくつか考えたが何個も作るのはお金がかかるので我慢した、最初の1個目は見切り発車で特にシフトパターン周りが練れていなかった、もう少し寝かせていれば1個目は作らずに済んだかもしれない、試作がもっと手軽だといい、装飾品なので気分で作り直した、と残っている。</p>
+<p>2個目は2026年4月24日に届き、4月26〜27日に研磨した。400→600→800→1000番、1500番がなく2000番、青棒である。水研ぎで熱を持たないようにしてもペーパーがすぐダメになり削れなくなる。硬いステンレスにはもっと強いペーパーがいいかもしれない、という感想も残っている。製作3つ目でも相変わらず大変だったという。研磨の性質については、ステンレスは硬過ぎて削れず失敗しようがない、必要なのは根気だけ、想像の10倍は削れない、とも書かれている。</p>
+<figure><a href="https://minkara.pages.dev/images/27f3b63d0b211a36.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/27f3b63d0b211a36.jpg" loading="lazy" alt="青棒まで仕上げた2個目"></a><figcaption>青棒まで仕上げた2個目（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49059212/">2026-04-27</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/07d00fa0601c539a.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/07d00fa0601c539a.jpg" loading="lazy" alt="磨き上がった新旧2個。左の旧デザインは非対称"></a><figcaption>磨き上がった新旧2個。左の旧デザインは非対称（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49059212/">2026-04-27</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/ce31931f6ccd81e0.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/ce31931f6ccd81e0.jpg" loading="lazy" alt="下側から見た新旧。三角メッシュと六角・五角メッシュの違い"></a><figcaption>下側から見た新旧。三角メッシュと六角・五角メッシュの違い（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49059212/">2026-04-27</a>）</figcaption></figure>
+
+<h2 id="s6">6. 完成、そしてネジピッチ間違い</h2>
+<p>2026年5月2日、妻がネイル用ジェル（紫外線硬化樹脂）で2個ともHパターンと数字に墨入れした。スピットファイア用と同じ方法である。はみ出すくらいしっかり入れ、はみ出しを拭き取り硬化させ、ピカールで磨き直し石鹸で洗って完成した。純正と3個並べて比較し、重量も測った。純正148g、1個目95g、2個目85gである。比重の大きいステンレスだが、中空なので軽い <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49068123/">2026-05-02</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/50a5d3b7f3325b00.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/50a5d3b7f3325b00.jpg" loading="lazy" alt="ネイル用ジェルで墨入れを終えた2個"></a><figcaption>ネイル用ジェルで墨入れを終えた2個（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49068123/">2026-05-02</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/9e62e00ed3e65948.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9e62e00ed3e65948.jpg" loading="lazy" alt="自作2個と真ん中の純正。大きさはほぼ同じ"></a><figcaption>自作2個と真ん中の純正。大きさはほぼ同じ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49068123/">2026-05-02</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/33c915eb7a2c45c7.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/33c915eb7a2c45c7.jpg" loading="lazy" alt="六角・五角メッシュ馬5頭版は85g"></a><figcaption>六角・五角メッシュ馬5頭版は85g（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49068123/">2026-05-02</a>）</figcaption></figure>
+<p>そして装着しようとして、入らなかった。M10並目1.5mmピッチと思い込んでモデリングし、タップも切っていた。実際はM10細目1.25mmピッチである。径を測ってもM10で、よく見て初めて気付いた。</p>
+<figure><a href="https://minkara.pages.dev/images/7b97353e64c11d50.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/7b97353e64c11d50.jpg" loading="lazy" alt="よく見ると細目1.25mmピッチだった雌ネジのアップ"></a><figcaption>よく見ると細目1.25mmピッチだった雌ネジのアップ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49068123/">2026-05-02</a>）</figcaption></figure>
+<p>自己分析も明記されている。スピットファイア用はインチネジだろうと測って5/16インチUNC（並目）を確認し、他はUNF細目だらけなのに並目で驚いたことが、M10並目だろうという思い込みを補強していた。測れば良かったと後悔している。測った方はうまくいき、測らなかった方は手直しになった。</p>
+<p>リカバリー案は6つ検討された。ヘリサートで再生する、M12に開け直して変換アダプター、丸穴にして雌ネジ圧入、エポキシ金属パテで埋め戻して切り直し、無視して1.25タップでそのまま切る、変換器を使う。各案の評価も詳しく残っている。ヘリサートが王道だが、付属ドリルではステンレス316Lに焼きが入って刃が立たず、ボール盤も持っていない。無視して切る案は、山同士がケンカしてグズグズになりそうで、AIによると316Lは粘るため手作業でタップが食い付いて動かなくなる恐れが非常に高い。変換器はレバーが長くなり根元がごちゃごちゃして不格好である。</p>
+<p>方針は、再製作費（製作費$20.17、送料手数料込み$23.31）より安く直すことを最低条件とし、作ったものを無駄にせず研磨の労力も惜しんで手直しを選んだ。考え方は、下穴が開いた状態にリセットし、何事もなかったようにM10-1.25を切ること。過剰加工を埋め戻して加工し直すのは木工でも機械加工でも普通のやり方で、既存の並目山が妙なガイドになるのを避ける狙いもある。</p>
+<p>なお、2026年5月10日のフェラーリランチミーティングには、付かないノブを持参した。取り付け済みと思っていた人もいて声をかけられ、中空構造の作り方と値段に驚かれたという。欲しいというメンバーもいたそうである <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49086098/">2026-05-11</a>]</span>。</p>
+
+<h2 id="s7">7. 手直し ― 埋め戻して切り直す</h2>
+<p>下穴寸法の検討から始まる。M10-1.5の下穴は8.5mm、M10-1.25は8.8mmである。細目は山の高さが低く内径が大きいため、谷を埋めるだけでなく8.8mmまで拡げることにした。先にエポキシを盛るか先に穴を拡げるか迷い、ネジ山のある所にドリルを真っ直ぐ入れるのは難しいため、まず8.8mmに拡げてから埋める方法を選んだ。芯がブレて欠損してもエポキシで埋め戻せる、という判断である。</p>
+<p>2026年5月16日、2個並行で手直しを開始した。φ8.8mmコバルトハイス鋼ドリルで穴を拡げる。ラスペネを切削油に、左手でノブを持ち右手でドリルを持ち、既存穴に倣ってゆっくり入れた。刃が既存山に呼び込まれて斜めに噛み、チャックが空転するなど何度もやり直し、奥まで山のてっぺんをさらった。内径は8.2mmから8.8mmになった。ドリル刃とM10-1.25タップはAliExpressで購入し、到着に時間がかかったという。</p>
+<p>埋め戻し材は、エポキシ接着剤にタルク（実際は余っていたベビーパウダー）を混ぜたものである。垂れずに角が立つパテ状に練り、気泡が残らないよう強めにしごいて充填し、丸1日硬化させた。タルクはモース硬度1で化学的に安定し、プラスチックに混ぜると剛性・耐熱性・寸法安定性が上がる。エポキシに混ぜても同じ効果があると思う、硬化後の加工性が良くなる、という見解である。ただし硬さには期待できず、タップのガイドになれば十分という位置付けだった。溶接で埋める方法は技能・道具がなく、メッシュが熱変形するかもしれず後加工も大変そうなため不採用。デブコンは次に使う当てがなく高いため不採用である。</p>
+<figure><a href="https://minkara.pages.dev/images/cd0f9dd2b6f012de.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/cd0f9dd2b6f012de.jpg" loading="lazy" alt="タルク入りエポキシでネジ山を埋め戻した雌ネジ"></a><figcaption>タルク入りエポキシでネジ山を埋め戻した雌ネジ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49107203/">2026-05-24</a>）</figcaption></figure>
+<p>2026年5月17日、余分なエポキシを8.8mmドリルでさらい、タップで切り直しを開始した。タップは素直に入り、タルク入りエポキシがガイド役として十分だったのではないか、という本人の推測である。ただし途中から固くなり、手が滑って保持できず、日射しで疲れていたこともあり保留した。万力も頑丈な作業台も持っておらず、鏡面加工したノブを挟み込みたくもなかったため、手持ちでやり切るしかなかった。</p>
+<p>2026年5月20日朝、在宅ワークの朝の時間に、3mm厚シリコンゴムシートを帯状に切り出してノブに巻き、さらに雑巾を巻いて保持し、2個ともM10-1.25に切り直し完了した。タップ形状の考察も残っている。買ったタップは中タップだと思い込んでいたが食いつき部が2〜3山で、中と上げの中間くらいだった。貫通穴だが球内部に横架材があり、ナット部と横架材のクリアランスは10.5mm。先タップには約14mm必要で使えない。スパイラルタップを選んだ理由は、刃が円周上にばらけて硬い既存山があっても真っ直ぐ入りやすいと思ったためで、効果があったかは分からない、と明記されている。</p>
+<figure><a href="https://minkara.pages.dev/images/9a1fc473af836f30.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9a1fc473af836f30.jpg" loading="lazy" alt="タップで雌ネジを切り直すところ"></a><figcaption>タップで雌ネジを切り直すところ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49107203/">2026-05-24</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/e2cfaa338f41e01c.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/e2cfaa338f41e01c.jpg" loading="lazy" alt="切り直した雌ネジ。光沢のない部分がエポキシの山"></a><figcaption>切り直した雌ネジ。光沢のない部分がエポキシの山（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49107203/">2026-05-24</a>）</figcaption></figure>
+<p>結果は、2個とも切り直し成功である。金属光沢のない部分がタルク入りエポキシで形成された山である。耐久性については、単なるステンレスの塊なので半永久的だと思う、エポキシ山は不正加工にならないようにするのが主目的で、取れてしまってもステンレスの山だけ残れば十分、という見解がコメント返答に残っている。手直しの必要コストは8.8mmドリル刃1,062円のみ（タップ732円は作り直す場合も必要なので除外）で、再製作費よりだいぶ安く済んだ。</p>
+<p>並行して、墨入れの剥がれも補修した。ネイルジェルの墨入れが装着前後で剥がれてきたのである。原因は硬化不良という本人の推測で、溝の中では横から光が回り込まず、厚めに入れたため黒色自体の遮光で奥まで紫外線が届かなかった。紫外線をたっぷり照射し直射日光にも晒したが、表面だけ固まり奥が固まらずペロンと捲れた。ネイルは平らな面に少し盛る使い方なので問題ないのだろう、という推測である。紫外線硬化樹脂の方がラッカーより強いと思って妻に手伝ってもらったが、落とし穴だった。</p>
+<figure><a href="https://minkara.pages.dev/images/de7dbd2d7d34cef3.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/de7dbd2d7d34cef3.jpg" loading="lazy" alt="墨入れが剥がれて薄くなった上面"></a><figcaption>墨入れが剥がれて薄くなった上面（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49107203/">2026-05-24</a>）</figcaption></figure>
+<p>補修は2026年5月23日頃に行った。剥がせる所を剥がし、ガスがほぼなくなったラッカースプレーをポリ袋に吹いて集め、爪楊枝をヘラ状に削って先を割ったもので溝に入れ込み、約8時間乾燥後にピカールで磨いて石鹸洗いした。シンナーは持っていないため、乾く前の拭き取りはしなかった。ラッカーでも溝の中なので簡単に落ちないだろう、という見解である。その後の耐久性は記載がない <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49107203/">2026-05-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/94b021ebeab13a9a.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/94b021ebeab13a9a.jpg" loading="lazy" alt="ラッカーで墨入れし直した上面"></a><figcaption>ラッカーで墨入れし直した上面（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49107203/">2026-05-24</a>）</figcaption></figure>
+
+<h2 id="s8">8. 装着と評価</h2>
+<p>2026年5月24日、純正、三角メッシュ馬6頭版、六角・五角メッシュ馬5頭版の順に付け替えて比較した。固定に問題はなかった。どちらも「いい感じ」で、メッシュが装飾過多かという懸念は杞憂だった。シフトゲートが切られた内装に合う。のっぺり純正より良い。六角・五角版は運転席から1頭の跳ね馬が真っ直ぐ見える。外から遠目ではサイズも外形も純正と同じで変わったとは分からず、近くで見て分かるさり気なさが良い。寄り道したが満足、という評価である。馬5頭版を常用に決定し、馬6頭版は仕舞っておくことにした。その後の行方は、確認した核心記事内に記載がない。</p>
+<figure><a href="https://minkara.pages.dev/images/899dbc288479e1bd.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/899dbc288479e1bd.jpg" loading="lazy" alt="車外から見た装着状態。遠目では純正と変わらない"></a><figcaption>車外から見た装着状態。遠目では純正と変わらない（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49107203/">2026-05-24</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/0c99f1bcd4c86fc5.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/0c99f1bcd4c86fc5.jpg" loading="lazy" alt="装着状態の正面アップ。シフトパターンと六角・五角メッシュ"></a><figcaption>装着状態の正面アップ。シフトパターンと六角・五角メッシュ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/13959031/parts.aspx">2026-06-03</a>）</figcaption></figure>
+<p>パーツレビューの評価は5/5である。掌を乗せた最初の感触は純正に近い。さらに握り込むとメッシュの穴や馬の輪郭・溝が滑り止めになり、グリップが効く。掌の中で滑らす操作をしていたため最初は引っ掛かりを感じたが、少し運転して慣れ、慣れれば力を入れやすいという <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/13959031/parts.aspx">2026-06-03</a>]</span>。</p>
+<p>重量148gから85gへの変化は、そんなには分からないという。ただし注意深く感じると、ギヤが変わる途上の感触が伝わりやすくなった気がする。3速シンクロが多少弱っていてグジュグジュした感触があるのが、少しはっきり分かるようになった気がする。ただし滑らなくなった影響もあり、重さだけの影響ではないかもしれない、という留保付きである。原理上は、重くして慣性で入れやすくし余計な情報をマスキングするノブの逆で、細かな感触が伝わりやすくなっているはず、という考察も添えられている。</p>
+<p>光沢も変わった。アルミからステンレスになり金属光沢が美しくなった。運転中はあまり見ないが、車載Android操作時などに思った以上に違いを感じ、周辺視野でも光沢の違いで目を向けて馬を見つける。そのうち慣れるだろうという推測である。バックに入れると、トップに周囲がよく映るという。</p>
+<p>残課題として明記されたものはない。墨入れラッカーの耐久性、エポキシ山の長期耐久性、夏場の熱さと冬場の冷たさ、馬6頭版の行方は、確認した核心記事内に記載がない。他のデザイン案も考えたが、ノブは何個もいらないので作らない、と明記されている。</p>
+
+<h2 id="s9">9. スピットファイア用との比較</h2>
+<p>スピットファイア用が先（2026年2月〜3月）で、F355用はその成功を受けての第二弾（2026年4月〜5月）である。ホイールセンターキャップ（BJ法）→スピットファイア用ノブ（SLM法）→F355用ノブ（BJ法）という流れで、方式選択は前作の経験を引き継いでいる。詳しくは<a href="spitfire-shift-knob.html">スピットファイア用の製作記</a>と、<a href="index.html">トップページの比較表</a>に譲るが、要点だけ挙げる。</p>
+<p>共通するのは、球体・中空・ステンレス316L・FreeCADモデリング・JLC3DP金属3Dプリント・電動ドリル研磨台での鏡面仕上げ・妻によるネイル用ジェル墨入れ、という製作の骨格である。エンブレム彫り込みの手法（2D図形から錐台を作り球との論理積を取る）も共通する。どちらも見積もりレビューで製造リスクを指摘され、リスク承知で発注した。価格は主に体積で決まり複雑さは関係ない、という認識も共通する。</p>
+<p>違うのは、まず動機である。スピットファイア用は、付いてきた黒い球体ノブが剥げて小さく、エンブレムがない寂しさから、球体のまま径を大きくしてエンブレム付きにした。F355用は純正の握り心地と直径を維持し、同じものを作る味気なさを避けてメッシュ化した。形も、閉じた中空球体へのレリーフ彫り込みと、穴開きメッシュ球体への跳ね馬配置で対照的である。配置も、レバーが斜めなスピットファイア用はエンブレムを斜めに、レバーがほぼ垂直なF355用は馬を垂直に置いた。</p>
+<p>造形方式はSLM法とBJ法で、スピットファイア用の内部サポート残りの反省から、こちらではサポート材の要らないBJ法を選んだ。結果として表面凹凸はやや少なく、雌ネジもきれいだった。ただしBJ法は焼結収縮の懸念があり、レビューでクラック・変形を警告された。研磨も、スピットファイア用は240番まで落として一度ブツブツが残り磨き直したが、こちらは400番からで済んだ。</p>
+<p>そしてネジである。スピットファイア用は測って5/16-18 UNC並目を確認した。こちらは測らずにM10並目と思い込んで失敗した。この対比を本人も明記している。先行作の成功が、思い込みを補強したという点で、単なる不注意以上の話になっている。</p>
+
+<h2 id="s10">10. 出典記事一覧</h2>
+<table>
+<tr><th>日付</th><th>記事</th></tr>
+<tr><td>2022-12-18</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/7158676/note.aspx">シフトノブを綺麗にする（整備手帳、前史）</a></td></tr>
+<tr><td>2026-04-01</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49010651/">ジオデシック・スフィア</a></td></tr>
+<tr><td>2026-04-02</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49014070/">Sei cavalli rampanti</a></td></tr>
+<tr><td>2026-04-11</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49030310/">江戸の御屋敷からの跳ね馬磨き</a></td></tr>
+<tr><td>2026-04-24</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49052995/">ちょっとモヤモヤ、デザイン見直し</a></td></tr>
+<tr><td>2026-04-27</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49059212/">新旧現物比較</a></td></tr>
+<tr><td>2026-04-27</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/8662955/note.aspx">跳ね馬入り中空メッシュ球体のステンレス製シフトノブの製作 ～モデリングから製作編～（整備手帳。日付は設定日で、本文は5月2日の装着失敗まで含む）</a></td></tr>
+<tr><td>2026-05-02</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49068123/">完成しました! ‥‥‥‥‥‥‥‥でも</a></td></tr>
+<tr><td>2026-05-11</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49086098/">フェラーリがいっぱい・再び（付かないノブを持参）</a></td></tr>
+<tr><td>2026-05-20</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/8664336/note.aspx">跳ね馬入り中空メッシュ球体のステンレス製シフトノブの製作 ～手直し編～（整備手帳。日付は設定日で、本文は5月24日の装着完了まで含む）</a></td></tr>
+<tr><td>2026-05-24</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49107203/">手直ししてちゃんと付きました</a></td></tr>
+<tr><td>2026-06-03</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/13959031/parts.aspx">自作 跳ね馬入り中空メッシュ球体シフトノブ（ステンレス製鏡面仕上げ）（パーツレビュー）</a></td></tr>
+</table>
+<p class="meta"><a href="index.html">← 製作記録トップへ戻る</a></p>
+<footer>出典は、みんカラ公開アーカイブのブログ記事である。記事に書かれていない事項は推測で補っていない。</footer>
+</main>
+</body>
+</html>
