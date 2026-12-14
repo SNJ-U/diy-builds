@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コロ的なもの ― SA-GIRLのエルボーを転がす</title>
+<style>
+:root{--ink:#222;--mut:#666;--acc:#3d6b35;--line:#ddd;--bg:#fff;--soft:#f3f6f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+main{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:.6rem}
+h2{font-size:1.3rem;margin-top:2.6rem;border-left:5px solid var(--acc);padding-left:.6rem}
+h3{font-size:1.08rem;margin-top:1.8rem}
+p{margin:.8rem 0}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.src{font-size:.82em;color:var(--mut)}
+.src a{color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93em}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1rem 1.4rem}
+.toc ol{margin:.4rem 0;padding-left:1.4rem}
+.meta{font-size:.88rem;color:var(--mut)}
+.lead{font-size:1.05rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
+@media(max-width:600px){body{font-size:15px}h1{font-size:1.4rem}}
+figure{margin:1.2rem 0}
+figure a{display:block;cursor:zoom-in}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:.85em;color:var(--mut);margin-top:.4rem}
+.note-box{background:var(--soft);border-left:4px solid var(--acc);padding:.75rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.95em}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="index.html">← 製作記録トップへ戻る</a></p>
+<h1>コロ的なもの ― SA-GIRLのエルボーを転がす</h1>
+<p class="lead">スピットファイア用排気ガス排出装置<a href="sa-girl.html">SA-GIRL</a>のダクトホース繋ぎ目、45°エルボーの下に付けるコロの記録である。余り物の車輪と金具でやっつけに作った初代は、耐久性がないだろうと言いながら約10ヶ月使われ、動きのイマイチさが気になって作り直された。作り直し版は、エルボーの曲面に合わせた本体をCADで設計して3Dプリントし、ベアリング内蔵のスーツケース用タイヤを4個付けたものである。</p>
+<p>本書は、みんカラのブログ記事6件（2025年12月〜2026年10月）を構造単位で再編した記録である。SA-GIRL本体の製作記とは分けて、コロだけを独立にまとめた。各事実には出典記事へのリンクを添えている。</p>
+<nav class="toc"><strong>目次</strong>
+<ol>
+<li><a href="#s1">概要</a></li>
+<li><a href="#s2">背景 ― 継ぎ目が動かない</a></li>
+<li><a href="#s3">初代コロ ― 余り物でやっつけに作る</a></li>
+<li><a href="#s4">作り直しの設計 ― エルボー曲面に合わせる</a></li>
+<li><a href="#s5">素材と発注 ― 耐熱で選び、肉抜きで安くする</a></li>
+<li><a href="#s6">組み立て ― 精密にできていた</a></li>
+<li><a href="#s7">失敗 ― ホースバンド幅の思い込み</a></li>
+<li><a href="#s8">完成 ― 真っ直ぐ下がってから回る</a></li>
+<li><a href="#s9">評価と残課題</a></li>
+<li><a href="#s10">出典記事一覧</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 概要</h2>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>対象</td><td>SA-GIRL（トライアンフ・スピットファイアMk3用排気ガス排出ノズル自動後退装置）のダクトホース繋ぎ目にある45°エルボー</td></tr>
+<tr><td>役割</td><td>両側のホース荷重が集中して摩擦で動きにくいエルボーを車輪で支え、SA-GIRLの後退にエルボーも一緒に下がらせる</td></tr>
+<tr><td>初代</td><td>余っていた固定車輪2個＋木工用補強金具＋ゴム製隙間埋め＋タイラップ。2025年12月製作。「耐久性は‥‥‥ないでしょうね、きっと」 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>]</span></td></tr>
+<tr><td>作り直し版</td><td>CAD設計、JLC3DP製造、PA12S-HP Nylon（MJF方式）。ベアリング内蔵スーツケース用タイヤ4個。2026年10月設計・発注・完成</td></tr>
+<tr><td>費用</td><td>本体の3Dプリントは送料込み約1,756円 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>]</span>、タイヤはAmazonで4個セット849円（税込） <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>]</span>。合わせて約2,605円で、ホースバンドを含めた総額の記載はない</td></tr>
+</table>
+<p>結論から言えば、これは部品一個の作り直しの記録である。初代でも用は足りていた。作り直した理由は、動きがイマイチなことがある、という小さな不満である。ただ、その小さな部品に、曲面の採寸、耐熱素材の選定、肉抜きによる価格の最適化、軸の遊びの寸法計算まで詰まっている。</p>
+<figure><a href="https://minkara.pages.dev/images/cb3b97e16269221f.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/cb3b97e16269221f.jpg" loading="lazy" alt="新旧のコロを並べた状態"></a><figcaption>新旧のコロを並べた状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>）</figcaption></figure>
+
+<h2 id="s2">2. 背景 ― 継ぎ目が動かない</h2>
+<div class="note-box">本章の読みどころ: SA-GIRL本体が自走しても、ホースの継ぎ目が付いてこない理由を押さえる。</div>
+<p>スピットファイア側の排気ガス排出ノズルからは約1.5mのダクトホースが伸び、45°エルボーが取り付けてある。そこへ、天井の送風機から垂れるダクトホースを斜め上から挿し込んで使う。送風機は1台しかないので、F355側と共有している <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/2f2ee60df2b1df70.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/2f2ee60df2b1df70.jpg" loading="lazy" alt="切り離して置かれた2本のダクトホース。右側の先端に45°エルボーが付いている"></a><figcaption>切り離して置かれた2本のダクトホース。右側の先端に45°エルボーが付いている（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>）</figcaption></figure>
+<p>問題は荷重の集中である。両側からの荷重がエルボーに集まるため、摩擦が大きく、エルボー部分が容易には動かない。手で動かしてもSA-GIRLで下がっても同じである。出発時よりノズル挿入部が後ろに下がってさえいれば車は駐められるので用は足りるが、ダクトホースも一緒に下がってくれる方が、気持ち的に駐めやすくなる <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>]</span>。</p>
+<p>そこで45°エルボーに車輪を付けることにした。これがコロの始まりである。</p>
+
+<h2 id="s3">3. 初代コロ ― 余り物でやっつけに作る</h2>
+<p>材料はどちらも余り物である。いつ何を作るために買ったのか覚えていない固定車輪と、何用だったのか覚えていない木工用補強金具。エルボーの高さはなるべく低く抑えた方がよさそうなので、金具を手で曲げて湾曲させ、両側に車輪をリベット留めした。柔らかいゴム製隙間埋めを貼り、タイラップで固定して完成である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/36d5607d6625ecdc.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/36d5607d6625ecdc.jpg" loading="lazy" alt="余っていた固定車輪"></a><figcaption>余っていた固定車輪（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/0c1a64a122977f50.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/0c1a64a122977f50.jpg" loading="lazy" alt="木工用補強金具"></a><figcaption>木工用補強金具（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/d66cf7eb75beae9f.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/d66cf7eb75beae9f.jpg" loading="lazy" alt="固定車輪2個と、湾曲させた黒い補強金具"></a><figcaption>固定車輪2個と、湾曲させた黒い補強金具（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/646e2f3581d23604.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/646e2f3581d23604.jpg" loading="lazy" alt="リベッターと、片側に車輪をリベット留めした湾曲金具"></a><figcaption>リベッターと、片側に車輪をリベット留めした湾曲金具（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/7c60b567fff3c99e.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/7c60b567fff3c99e.jpg" loading="lazy" alt="ゴム製隙間埋めを貼った状態"></a><figcaption>ゴム製隙間埋めを貼った状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/5e887c7d55dce603.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/5e887c7d55dce603.jpg" loading="lazy" alt="タイラップでエルボーに固定した車輪"></a><figcaption>タイラップでエルボーに固定した車輪（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/ebafa8826ae96389.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/ebafa8826ae96389.jpg" loading="lazy" alt="車輪で45°エルボーを支える初代コロ（横から見た状態）"></a><figcaption>車輪で45°エルボーを支える初代コロ（横から見た状態）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>）</figcaption></figure>
+<p>結果、エルボーはある程度一緒に下がるようになった。壁から垂れるダクトホースは割とマッシブなので、SA-GIRLが真っ直ぐ下がることはない。それでも、ひとまずいい。評価は「やややっつけ的な作業」「耐久性は‥‥‥ないでしょうね、きっと」で終わっている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">2025-12-23</a>]</span>。</p>
+<p>その初代が約10ヶ月使われた。2026年10月の記事では、SA-GIRL自体は作って以来問題がなくドライブの度に活躍しているが、コロは「ちょっと不安定で、動きがイマイチなことがある」と書かれている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>]</span>。壊れたわけではない。動きの質が気になっての作り直しである。</p>
+<figure><a href="https://minkara.pages.dev/images/a791715f7174bac1.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/a791715f7174bac1.jpg" loading="lazy" alt="ダクトホース先端の45°エルボーの下に旧コロを取り付けた状態"></a><figcaption>ダクトホース先端の45°エルボーの下に旧コロを取り付けた状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>）</figcaption></figure>
+
+<h2 id="s4">4. 作り直しの設計 ― エルボー曲面に合わせる</h2>
+<div class="note-box">本章の読みどころ: 曲げRの分からないエルボーを紙の型で採寸し、曲面にぴったり合う板をモデリングする過程を追う。</div>
+<p>きっかけは、Amazonでベアリング内蔵のいかにもよく回りそうな大きめの車輪を安く売っているのを見つけたことである。これを使って作り直すデザインを考えた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/a3b1b402c31e8341.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/a3b1b402c31e8341.jpg" loading="lazy" alt="Amazonの商品ページ。スーツケース用キャスター交換4個セット、849円"></a><figcaption>Amazonで見つけたベアリング内蔵の車輪。4個セット849円（税込、プライム感謝祭先行セールで15%引き）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>）</figcaption></figure>
+<p>45°エルボーの直径は約96mmだが、45°の曲げRが分からなかった。そこで紙を切ってあてがい、おおよその値を割り出した。外側で外周半径16cm程度である。それを基にエルボーをCADでモデリングし、底面にぴったり取り付けるため、曲面に合わせた板をモデリングした <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/ad068f275d18ceab.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/ad068f275d18ceab.jpg" loading="lazy" alt="凹状に切り取った紙の型と定規"></a><figcaption>凹状に切り取った紙の型と定規（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/344335ff7eac2672.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/344335ff7eac2672.jpg" loading="lazy" alt="CADでモデリングした45°エルボー"></a><figcaption>CADでモデリングした45°エルボー（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/3195838048ea4d23.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/3195838048ea4d23.jpg" loading="lazy" alt="エルボー曲面に合わせた板のモデリング"></a><figcaption>エルボー曲面に合わせた板のモデリング（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>）</figcaption></figure>
+<p>次に、スーツケース用車輪を取り付けるためのハブとタイヤハウスをデザインして4個付けた。3Dプリントで作ることを考えて、材料を減らすために各所を肉抜きした。真横から見ると「月面探査車か何かのようなメカメカしいフォルム」である。45°エルボーを載せてホースバンドで固定すればOK、という設計になった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/5f0f4d777f04d925.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/5f0f4d777f04d925.jpg" loading="lazy" alt="車輪用ハブとタイヤハウスのデザイン"></a><figcaption>車輪用ハブとタイヤハウスのデザイン（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/59057c93ef86bc9e.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/59057c93ef86bc9e.jpg" loading="lazy" alt="ハブとタイヤハウスを4個付けたモデル（半透明表示）"></a><figcaption>ハブとタイヤハウスを4個付けたモデル（半透明表示）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/9ba65a2411f7c1c6.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9ba65a2411f7c1c6.jpg" loading="lazy" alt="肉抜きしたモデル"></a><figcaption>肉抜きしたモデル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/075ee05970c7693d.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/075ee05970c7693d.jpg" loading="lazy" alt="後ろから見たモデル。左右のタイヤの間を湾曲した板がつないでいる"></a><figcaption>後ろから見たモデル。左右のタイヤの間を湾曲した板がつないでいる（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/9e310dd4f22f6cc2.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9e310dd4f22f6cc2.jpg" loading="lazy" alt="CAD上で45°エルボーを載せた状態"></a><figcaption>CAD上で45°エルボーを載せた状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>）</figcaption></figure>
+<p>この時点ではまだモデリングしてみただけである。タイヤすら買っておらず、3Dプリントの発注もしていない。ただ、いい感じに改良できそうだという手応えがあった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">2026-10-15</a>]</span>。</p>
+
+<h2 id="s5">5. 素材と発注 ― 耐熱で選び、肉抜きで安くする</h2>
+<p>スーツケース用替えタイヤはAmazonで購入した。AliExpressでも探したが、だいたい1,400円くらいのショップが多く、最低でも4個1,100円だった。今回はAmazonの方が安いという逆転現象で、国内在庫品のためすぐ届いた。Amazonのスクリーンショットに写っている価格は、Hanrey製スーツケース用キャスター交換4個セット（直径40mm・幅18mm）で849円（税込）。プライム感謝祭先行セールで15%引き、過去価格999円と表示されている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/330e90d1937493c9.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/330e90d1937493c9.jpg" loading="lazy" alt="届いたスーツケース用替えタイヤ"></a><figcaption>届いたスーツケース用替えタイヤ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>）</figcaption></figure>
+<p>本体は、いつも使っているJLC3DPで3Dプリントを発注した。ハブとタイヤハウスがあり、凹凸の方向があちこちに入り組み、肉抜きの穴の方向もさまざまな構造である。一般的な樹脂成形では金型から抜ける形状でなければならないため、継ぎ目なしの一体成形は不可能に近い。3Dプリントなら入り組んだ形状でも一体で造形できる <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/6460ad9a6ebba3b1.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/6460ad9a6ebba3b1.jpg" loading="lazy" alt="3Dプリントする本体全体のモデル"></a><figcaption>3Dプリントする本体全体のモデル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>）</figcaption></figure>
+<h3>素材選定は耐熱で決まった</h3>
+<p>強度はほどほどで十分なので樹脂でよい。ただし排気ガスを吸い込むホースの途中に直接固定する用途である。触媒のない時代の車なのでアイドリング時の排気ガス温度はせいぜい100℃程度と推定されるが、燃調のずれやエンジン調整で回した際にはさらに上がる可能性がある。周囲の空気を巻き込むとしても、耐熱の余裕が要る <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>]</span>。</p>
+<table>
+<tr><th>素材</th><th>見積もり</th><th>熱変形温度</th><th>判断</th></tr>
+<tr><td>9600 Resin（SLA）</td><td>$2.43（約384円）</td><td>56℃</td><td>靭性はあるが耐熱が頼りない</td></tr>
+<tr><td>9000HEレジン</td><td>$2.78</td><td>60℃</td><td>やはり耐熱不足</td></tr>
+<tr><td>JLC Temp Resin</td><td>約2倍</td><td>101℃</td><td>概ね大丈夫そうだが、靭性が中程度に落ち、硬化後に脆化する可能性。可動部なので割れるリスク</td></tr>
+<tr><td>PA12-HP Nylon</td><td>$10.07</td><td>175℃</td><td>強靭で高耐久。ETCアンテナ台座で使用実績あり</td></tr>
+<tr><td>PA12S-HP Nylon</td><td>PA12-HPと同価格</td><td>175℃</td><td>スペックほぼ同等で表面の粒状感が細かい。こちらを採用</td></tr>
+<tr><td>ステンレス</td><td>$47.93</td><td>―</td><td>圧倒的な強度と耐久性だが不要と判断</td></tr>
+</table>
+<p>製造方式はMJF方式（Multi Jet Fusion）で、HPが開発した産業用装置による粉末造形である。送料はOCSでわずか$2.00、決済手数料と割引を経て総額$11.11、約1,756円だった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/a0bf640671255874.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/a0bf640671255874.jpg" loading="lazy" alt="JLC3DPのPA12-HP Nylon素材画面"></a><figcaption>JLC3DPのPA12-HP Nylon素材画面（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/e11a7300e17c12c4.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/e11a7300e17c12c4.jpg" loading="lazy" alt="JLC3DPのPA12S-HP Nylon素材画面"></a><figcaption>JLC3DPのPA12S-HP Nylon素材画面（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>）</figcaption></figure>
+<h3>肉抜きの効果</h3>
+<p>肉抜き前のモデルを同じPA12S-HPで見積もると$14.98で、価格は約1.5倍になる。丹念に肉抜きしたことでコストを3分の2に抑えられた。JLC3DPの価格体系は使用する材料の体積のみに依存し、形状の複雑性はコストに関係しない。強度的に問題ない範囲で如何にモデルを削るかが重要で、それで値段が決まる。金型から抜くための形状制約も考えなくてよいため、モデリングの考え方そのものが従来の加工とは大きく違う、というのが本人の考察である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>]</span>。</p>
+<p>配送も速かった。梱包完了の記録（10月21日01:42）から配達完了（10月23日12:33）まで約59時間、送料$2.00である。実重量は0.2kgだった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49379004/">2026-10-23</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/2cc542ce99392e0b.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/2cc542ce99392e0b.jpg" loading="lazy" alt="届いたコロ本体"></a><figcaption>届いたコロ本体（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49379004/">2026-10-23</a>）</figcaption></figure>
+
+<h2 id="s6">6. 組み立て ― 精密にできていた</h2>
+<p>3Dプリント後にわずか2日半で届いた本体を開梱し、細部のチェックとタイヤの取り付けをした。細かいところまで精密にきれいにできていて、過去一よくできているのではないか、という評価である。表面は非常に整った粒子状のマット仕上げで、美観部品として成り立つくらいだという <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/6b8735c89d757a7c.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/6b8735c89d757a7c.jpg" loading="lazy" alt="タイヤを取り付けていないコロ本体と、脇に並べたタイヤ4個・車軸・ネジ類"></a><figcaption>タイヤを取り付けていないコロ本体と、脇に並べたタイヤ4個・車軸・ネジ類（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>）</figcaption></figure>
+<p>ETCアンテナ台座のPA12-HP Nylonと今回のPA12S-HP Nylonを比べると、今回の方が明らかに粒が細かく、凹凸のばらつきが小さく均質である。写真では違いが分かりにくいが、目視では印象がかなり違う。前のものも決して悪くはないが、もっとずっといい、という比較結果だった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/382366bca1dafd29.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/382366bca1dafd29.jpg" loading="lazy" alt="ETCアンテナ台座PA12-HPと今回のPA12S-HPの表面比較"></a><figcaption>ETCアンテナ台座PA12-HPと今回のPA12S-HPの表面比較（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>）</figcaption></figure>
+<p>肝心の曲面の合いも、旧コロとエルボーを外して合わせてみてバッチリだった。紙の型で割り出した外周半径約16cmの採寸が当たっていたことになる <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/4aeaa0fcc64291d5.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/4aeaa0fcc64291d5.jpg" loading="lazy" alt="エルボーに曲面を合わせて確認する様子"></a><figcaption>エルボーに曲面を合わせて確認する様子（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>）</figcaption></figure>
+<h3>軸の遊びの寸法設計</h3>
+<p>ハブの内側を1mm掘り下げてある。タイヤ付属の軸の長さは30mm、タイヤの軸受け部の幅は約20.4mm、ハブ側の軸受け部の幅は10mmである。掘り下げによりハブ内側からタイヤ外側までが10＋20.4−1＝29.4mmとなり、軸の長さより若干短くなって遊びができる。ベアリング内蔵タイヤは左右から強く押し付け過ぎると回りが悪くなるため、その対策である。肉抜きしたハブの一番外の円柱面は1mm厚だが、段差もなくきれいにできていた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/959112244e180c38.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/959112244e180c38.jpg" loading="lazy" alt="ハブ内側の掘り下げ"></a><figcaption>ハブ内側の掘り下げ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>）</figcaption></figure>
+<p>なお、車ふうに片持ちにした方がカッコいいかなと思ってこの形にしたもので、元々は両持ちで使うスーツケース用タイヤである <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/372b20d1909da566.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/372b20d1909da566.jpg" loading="lazy" alt="スーツケース用替えタイヤの説明書。両持ちで取り付ける方法の図"></a><figcaption>スーツケース用替えタイヤの説明書。両持ちで取り付ける方法の図（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>）</figcaption></figure>
+<p>組み立てでは、デザインを攻め過ぎてタイヤハウスとのクリアランスがあまりなく、タイヤに軸を完全に通した状態ではハブに軸を刺せなかった。ハブの穴は6mmジャストでモデリングし、6mm軸を押し込むとなんとか入るキツキツで、精度が出ている。軸を最後まで押し込むと計算通りハブ内側に0.6mmほどはみ出し、内側からネジロック塗布済みのネジを六角レンチ2本で締めて、タイヤが若干カタカタ動く遊びのある状態でしっかり固定できた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/87f4054983624a19.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/87f4054983624a19.jpg" loading="lazy" alt="タイヤとタイヤハウスの関係"></a><figcaption>タイヤとタイヤハウスの関係（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>）</figcaption></figure>
+<p>SA-GIRLは100V電源を使うため、ダクトホース下面に沿わせて電源ケーブルが這わせてある。それを引っ掛ける部分も本体に作ってあり、試しに嵌めるとバッチリだった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/d3da41b93cc05f44.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/d3da41b93cc05f44.jpg" loading="lazy" alt="電源ケーブルを引っ掛ける部分"></a><figcaption>電源ケーブルを引っ掛ける部分（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>）</figcaption></figure>
+
+<h2 id="s7">7. 失敗 ― ホースバンド幅の思い込み</h2>
+<p>後はエルボーに付けてダクトホースを嵌めればOK、といきたいところだったが、ちょっと足りなかった。固定方法は、本体に開けた薄い穴にホースバンドを通すつもりだった。鋭利な縁にバリは出ているが、0.7mm厚の隙間状で円弧状の穴もしっかり形成され、モノとしてはちゃんとできている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/767b91ee6a0d42de.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/767b91ee6a0d42de.jpg" loading="lazy" alt="ホースバンドを通す円弧状の穴（アップ）"></a><figcaption>ホースバンドを通す円弧状の穴（アップ）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>）</figcaption></figure>
+<p>ところが、余っている在庫があるはずと思っていたホースバンドがなかった。記憶違いで、別に使ってしまっていたようである。エルボーにダクトホースを取り付けているホースバンドを流用しようとしたが、今度はそのバンドが12mm幅なのに対して、通す穴を10mmで作ってしまっていた。何の疑いもなく10mmだと思い込んでいたのである。仕方がないので、8mm幅のホースバンドを急遽Amazonで買った <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">2026-10-24</a>]</span>。</p>
+<p>失敗は二重である。在庫の記憶違いと、寸法の思い込み。どちらも確認不足に起因する。ただ、本体の作り直しにはならず、細いバンドを買えば済む範囲で収まった。</p>
+
+<h2 id="s8">8. 完成 ― 真っ直ぐ下がってから回る</h2>
+<p>8mm幅のホースバンドが届き、2026年10月25日のうちに完成した。買ったバンドは任意の長さに切って使うタイプである。最初、金切り鋏で切ろうとしたが、ステンレス製のため硬くてまったく歯が立たなかった。そこで何度も折り曲げて金属疲労を使って切り、断面をヤスリで整えた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49384478/">2026-10-26</a>]</span>。</p>
+<p>あらかじめ仕込んでおいたベルト通しに切ったバンドを通し、45°エルボーを固定し、ダクトホースに繋いで完成である。</p>
+<figure><a href="https://minkara.pages.dev/images/378b45531647e059.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/378b45531647e059.jpg" loading="lazy" alt="ベルト通しにホースバンドを通した状態"></a><figcaption>ベルト通しにホースバンドを通した状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49384478/">2026-10-26</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/886a39435cf0d5e2.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/886a39435cf0d5e2.jpg" loading="lazy" alt="ホースバンドで45°エルボーを固定した完成状態"></a><figcaption>ホースバンドで45°エルボーを固定した完成状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49384478/">2026-10-26</a>）</figcaption></figure>
+<p>効果は動きの質に現れた。SA-GIRLが下がっていくとき、ダクトホース繋ぎ目のエルボーが以前よりも一緒に下がりやすくなった。前に使っていたコロだと早い段階でそこを支点に回転を始めてしまっていたが、ちゃんとある程度真っ直ぐ後ろに下がってから回るようになった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49384478/">2026-10-26</a>]</span>。</p>
+<p>初代の不満は「ちょっと不安定で、動きがイマイチなことがある」だった。支点になって早々に回ってしまう動きが、その正体だったと読める。曲面に合わせた板でエルボーを面で受け、ベアリング内蔵タイヤ4個で転がすことで、後退の初動が真っ直ぐになった。</p>
+
+<h2 id="s9">9. 評価と残課題</h2>
+<p>この製作は、やっつけの初代を約10ヶ月使った末の作り直しである。初代は余り物の組み合わせで、耐久性がないだろうと言いながら実際には壊れずに使われた。作り直しの理由は故障ではなく、動きのイマイチさである。</p>
+<p>作り直し版の本質は、エルボーの曲面に合わせた専用形状を、委託3Dプリントで一体成形したことにある。紙の型による採寸、耐熱175℃の素材選定、体積課金に対する肉抜き、軸の遊びの寸法計算、電源ケーブルの引っ掛けまで、本体一個に設計判断が詰まっている。本体約1,756円で、完全専用設計の強靭な部品が手に入る。素材選び、設計の工夫、配送の攻略という検討プロセスこそがDIYの醍醐味かもしれない、というのが本人の言葉である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">2026-10-19</a>]</span>。</p>
+<p>失敗はホースバンド周りに集中した。在庫の記憶違いと、12mm幅を10mmと思い込んだ寸法の思い込みである。どちらも本体の設計ではなく、周辺部材の確認不足だった。</p>
+<p>残課題として記事に明記されたものはない。完成後の長期使用報告、故障、修理の記事は、確認した範囲ではなかった。費用は本体約1,756円とタイヤ849円まで分かるが、後から買った8mm幅ホースバンドの価格と、全部合わせた総額は記事に記載がない。</p>
+
+<h2 id="s10">10. 出典記事一覧</h2>
+<table>
+<tr><th>日付</th><th>記事</th></tr>
+<tr><td>2025-12-23</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48833502/">小改良</a></td></tr>
+<tr><td>2026-10-15</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49366431/">繋ぎ目のエルボー曲面に合わせたコロ的なもの</a></td></tr>
+<tr><td>2026-10-19</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49373576/">1700円でワンオフ 〜3Dプリントの肉抜き節約術に激安配送〜</a></td></tr>
+<tr><td>2026-10-23</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49379004/">$2の激安配送のすごさ</a></td></tr>
+<tr><td>2026-10-24</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49380401/">コロ的ないい感じ</a></td></tr>
+<tr><td>2026-10-26</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49384478/">コロ的なものの改良完</a></td></tr>
+</table>
+<p class="meta"><a href="index.html">← 製作記録トップへ戻る</a></p>
+<footer>出典は、みんカラ公開アーカイブのブログ記事である。記事や写真から確認できない事項は推測で補っていない。</footer>
+</main>
+</body>
+</html>
