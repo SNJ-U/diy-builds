@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エンブレム付き球体シフトノブ ― スピットファイア用をステンレスで作る</title>
+<style>
+:root{--ink:#222;--mut:#666;--acc:#3d6b35;--line:#ddd;--bg:#fff;--soft:#f3f6f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+main{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:.6rem}
+h2{font-size:1.3rem;margin-top:2.6rem;border-left:5px solid var(--acc);padding-left:.6rem}
+h3{font-size:1.08rem;margin-top:1.8rem}
+p{margin:.8rem 0}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.src{font-size:.82em;color:var(--mut)}
+.src a{color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93em}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1rem 1.4rem}
+.toc ol{margin:.4rem 0;padding-left:1.4rem}
+.meta{font-size:.88rem;color:var(--mut)}
+.lead{font-size:1.05rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
+@media(max-width:600px){body{font-size:15px}h1{font-size:1.4rem}}
+figure{margin:1.2rem 0}
+figure a{display:block;cursor:zoom-in}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:.85em;color:var(--mut);margin-top:.4rem}
+.note-box{background:var(--soft);border-left:4px solid var(--acc);padding:.75rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.95em}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="index.html">← 製作記録トップへ戻る</a></p>
+<h1>エンブレム付き球体シフトノブ ― スピットファイア用をステンレスで作る</h1>
+<p class="lead">トライアンフ・スピットファイアMk3に付いてきた黒い球体シフトノブを、直径を少し大きくし、左右にトライアンフのエンブレムを彫り込んだステンレス製に作り替えた記録である。FreeCADでモデリングし、JLC3DPの金属3Dプリント（SLM法、ステンレス316L）で製造し、研削・研磨と文字の黒入れまで自分で行った。球体シフトノブ製作の第一弾で、この成功を受けてF355用（<a href="f355-shift-knob.html">跳ね馬入りメッシュ球体シフトノブ</a>）が作られた。</p>
+<p>本書は、みんカラのブログ4件、整備手帳4件、パーツレビュー1件（2026年2月〜3月）を核心とし、前史1件を加えた計10件を構造単位で再編した記録である。各事実には出典記事へのリンクを添えている。整備手帳の日付は設定された作業日で、実際の投稿時期とはずれているものがある。その場合は本文で区別する。</p>
+<nav class="toc"><strong>目次</strong>
+<ol>
+<li><a href="#s1">概要</a></li>
+<li><a href="#s2">背景と動機 ― 球体がいい、でも小さいし剥げている</a></li>
+<li><a href="#s3">方式の選択 ― 金属3Dプリント、SLM法、中空</a></li>
+<li><a href="#s4">モデリング ― エンブレムを球面に彫る</a></li>
+<li><a href="#s5">製造と到着 ― ネジの塞ぎと内部サポート</a></li>
+<li><a href="#s6">手直しと1回目の研磨 ― ブツブツが残る</a></li>
+<li><a href="#s7">磨き直しと黒入れ ― ネイル用ジェル</a></li>
+<li><a href="#s8">完成と評価</a></li>
+<li><a href="#s9">F355用との比較</a></li>
+<li><a href="#s10">出典記事一覧</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 概要</h2>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>対象車</td><td>トライアンフ・スピットファイアMk3</td></tr>
+<tr><td>旧ノブ</td><td>購入時に付いてきた黒い球形ノブ。直径約36mm、シフトパターン刻印あり、エンブレムなし、表面は部分的に剥げ <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13586170/parts.aspx">2025-08-20</a>]</span></td></tr>
+<tr><td>新ノブ</td><td>直径42mm設計（最終41.5mm）、厚み2mmの中空球体。左右にシールドタイプのエンブレムをレリーフ彫り込み、上面にシフトパターン。Hパターンは中空まで貫通する穴 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>]</span></td></tr>
+<tr><td>製造</td><td>FreeCADでモデリングし、JLC3DPへ委託。SLM法、ステンレス316L。プリント代$18.71、送料込み$21.41 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13870695/parts.aspx">2026-03-30</a>]</span></td></tr>
+<tr><td>ネジ</td><td>5/16-18 UNC（並目）。旧ノブを実測して特定。モデリングで山を作り込み、届いた後にタップでさらい直した</td></tr>
+<tr><td>仕上げ</td><td>紙やすりで研削・研磨し、青棒とフェルトバフで鏡面。文字の黒入れはネイル用ジェル。研削研磨は合計約8時間</td></tr>
+<tr><td>費用</td><td>自己申告で3,600円（プリント代＋紙やすり数百円分）。タップ等の工具代が含まれるかは記載なし</td></tr>
+<tr><td>評価</td><td>パーツレビュー5/5。操作性、内装とのマッチングとも好評 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13870695/parts.aspx">2026-03-30</a>]</span></td></tr>
+</table>
+<p>結論から言えば、これは「付いてきた球体ノブの良さはそのままに、足りないところだけを直す」記録である。球体という形は変えていない。変えたのは大きさと、エンブレムの有無と、素材の質感である。失敗は雌ネジの塞ぎ、内部サポートの残り、1回目の研削不足の3つで、いずれも手直しで乗り切った。内部サポートの一部は残ったまま完成している。</p>
+<figure><a href="https://minkara.pages.dev/images/9e91bffe4faca87e.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9e91bffe4faca87e.jpg" loading="lazy" alt="装着状態のアップ。横からエンブレムが見える"></a><figcaption>装着状態のアップ。横からエンブレムが見える（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13870695/parts.aspx">2026-03-30</a>）</figcaption></figure>
+
+<h2 id="s2">2. 背景と動機 ― 球体がいい、でも小さいし剥げている</h2>
+<div class="note-box">本章の読みどころ: 球体ノブへの好みは、F355で球体に触れるようになってからのものである。スピットファイアに球体が付いてきたこと自体が、うれしい偶然だった。</div>
+<p>球体シフトノブの良さは、ギアがどのポジションに入っていても、手に触れたときの感触が同じような感じになることである。ポジションがどこにあっても掌で包むように掴め、均等で制御の効いた力を的確に伝えられる。以前はギアごとに握り方を変えていたが、球体になってから常に真上から握るようになった、という自己分析も記録されている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>]</span>。</p>
+<p>スピットファイアには、購入時から黒い球形ノブが付いてきた。ネットで見た他のスピットファイアでは見たことがない形で、歴代オーナーの誰かが素早いシフトチェンジを好んで付けたのだろう、というのが本人の推測である。2025年8月のパーツレビューでは、表面の剥げは「味」として当面そのまま、気が向いたら補修かもしれない、としていた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13586170/parts.aspx">2025-08-20</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/9224fee9ba2a3b79.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9224fee9ba2a3b79.jpg" loading="lazy" alt="購入時に付いてきた黒い球形シフトノブ"></a><figcaption>購入時に付いてきた黒い球形シフトノブ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13586170/parts.aspx">2025-08-20</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/171db746fdb564aa.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/171db746fdb564aa.jpg" loading="lazy" alt="旧ノブのシフトパターン刻印。表面は部分的に剥げている"></a><figcaption>旧ノブのシフトパターン刻印。表面は部分的に剥げている（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13586170/parts.aspx">2025-08-20</a>）</figcaption></figure>
+<p>作り直しの理由は、後日のパーツレビューで3点に集約されている。表面が剥げて少しみすぼらしくなっていたこと。シフトパターンと同時にトライアンフのエンブレムを付けたくなったこと（木製・革製の一般的なノブにはロゴがあるのに、これにはないのが寂しい）。そして直径36mmと小さく、手に食い込む感じがあったことである <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13870695/parts.aspx">2026-03-30</a>]</span>。そんな製品は世の中にないので、オリジナルで作る。前月にホイールセンターキャップを金属3Dプリントで作り、目処が立っていたことも前提になっている。</p>
+<p>見た目の狙いもあった。木製ダッシュパネルにメッキリングのメーター、メッキのスイッチ周りとシフトレバー、金属光沢のステアリングスポークという内装に、鏡面ステンレスがマッチするはず、という見立てである。</p>
+<p>なお、シフトフィール自体はスピットファイアの方がずっと良い、という対比も書かれている。F355はエンジンのさらに向こうにあるトランスミッションまで長いリンク経由で、フィールがいいはずがない。スピットファイアはその真逆で、直下のギアボックスをダイレクトに操作できる。レバーが斜めに突き出ていて見た目は頼りないが、フィールはたいへん良い <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>]</span>。この斜めのレバーが、後のエンブレム配置を決める。</p>
+
+<h2 id="s3">3. 方式の選択 ― 金属3Dプリント、SLM法、中空</h2>
+<p>製造は、ホイールセンターキャップと同じJLC3DPへの金属3Dプリント委託である。データアップロードで即時見積もりが返り、約1時間でモデルレビューが来る仕組みだという。</p>
+<p>素材はステンレス316Lである。理由は、アルミはくすむと思われること、チタンは高いこと、JLC3DPではアルミを扱っていないこと。そして316Lは耐食性・低アレルギー性に優れるサージカルステンレスで、頻繁に触る部品に適すること。鏡面の質感が内装に合うことも理由に挙がっている。</p>
+<p>造形方式はSLM法（Selective Laser Melting、金属粉末をレーザーで直接溶融・凝固させる方式）を選んだ。センターキャップで使ったBJ法（Binder Jetting、結合剤噴射＋焼結）との比較が詳しく書かれている。選択理由は、量産しないのでBJ法の高速・量産向きという利点がほぼないこと、SLM法の方が若干精度が良さそうなこと、焼結の後工程がないこと。JLC3DPでは両者の価格はあまり変わらないという <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48962553/">2026-03-05</a>]</span>。ただし結果として、内部サポート材が残る点ではBJ法の方が向いていたかもしれない、と本人も振り返っている。この反省が、F355用でBJ法を選ぶ理由の一つになる。</p>
+<p>構造は中空にした。直径42mmのステンレス無垢はかなり重くなる。シフト操作が軽いスピットファイアでは無垢は重過ぎる、という判断で、厚み2mmの中空構造である。価格が主に体積で決まるため、もう少し薄くしても良かったかもしれない、という振り返りもある。</p>
+<p>重いノブへの見解も、コメント返答に詳しく残っている。重量級ノブは慣性で吸い込まれる感覚や微振動のマスキングには効くが、シンクロの繊細な手応えやギアが抜ける感触を消し、シフトフォークやシンクロナイザーへの長期負荷にもなりうる。リンクが長く重い古いMR車なら重い方が良い場合もあるが、操作系可動部のマスが小さくフリクションも小さいFR用ミッションでは、重い方が良いとは思えない。好みの問題とも併記されている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>]</span>。中空化は、軽さの追求というより、重くしないための判断である。</p>
+
+<h2 id="s4">4. モデリング ― エンブレムを球面に彫る</h2>
+<div class="note-box">本章の読みどころ: 球面へのレリーフ彫り込みの手順が、ブログに丁寧に書かれている。王道かどうかは分からないが、うまくいった方法として記録されている。</div>
+<p>まず取り付け構造を確認した。シフトレバーに雄ネジが切ってあり、ノブ側は雌ネジの袋ナット状で、ダブルナットで固定する。旧ノブを外して測ると、ネジ直径は約8mm。8mmならM8かという気になるが、スピットファイアにメートルねじが使われているとは思えない。ピッチを測ると、定規の10mm間に約7.1ピッチ、つまり約1.408mm。インチネジの規格表に照らすと、5/16インチUNC（並目）である。これまで触ったスピットファイアのネジはことごとくUNF（細目）だったので、UNCは初めてかもしれない、とも書かれている。M8のピッチ1.25mmとは互換性がない。定規の読みは、写真を撮って画像で後確認する方法だという <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/45f03ac44f4a59c8.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/45f03ac44f4a59c8.jpg" loading="lazy" alt="定規を当ててネジピッチを数え、5/16インチUNCと特定"></a><figcaption>定規を当ててネジピッチを数え、5/16インチUNCと特定（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>）</figcaption></figure>
+<p>直径は42mmにした。旧ノブ約36mm、F355用はそれより約10mm大きい。F355の大きさは繊細な操作には大き過ぎる気がする（F355には向いている）ので、間を取った、という決め方である。</p>
+<figure><a href="https://minkara.pages.dev/images/3032f64ff3753075.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/3032f64ff3753075.jpg" loading="lazy" alt="FreeCADで作った直径42mmの球"></a><figcaption>FreeCADで作った直径42mmの球（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>）</figcaption></figure>
+<p>エンブレムの彫り込みは、センターキャップ製作時に作ったエンブレムのスケッチ（ベクトル図形）を再利用した。スケッチから飛び出す絵本的に錐台状の立体を作り、その立体と球との論理積（共通部分）を抜き出す。同じ形で球に穴を開け、そこへ抜き出した立体を嵌め込むことで、球面上のレリーフがモデル化できる。彫り込み量は、同心の少し小さい球との論理和で表面だけに浅く調整した。エンブレムは左右両サイドに2個配置されている。</p>
+<figure><a href="https://minkara.pages.dev/images/1e2a57e93b66163b.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/1e2a57e93b66163b.jpg" loading="lazy" alt="錐台状に立体化したトライアンフエンブレム"></a><figcaption>錐台状に立体化したトライアンフエンブレム（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/625795a3f0c0766f.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/625795a3f0c0766f.jpg" loading="lazy" alt="球との論理積で抜き出した、球面に沿うエンブレム形状"></a><figcaption>球との論理積で抜き出した、球面に沿うエンブレム形状（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/6c43090d2e6d4b92.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/6c43090d2e6d4b92.jpg" loading="lazy" alt="球の左右にエンブレムを嵌め込んでレリーフ化"></a><figcaption>球の左右にエンブレムを嵌め込んでレリーフ化（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>）</figcaption></figure>
+<p>配置の向きには工夫がある。シフトレバーが後方へ斜めに突き出ているため、取り付けた状態でエンブレムがまっすぐ向くよう、球に対して斜めに配置した。シフトパターンの文字も同じ要領で彫り込み、Hパターンは中空まで貫通する穴にした。文字とエンブレムの両方を入れる向きは少し悩んだ、とのコメント返答がある。</p>
+<figure><a href="https://minkara.pages.dev/images/35de29d234def31e.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/35de29d234def31e.jpg" loading="lazy" alt="シフトパターンの文字とHパターンも彫り込んだモデル"></a><figcaption>シフトパターンの文字とHパターンも彫り込んだモデル（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/825dc41ec50bc2b2.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/825dc41ec50bc2b2.jpg" loading="lazy" alt="横から見た完成モデル。エンブレムは装着時にまっすぐ向く斜め配置"></a><figcaption>横から見た完成モデル。エンブレムは装着時にまっすぐ向く斜め配置（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">2026-02-27</a>）</figcaption></figure>
+<p>中空内部のサポート材は、Hパターンの貫通穴と雌ネジ穴から取り出す想定で設計した。「これで十分なのかどうかはまったく知りませんが」「何となくの勘」と本人も明記している。結果は不十分だった。</p>
+<p>雌ネジの山もモデリングで作り込んだ。丸穴＋タップの方が確実だが、変わったサイズのタップを買う気になれず、モデリングはただなので作り込んだ、という判断である。結果的にはタップ購入が必要になった。CADはFreeCADで、仕事でCADに触ることはない素人の独学、と自己申告されている。モデリングは「昨日今日でやったことじゃなくて、もっと前々からちょっとずつ」進めていたもので、2026年2月27日のブログ時点で既に製造委託済みだった。開始日と発注日の記載はない。</p>
+
+<h2 id="s5">5. 製造と到着 ― ネジの塞ぎと内部サポート</h2>
+<p>発注前には、細かすぎる構造による製造リスクの指摘があり、リスク承知で発注した。プリント時間は約50時間（2日以上）である。比較として、センターキャップのBJ法は造形26秒＋脱脂・焼結38時間以上。対象物が違うため直接比較はできない、と本人も注記している。</p>
+<p>2026年3月5日のブログで、届いた実物が紹介されている。到着日そのものが3月5日かは明記されていない。表面は金属粉由来の粒々したザラザラ仕上げで、BJ法とザラザラ感はあまり変わらない、との所見である。エンブレムの線は細く攻め過ぎたかもしれないが、概ね彫り込めている。サイズの制約で深くは彫れなかったという。</p>
+<figure><a href="https://minkara.pages.dev/images/d15c824221faa339.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/d15c824221faa339.jpg" loading="lazy" alt="届いた実物のシフトパターン面。Hパターンは中空まで貫通する穴"></a><figcaption>届いた実物のシフトパターン面。Hパターンは中空まで貫通する穴（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48962553/">2026-03-05</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/d99304fbd9fa6cd1.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/d99304fbd9fa6cd1.jpg" loading="lazy" alt="届いた実物のエンブレム面。表面はザラザラのマット仕上げ"></a><figcaption>届いた実物のエンブレム面。表面はザラザラのマット仕上げ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48962553/">2026-03-05</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/ccb75fe5579ba58a.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/ccb75fe5579ba58a.jpg" loading="lazy" alt="旧ノブ（左の黒）と並べた新ノブ。一回り大きい"></a><figcaption>旧ノブ（左の黒）と並べた新ノブ。一回り大きい（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48962553/">2026-03-05</a>）</figcaption></figure>
+<p>問題は2つあった。一つは雌ネジである。山は概ね形成されたが、一部に山を縦に塞ぐ構造物があり、そのままではねじ込めなかった。本人はサポート構造ではないかと推測している（確定ではない）。山の斜面も綺麗ではなく、プリント分解能的に無理があった、との所見である。</p>
+<figure><a href="https://minkara.pages.dev/images/e98b25135c56fbea.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/e98b25135c56fbea.jpg" loading="lazy" alt="雌ネジの山を縦に塞ぐ構造物（赤矢印）"></a><figcaption>雌ネジの山を縦に塞ぐ構造物（赤矢印）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48962553/">2026-03-05</a>）</figcaption></figure>
+<p>もう一つは内部サポートの残りである。中空内部に針金状のサポート材が多く残っていた。ある程度は人手で除去されていたようだが取り切れていない、という本人の見立てである。穴が小さく工具が入らないため、できる範囲で取って「まあ大体でいいことにした」。取り付ければ見えないが、使用中にゴミになって出てくるかもしれない、という懸念が整備手帳に残されている。その後の経過は、確認した記事の範囲で記載がない。</p>
+<figure><a href="https://minkara.pages.dev/images/356714085168b70f.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/356714085168b70f.jpg" loading="lazy" alt="光を当てると見える、内部に残った針金状のサポート材"></a><figcaption>光を当てると見える、内部に残った針金状のサポート材（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48962553/">2026-03-05</a>）</figcaption></figure>
+<p>エンブレム脇には薄い線状の盛り上がりもあった。レリーフが浅いため強く磨きたくなく、消せるかがポイントとされていた。最終的にどうなったかの明記はない。</p>
+
+<h2 id="s6">6. 手直しと1回目の研磨 ― ブツブツが残る</h2>
+<p>雌ネジの手直しには、5/16-18 UNCタップをAliExpressで安いものを探して購入した。安いところを探したため到着に時間がかかり、磨き作業が遅れたという。ラスペネを切削油代わりにしてさらい直すと、山が概ねできていたため力はあまり要らず、一部山の欠けは残るが綺麗に切れた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48978895/">2026-03-14</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/6882e56b9f4f13f9.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/6882e56b9f4f13f9.jpg" loading="lazy" alt="タップハンドルで雌ネジをさらい直す"></a><figcaption>タップハンドルで雌ネジをさらい直す（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48978895/">2026-03-14</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/9ea5bd6edaece8f9.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9ea5bd6edaece8f9.jpg" loading="lazy" alt="さらい直して綺麗に切れた雌ネジ山"></a><figcaption>さらい直して綺麗に切れた雌ネジ山（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48978895/">2026-03-14</a>）</figcaption></figure>
+<p>研磨台は、木工台に端材とゴムシートでコード付き電動ドリルを固定し、マスカーで汚れ防止した即席の台である。5/16-18 UNCボルトの頭をカットし、ダブルナットの要領でノブを固定してドリルに取り付ける。作業は中庭で行った。鉄粉を家に持ち込みたくないためである。</p>
+<figure><a href="https://minkara.pages.dev/images/6f06e50d65f4bf96.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/6f06e50d65f4bf96.jpg" loading="lazy" alt="中庭に出した研磨台。マスカーで汚れ防止"></a><figcaption>中庭に出した研磨台。マスカーで汚れ防止（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48978895/">2026-03-14</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/3d74329711964f50.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/3d74329711964f50.jpg" loading="lazy" alt="頭を切ったボルトとナットでノブを固定"></a><figcaption>頭を切ったボルトとナットでノブを固定（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48978895/">2026-03-14</a>）</figcaption></figure>
+<p>2026年3月14日、1回目の研削研磨を半日程度行った。番手は600番から始めて320番、240番まで落とし、400→600→800→1000番、青棒で仕上げた。青棒セットは、2022年にF355の純正ノブを磨いたときのダイソー製（フェルトディスクと合わせて330円だったもの）を引っ張り出して使ったという。道具の引き継ぎである。</p>
+<figure><a href="https://minkara.pages.dev/images/0213efaf25817789.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/0213efaf25817789.jpg" loading="lazy" alt="ドリルに付けて削り始めたところ。表面にまだムラがある"></a><figcaption>ドリルに付けて削り始めたところ。表面にまだムラがある（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48978895/">2026-03-14</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/8e53c89ab38c8f41.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/8e53c89ab38c8f41.jpg" loading="lazy" alt="青棒で磨いた鏡面に、撮影者と窓が写り込む"></a><figcaption>青棒で磨いた鏡面に、撮影者と窓が写り込む（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48978895/">2026-03-14</a>）</figcaption></figure>
+<p>車に取り付けて外観を確認し、操作感の試走も行った。ただし仕上がりには不満が残った。レリーフや文字が薄くなるのを恐れて240番から番手を上げるのが早すぎ、低かった凹のブツブツが残った。回転の極（北極・南極付近）の削りも甘かった。直径は赤道付近で41.6mmだった。磨く前の実寸は測り忘れている。</p>
+
+<h2 id="s7">7. 磨き直しと黒入れ ― ネイル用ジェル</h2>
+<p>2026年3月20日、2回目の研削研磨を行った。極を削るため、チャック式ドリル用ペーパー掛けゴムパッドと六角軸変換アダプターを六角軸ドリルに付け、研磨台と合わせたダブル回転で極回りだけ先に削った。軸が長くアダプターの精度も悪いため回転は揺らぐが、無理やり使ったという。</p>
+<figure><a href="https://minkara.pages.dev/images/98217d027a055a7f.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/98217d027a055a7f.jpg" loading="lazy" alt="1回目の仕上げに残った凹のブツブツ。磨き直しの理由"></a><figcaption>1回目の仕上げに残った凹のブツブツ。磨き直しの理由（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48988654/">2026-03-20</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/6a82e534f90b4d10.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/6a82e534f90b4d10.jpg" loading="lazy" alt="極回りを削る新兵器。コードレスドリルとゴムパッド"></a><figcaption>極回りを削る新兵器。コードレスドリルとゴムパッド（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48988654/">2026-03-20</a>）</figcaption></figure>
+<p>全体は400番から時間をかけて、ペーパーも多く使ってブツブツをほぼ消し、600→800→1000→1500番、青棒とフェルトバフで仕上げた。根元付近は少し甘いが、ほぼ見えないので良しとした。最終直径は41.5mm（精度±0.1mm）で、トータル0.2mm+α削ったのではないか、という本人の推測が残っている。研削研磨の総時間は、1回目の半日と2回目の約4時間で、合計8時間くらいである。プロは受けない作業で、時間を使えることが自分用製作の利点、という趣旨の返答もある。</p>
+<figure><a href="https://minkara.pages.dev/images/85f7cb35510fb8bf.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/85f7cb35510fb8bf.jpg" loading="lazy" alt="400番で時間をかけて削り、ブツブツがほぼ消えた状態"></a><figcaption>400番で時間をかけて削り、ブツブツがほぼ消えた状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48988654/">2026-03-20</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/3839adba27ee3239.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/3839adba27ee3239.jpg" loading="lazy" alt="青棒で仕上げた鏡面"></a><figcaption>青棒で仕上げた鏡面（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48988654/">2026-03-20</a>）</figcaption></figure>
+<p>文字の黒入れは、一般的なエナメル塗料の流し込み＋拭き取りではなく、妻のネイル用ジェル（紫外線硬化型着色樹脂）を使った。作業も妻が担当し、ネイル机で黒ジェルを溝に塗り、紫外線で硬化させ、最後にノンワイプトップジェルで保護コートした。研磨屑が詰まった溝の清掃が前工程である。所要は10〜15分程度。エンブレム側には黒入れしていない。彫り込み部のザラザラしたマット質感と鏡面の対比を活かす形である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/48988654/">2026-03-20</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/c0ab2a8089d74ace.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/c0ab2a8089d74ace.jpg" loading="lazy" alt="黒入れ前の上面。文字はまだ黒くない"></a><figcaption>黒入れ前の上面。文字はまだ黒くない（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48988654/">2026-03-20</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/f1b353923c401eca.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/f1b353923c401eca.jpg" loading="lazy" alt="ネイル用ジェルで文字の溝を塗る"></a><figcaption>ネイル用ジェルで文字の溝を塗る（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48988654/">2026-03-20</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/5f3c6ce8d0469065.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/5f3c6ce8d0469065.jpg" loading="lazy" alt="紫外線ライトでジェルを硬化させる"></a><figcaption>紫外線ライトでジェルを硬化させる（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48988654/">2026-03-20</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/d7228fb5533ddf42.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/d7228fb5533ddf42.jpg" loading="lazy" alt="黒入れ後のシフトパターン"></a><figcaption>黒入れ後のシフトパターン（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48988654/">2026-03-20</a>）</figcaption></figure>
+<p>ダブルナット用ナットも少し面取りして磨き、車に取り付けて完成した。</p>
+<figure><a href="https://minkara.pages.dev/images/4cc75630ca576eec.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/4cc75630ca576eec.jpg" loading="lazy" alt="車に取り付けて完成。斜めのレバーの先でエンブレムが横を向く"></a><figcaption>車に取り付けて完成。斜めのレバーの先でエンブレムが横を向く（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/48988654/">2026-03-20</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/86ccb15c58b17c43.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/86ccb15c58b17c43.jpg" loading="lazy" alt="彫り込み部はマット、最外面は鏡面。その対比が効いている"></a><figcaption>彫り込み部はマット、最外面は鏡面。その対比が効いている（出典: <a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8580617/note.aspx">2026-03-20</a>）</figcaption></figure>
+
+<h2 id="s8">8. 完成と評価</h2>
+<p>パーツレビューの評価は5/5である。思った以上に美しく仕上がり、内装によくマッチする。エンブレムの彫り込みが横から見たときのアクセントになる。彫り込み部は3Dプリントままのザラザラしたマット、最外面は鏡面で、同じ素材で異なる質感のコントラストが効いている、という自己評価である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13870695/parts.aspx">2026-03-30</a>]</span>。</p>
+<p>操作性も、球体の特性でシフト操作しやすく、ギアの入り具合を掌に感じながら操作できる。直径を大きくしたことで食い込む感じがなくなり、大きさもちょうどいいという。</p>
+<p>残課題として記録に残るのは、内部サポート材が一部残ったままであること、根元付近の磨きが少し甘いこと（ほぼ見えないので良しとした）、そして未検証の項目である。夏場の熱さと冬場の冷たさについては、コメントで懸念され、F355の金属球体ノブは夏に熱くなり冬は冷たいが大丈夫、旧い黒いノブの方が熱くなるのではないか、真夏の日中は暑くてスピットファイアに乗れないので体験機会がないかもしれない、と返答している。スピットファイア用での実体験の記載はない。黒入れジェルの耐久性についても、スピットファイア用では剥がれ等の記載がない。なおF355用では同じネイルジェル墨入れが硬化不良で剥がれ、ラッカーで補修している。重量の実測値も記載がない。</p>
+<p>この製作の本質は、付いてきた球体ノブという「既に正解に近い形」を、素材と意匠と大きさだけ作り替えたことにある。そして、うまく作れたことが次を呼んだ。もう一台のMT車であるF355用にも作りたくなったのである。</p>
+
+<h2 id="s9">9. F355用との比較</h2>
+<p>スピットファイア用が先（2026年2月〜3月）で、F355用はその成功を受けての第二弾（2026年4月〜5月）である。詳しくは<a href="f355-shift-knob.html">F355用の製作記</a>と、<a href="index.html">トップページの比較表</a>に譲るが、要点だけ挙げる。</p>
+<p>共通するのは、球体・中空・ステンレス316L・FreeCADモデリング・JLC3DP金属3Dプリント・電動ドリル研磨台での鏡面仕上げ・妻によるネイル用ジェル墨入れ、という製作の骨格である。エンブレム彫り込みの手法（2D図形から錐台を作り球との論理積を取る）も共通する。</p>
+<p>違うのは、まず形である。こちらは閉じた中空球体にエンブレムを彫り込む。F355用は同じものでは味気ないとして、ジオデシック・スフィアを基にした穴開きメッシュ球体に跳ね馬を配置した。直径は42mmと47mmで、こちらは旧ノブとF355純正の間を取り、F355用は純正と同径を維持した。造形方式はSLM法とBJ法で、こちらの内部サポート残りの反省から、F355用ではサポート材の要らないBJ法を選んでいる。</p>
+<p>そしてネジである。こちらは旧ノブを実測して5/16-18 UNC並目と特定した。F355用は測らずにM10並目と思い込んで失敗し、細目1.25mmへの手直しが必要になった。この対比は本人も明記している。測った方はうまくいき、測らなかった方は手直しになった、という分かりやすい教訓である。</p>
+
+<h2 id="s10">10. 出典記事一覧</h2>
+<table>
+<tr><th>日付</th><th>記事</th></tr>
+<tr><td>2025-08-20</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13586170/parts.aspx">不明 シフトノブ（球形）（パーツレビュー、前史）</a></td></tr>
+<tr><td>2026-02-22</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8572567/note.aspx">エンブレム付きステンレスシフトノブの製作 ～3Dプリント編～（整備手帳。日付は設定日で、本文は3月5日到着まで含む回顧まとめ）</a></td></tr>
+<tr><td>2026-02-27</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48950649/">球体シフトノブ</a></td></tr>
+<tr><td>2026-03-05</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48962553/">3Dプリントできてきました</a></td></tr>
+<tr><td>2026-03-14</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48978895/">磨いてピカッと、でももうちょっとかな</a></td></tr>
+<tr><td>2026-03-14</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8572571/note.aspx">エンブレム付きステンレスシフトノブの製作 ～削りと磨き編《その１》～（整備手帳）</a></td></tr>
+<tr><td>2026-03-20</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/48988654/">今度こそ綺麗になりました。</a></td></tr>
+<tr><td>2026-03-20</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8580617/note.aspx">エンブレム付きステンレスシフトノブの製作 ～削りと磨き編《その２》～（整備手帳）</a></td></tr>
+<tr><td>2026-03-20</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/8580653/note.aspx">エンブレム付きステンレスシフトノブの製作 ～文字に黒入れ編～（整備手帳）</a></td></tr>
+<tr><td>2026-03-30</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3762488/13870695/parts.aspx">自作 鏡面磨きステンレス球体シフトノブ（トライアンフエンブレム付き）（パーツレビュー）</a></td></tr>
+</table>
+<p class="meta"><a href="index.html">← 製作記録トップへ戻る</a></p>
+<footer>出典は、みんカラ公開アーカイブのブログ記事である。記事に書かれていない事項は推測で補っていない。</footer>
+</main>
+</body>
+</html>
