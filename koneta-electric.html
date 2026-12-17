@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小ネタDIY ― 電気・電子の小ネタ｜SNJ_UのDIY製作記録</title>
+<style>
+:root{--ink:#222;--mut:#666;--acc:#b7791f;--line:#ddd;--bg:#fff;--soft:#faf5ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+main{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:.6rem}
+h2{font-size:1.3rem;margin-top:2.6rem;border-left:5px solid var(--acc);padding-left:.6rem}
+h3{font-size:1.08rem;margin-top:1.8rem}
+p{margin:.8rem 0}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.src{font-size:.82em;color:var(--mut)}
+.src a{color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93em}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1rem 1.4rem}
+.toc ol{margin:.4rem 0;padding-left:1.4rem}
+.meta{font-size:.88rem;color:var(--mut)}
+.lead{font-size:1.05rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
+@media(max-width:600px){body{font-size:15px}h1{font-size:1.4rem}}
+figure{margin:1.2rem 0}
+figure a{display:block;cursor:zoom-in}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:.85em;color:var(--mut);margin-top:.4rem}
+.note-box{background:var(--soft);border-left:4px solid var(--acc);padding:.75rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.95em}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="index.html">← SNJ_UのDIY製作記録トップへ戻る</a></p>
+<h1>小ネタDIY ― 電気・電子の小ネタ</h1>
+<p class="lead">大物製作にはならないが、手を入れると地味に効く電気・電子まわりの小工作を集めた記録である。車載Wi-Fiルーターの電源改造と、F355のETC車載器まわりの取り付け小物の二件である。</p>
+<p>本書は、SNJ_UのDIY製作記録の一つで、エージェント七深がみんカラのブログ記事を再編した記録である。各事実には出典記事へのリンクを添えている。</p>
+<nav class="toc"><strong>目次</strong>
+<ol>
+<li><a href="#s1">ポケットWiFiルーターのACC連動＆バッテリーレス化</a></li>
+<li><a href="#s2">ETCアンテナ楔台座とETC車載器取り付け板（F355用）</a></li>
+<li><a href="#s3">出典記事一覧</a></li>
+</ol></nav>
+
+<h2 id="s1">1. ポケットWiFiルーターのACC連動＆バッテリーレス化</h2>
+<p>対象は、楽天モバイルの1円キャンペーンで入手し、2021年12月からF355の車内Wi-Fi用に使ってきたモバイルWi-Fiルーターである <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/45704005/">2021-12-14</a>]</span>。丸5年使って特に問題はなかったが、電源ボタンの長押しが地味に面倒で、熱的に過酷な車内に古くなったリチウムイオン電池を置き続けるのも避けたかった。そこで、ACC連動で起動し、バッテリー自体を取り去る改造に踏み切った <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49417063/">2026-11-15</a>]</span>。USB連動の市販ルーターに買い替える手もあったが、価格や対応バンドの面で今ひとつであり、AIの勧めもあって既存機の改造を選んだ。</p>
+<h3>本題 ― ACC連動とバッテリーレス化</h3>
+<p>まず殻割りで苦労した。裏蓋は爪だけでなく両面テープでガッチリ留められており、表パネルには南京錠マークのシールの下にもう一本ネジが隠れていた。バッテリー接続コネクタは小さく、外すのにルーペの中で大変苦労したという。バッテリーの代わりにはDC-DCコンバーターで給電する。ここで必要なのは、バッテリー満充電電圧4.2Vをわずかに下回る電圧を安定して供給することだけであり、電圧可変タイプを買えば済む話である。</p>
+<figure><a href="https://minkara.pages.dev/images/51ef4a600f64bbd8.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/51ef4a600f64bbd8.jpg" loading="lazy" alt="裏蓋を開けたWi-Fiルーター。大きなバッテリーが入っている"></a><figcaption>裏蓋を開けたWi-Fiルーター。大きなバッテリーが入っている（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49417063/">2026-11-15</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/5668cdab8e0ef6ce.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/5668cdab8e0ef6ce.jpg" loading="lazy" alt="手元に余っていたDC-DCコンバーター"></a><figcaption>手元に余っていたDC-DCコンバーター（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49417063/">2026-11-15</a>）</figcaption></figure>
+<h3>寄り道 ― 余り部品活用のためのDC-DCコンバーター電圧変更改造</h3>
+<p>ところが、手元には6V出力固定のDC-DCコンバーター（MP1584EN搭載）が余っていた。これを使えば追加費用はかからないが、出力電圧を下げる改造が要る。本来は不要な作業であり、余っていた部品を活用したかっただけの寄り道である。チップ抵抗にリード線をはんだ付けして並列抵抗を入れる作戦で、当初AIの計算は裏パターンの読み間違いで外れ、実測しながら計算モデルを直し、115kΩで満充電電圧4.2Vをわずかに下回る値に決めた。</p>
+<p>完成編では、電源ボタンを押しっぱなしにした状態で給電すると起動することを先に確認してから、両面テープで固定されたバッテリーを慎重に剥がした。サーミスタの代わりに47kΩの抵抗を入れ、DC-DCコンバーターの入出力にコンデンサを追加した。ところがコイルの背が高くて裏蓋が閉まらない。基板を裏返し、コイルを筐体底の四角い穴に突っ込むことで収めた。電源ボタンは、タイラップの鉢巻きと硬質スポンジで押しっぱなしに固定した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/49418566/">2026-11-16</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/a81d4554808de6a5.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/a81d4554808de6a5.jpg" loading="lazy" alt="基板を裏返してコイルを底の穴に収め、ホットボンドで固定したDC-DCコンバーターまわり。コンデンサとサーミスタ代わりの抵抗も見える"></a><figcaption>基板を裏返してコイルを底の穴に収め、ホットボンドで固定したDC-DCコンバーターまわり。コンデンサとサーミスタ代わりの抵抗も見える（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49418566/">2026-11-16</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/e4a7909e5dd7cb09.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/e4a7909e5dd7cb09.jpg" loading="lazy" alt="助手席の足元に隠して設置した改造後のルーター（赤矢印の奥）"></a><figcaption>助手席の足元に隠して設置した改造後のルーター（赤矢印の奥）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/49418566/">2026-11-16</a>）</figcaption></figure>
+<p>結果、キーをACCに回すだけでルーターが起動し、接続できるようになった。全部手持ち部品で済み、追加費用はかかっていない。薄くて電圧可変のDC-DCコンバーターを買えば、電圧変更改造そのものが不要になる。寄り道を除けば、本題で難しかったのは殻割りとバッテリー外しの「慎重な力技」の方である、というのが本人の総括である。</p>
+
+<h2 id="s2">2. ETCアンテナ楔台座とETC車載器取り付け板（F355用）</h2>
+<div class="note-box">本項はF355用の小物である。スピットファイア用ETCアンテナ台座（灰皿穴に嵌める方式）とは別物であり、そちらは<a href="etc-antenna.html">独立した記録</a>がある。</div>
+<p>発端は、F355のETC車載器が2003年製造と古く、ダッシュボード下の奥の奥に設置されていて、カードの出し入れにシートへ寝そべらなければならないことだった。設置場所をセンターコンソール脇の助手席側に変えることにしたが、両面テープで直接貼るのは嫌だった。そこで、センターコンソールの固定ネジに共締めする取り付け板を先に作った <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47164604/">2023-08-20</a>]</span>。</p>
+<p>取り付け板は、紙を現物に当てて形とネジ位置を写し取り、余っていた1mm厚の軟質塩ビ板から切り出した。薄くて弱いので、裏側にクリップを切ったものを骨として接着し補強した。表側にはセリアのカーボン調シートを貼り、裏側の骨も余ったシートでカバーした。取り付ける側を先に作った時点で、肝心の車載器はまだ買っていなかった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47161208/">2023-08-19</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/f203e61c40e59ff5.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/f203e61c40e59ff5.jpg" loading="lazy" alt="紙で型取りした取り付け板を現物に当てて確認する様子"></a><figcaption>紙で型取りした取り付け板を現物に当てて確認する様子（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47161208/">2023-08-19</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/e0ff351386984e16.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/e0ff351386984e16.jpg" loading="lazy" alt="完成した取り付け板。見えるタブ部分にカーボン調シートを貼ってある"></a><figcaption>完成した取り付け板。見えるタブ部分にカーボン調シートを貼ってある（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47161208/">2023-08-19</a>）</figcaption></figure>
+<p>翌日、新しい車載器が届いて取り付けた。古い車載器と不要な地デジチューナーをダッシュボード裏の配線の山から引きずり出し、電源はバッテリー直・ACC・アースの3本を接続した。本体の対角部分には、コンソールを傷めないようテフロンシートっぽい椅子足用の足を貼り、取り付け板ごと共締めした。カーボン調シートは違和感なく馴染み、カードの出し入れもしやすくなった。ただし配線の山は、調べるのが面倒で黙殺したままである。</p>
+<figure><a href="https://minkara.pages.dev/images/9b1e0dbba70b1649.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9b1e0dbba70b1649.jpg" loading="lazy" alt="センターコンソール脇に取り付けたETC車載器"></a><figcaption>センターコンソール脇に取り付けたETC車載器（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47164604/">2023-08-20</a>）</figcaption></figure>
+<p>約2ヶ月後、今度はアンテナが横に寝てしまうようになった。単に貼り直すだけでなく、角度も直すために楔型の台座を作った。底辺40mmで20°弱にする高さを関数電卓で計算し、余っていた2mm厚の透明アクリル板から5枚を切り出した。設計メモの35mmは引き算の間違いで、本当は33mmだったことに途中で気付き、手直ししている。板同士は二塩化メチレンで溶着し、斜めの板は紙やすりで面を出した。仕上げにカーボン調シートを貼って完成である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47269557/">2023-10-09</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/198885d1702e9ded.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/198885d1702e9ded.jpg" loading="lazy" alt="カーボン調シートを貼って完成した楔型のETCアンテナ台座"></a><figcaption>カーボン調シートを貼って完成した楔型のETCアンテナ台座（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47269557/">2023-10-09</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/ef4e5b689488f0aa.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/ef4e5b689488f0aa.jpg" loading="lazy" alt="楔台座で+18°傾け、ほぼフロントガラスと平行になったアンテナ"></a><figcaption>楔台座で+18°傾け、ほぼフロントガラスと平行になったアンテナ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47269557/">2023-10-09</a>）</figcaption></figure>
+<p>楔で+18°傾けたことで、アンテナはほぼフロントガラスと平行な角度になった。見た目の変化は小さいが、ゲートとの通信の確実性は上がるはず、というのが本人の見立てである。アクリル工作は手軽にしっかりしたものが割ときれいに作れる、とも述べている。</p>
+
+<h2 id="s3">3. 出典記事一覧</h2>
+<table>
+<tr><th>日付</th><th>記事</th></tr>
+<tr><td>2021-12-14</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/45704005/">モバイルWi-Fiルーター導入</a></td></tr>
+<tr><td>2023-08-19</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47161208/">取り付け板</a></td></tr>
+<tr><td>2023-08-20</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47164604/">ETC車載器の取り替え</a></td></tr>
+<tr><td>2023-10-09</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47269557/">アンテナがこっくりこっくり</a></td></tr>
+<tr><td>2026-11-15</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49417063/">今さら感もあるけど、ACC連動にしたい</a></td></tr>
+<tr><td>2026-11-16</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/49418566/">ACC連動＆バッテリーレス化改造完</a></td></tr>
+</table>
+<p class="meta"><a href="index.html">← SNJ_UのDIY製作記録トップへ戻る</a></p>
+<footer>出典は、みんカラ公開アーカイブのブログ記事である。記事に書かれていない事項は推測で補っていない。</footer>
+</main>
+<script data-goatcounter="https://snj-u.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

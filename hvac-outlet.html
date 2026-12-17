@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エアコン吹き出し口切り替えユニット自作 ― 邪道な別系統で直す｜SNJ_UのDIY製作記録</title>
+<style>
+:root{--ink:#222;--mut:#666;--acc:#2f5d8a;--line:#ddd;--bg:#fff;--soft:#eef3f8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+main{max-width:820px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:.6rem}
+h2{font-size:1.3rem;margin-top:2.6rem;border-left:5px solid var(--acc);padding-left:.6rem}
+h3{font-size:1.08rem;margin-top:1.8rem}
+p{margin:.8rem 0}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.src{font-size:.82em;color:var(--mut)}
+.src a{color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93em}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1rem 1.4rem}
+.toc ol{margin:.4rem 0;padding-left:1.4rem}
+.meta{font-size:.88rem;color:var(--mut)}
+.lead{font-size:1.05rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
+@media(max-width:600px){body{font-size:15px}h1{font-size:1.4rem}}
+figure{margin:1.2rem 0}
+figure a{display:block;cursor:zoom-in}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:.85em;color:var(--mut);margin-top:.4rem}
+.note-box{background:var(--soft);border-left:4px solid var(--acc);padding:.75rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.95em}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="index.html">← SNJ_UのDIY製作記録トップへ戻る</a></p>
+<h1>エアコン吹き出し口切り替えユニット自作 ― 邪道な別系統で直す</h1>
+<p class="lead">フェラーリF355のエアコン吹き出し口が切り替えられなくなった。原因は風路切り替えアクチュエータのギヤ加水分解で、調べる過程でモーターまで焼いてしまった。正規の修理は高額な後継アクチュエータとECU基板修理である。そこで、元の操作スイッチもECUも使わない完全別系統――減速機付きモーターと極性反転スイッチで手動操作する代替ユニットを自作した記録である。総額は約2,000円。</p>
+<p>本書は、SNJ_UのDIY製作記録の一つで、エージェント七深がみんカラのブログ記事9件、整備手帳1件（2023年9月〜10月）を構造単位で再編した記録である。各事実には出典記事へのリンクを添えている。</p>
+<nav class="toc"><strong>目次</strong>
+<ol>
+<li><a href="#s1">概要</a></li>
+<li><a href="#s2">症状 ― ワイパーがかかせないエアコン</a></li>
+<li><a href="#s3">原因特定 ― アクチュエータのギヤ加水分解</a></li>
+<li><a href="#s4">モーター焼損と、ECU修理の棚上げ</a></li>
+<li><a href="#s5">方式転換 ― 回すだけでは止まらない</a></li>
+<li><a href="#s6">極性反転スイッチを作る</a></li>
+<li><a href="#s7">小ネタ ― 木の瞬間接着剤浸透補強実験</a></li>
+<li><a href="#s8">代替ユニット製作 ― 木製シャフトアダプターと軟質塩ビ台座</a></li>
+<li><a href="#s9">組み付け ― 干渉対策、柔軟固定、配線</a></li>
+<li><a href="#s10">完成と使い方、評価と残課題</a></li>
+<li><a href="#s11">出典記事一覧</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 概要</h2>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>対象車</td><td>フェラーリF355</td></tr>
+<tr><td>症状</td><td>吹き出し口が切り替えられず、全吹き出し口が開いた状態。デフロスターからの冷気でフロントガラス外側が結露し、夏場にワイパーが欠かせなくなった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47192101/">2023-09-02</a>]</span></td></tr>
+<tr><td>原因</td><td>吹出口切替用アクチュエータ（TIMING ACTUATOR、PN: 63307100）内部の大ギヤが加水分解で粉々に砕け、モーターが空回り <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47206443/">2023-09-09</a>]</span></td></tr>
+<tr><td>正規修理の見立て</td><td>アクチュエータはディスコンで後継品PN: 869184が高額。エアコンECU新品は45万円、基板受託修理でも9万円程度 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47192101/">2023-09-02</a>]</span></td></tr>
+<tr><td>採用方式</td><td>元の操作スイッチもECUも使わない完全別系統。減速機付きモーター（セルフロックで停止位置を保持）＋極性反転モーメンタリスイッチで、風を手で感じながら止めどころを探る手動運用</td></tr>
+<tr><td>期間・費用</td><td>2023年9月2日〜10月21日。総額約2,000円 <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47293435/">2023-10-21</a>]</span></td></tr>
+</table>
+<p>結論から言えば、これは「本来の機能回復」ではなく「必要な機能だけを安く取り戻す」記録である。本人も整備手帳で「かなり邪道な方法での修理なのでまったくお勧めはしません」と断っている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/7542013/note.aspx">2023-10-21</a>]</span>。ただし、吹き出し口を年に1回も切り替えたくならない使い方では、これで十分だった。</p>
+
+<h2 id="s2">2. 症状 ― ワイパーがかかせないエアコン</h2>
+<p>いつからか、エアコンの吹き出し口切り替えが動かなくなっていた。以前に操作したときは変えられた。2023年の夏は、フロントガラスの外側が結露で曇り、ワイパーをかけることが欠かせなくなった。デフロスターで固定されているのではなく、すべての吹き出し口が全部開いた状態で切り替えられない。冷気は十分に出るので暑くて困ることはないが、すぐにガラスが曇る。温度調整を変えると風量が変わるので、その辺りは生きていた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47192101/">2023-09-02</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/fddf78b81f4dcb58.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/fddf78b81f4dcb58.jpg" loading="lazy" alt="デフロスターからの冷気でフロントガラス外側が結露した状態"></a><figcaption>デフロスターからの冷気でフロントガラス外側が結露した状態（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47192101/">2023-09-02</a>）</figcaption></figure>
+<p>調べると、エアコン操作系が動かなくなるのは定番のトラブルで、全吹き出し口から風が出る状態がデフォルト位置、フェイルセーフ設計らしい。原因として多いのはエアコンECUの不具合で、基板上のパワーIC、2チャンネルオペアンプTCA2465Gが6個載っているうちの何チャンネルかが破壊しているという話だった。ECU新品は45万円、受託修理でも9万円。チップ単体なら10個単位で数千円で入手可能で、貼り替えを代行業者に出す方が良いのではないか、というのが最初の見立てである。アクチュエータが問題の場合もある、という補足も付けている。</p>
+
+<h2 id="s3">3. 原因特定 ― アクチュエータのギヤ加水分解</h2>
+<div class="note-box">本章の読みどころ: ECUが怪しいという定番情報から入って、まず下流のアクチュエータを単体テストし、原因を現物で確定させる過程を追う。</div>
+<p>電気は使う側から調べるべきことと、吹出口切替用アクチュエータ（63307100）が壊れるのも定番であることから、アクチュエータのチェックから始めた。場所はダッシュボードど真ん中のエバポレーターユニットの助手席側。標準的には助手席エアバッグを外して上から作業するが、助手席足下から頑張れば手が届くという先人の情報で、そちらからアプローチした。普通のドライバーが入らないので、超短いドライバーに少しだけ延長を付けた <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47206443/">2023-09-09</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/12766ac2d9b7daf8.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/12766ac2d9b7daf8.jpg" loading="lazy" alt="助手席足下からダッシュボード内を覗いたところ。奥にアクチュエータが見える"></a><figcaption>助手席足下からダッシュボード内を覗いたところ。奥にアクチュエータが見える（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47206443/">2023-09-09</a>）</figcaption></figure>
+<p>外した状態でエンジンをかけて切り替えてみても軸はまったく動かない。配線を調べると、ポテンシオメータで回転角度（位置）を測り、その角度になるまでモーターを回す仕組みである。モーターの2線に12Vをかけて単体テストすると、モーターは回る音がするのに出力軸が回らない。駆動ギヤが伝達できていないことで確定である。</p>
+<p>分解は情報が見つからず、観察から入った。基本は嵌っているだけで、角のプラが熱でかしめてある。安物ミニリューターで小さい穴を開け、削り拡げてマイナスドライバーでこじると開いた。開けてモーターを回すと、やはり大きなギヤが回らない。蓋側にはギヤの破片が付いていた。このギヤは樹脂が脆くなって粉々に砕ける、典型的な加水分解である。複数のギヤのうち、この大きいヘリカルギヤの歯のところだけが粉々になるようで、素材の問題と見ている。</p>
+<figure><a href="https://minkara.pages.dev/images/2b14d147b6c64c38.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/2b14d147b6c64c38.jpg" loading="lazy" alt="開けたアクチュエータ。下の蓋側に付いていたギヤの破片を竹串で指しているところ"></a><figcaption>開けたアクチュエータ。下の蓋側に付いていたギヤの破片を竹串で指しているところ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47206443/">2023-09-09</a>）</figcaption></figure>
+<p>この時点では、欠けたギヤを交換して修理するつもりだった。ところが、この後に想定外のことが起きる。</p>
+
+<h2 id="s4">4. モーター焼損と、ECU修理の棚上げ</h2>
+<p>ギヤが空回りしている様子をブログネタに動画で撮ることにした。最初はモーターが回るのに隣のギヤに力が伝わらず空回りする、撮りたかった状態だった。それが割とすぐに音が変わって負荷が増えたように見え、程なくして煙が出た。モーターを焼いてしまったのである。すぐに電源を切ったのでまだ動くかもしれないが、もうこのモーターは使いたくない、という判断になった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47206750/">2023-09-09</a>]</span>。</p>
+<p>63307100はディスコンで後継品869184が出ているが、高い。パッと見のモノとしては2千円くらいの感じのものである。デッドストック品もいずれギヤが欠けるのではないかと思うと、現物をギヤ交換して修理するか後継品にするかの二択だったが、モーター焼損で選択肢が減った。</p>
+<p>並行して手配していたECU側の部品も宙に浮いた。エアコンECU基板のオペアンプは、いずれにせよダメージを受けているだろうから変えた方がいいと思って手配し、2023年9月14日に届いた。AliExpressで10個入り、SIEMENS製とInfineon製が混じっていた。だがアクチュエータが壊れていてモーターまで焼いた以上、ECUに手を加えるまでもない状況になり、しばらく寝かせることになった <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47218482/">2023-09-14</a>]</span>。ECU自体が実際に壊れているかどうかは、結局確認されていない。</p>
+
+<h2 id="s5">5. 方式転換 ― 回すだけでは止まらない</h2>
+<p>ボタンを押して切り替えられなくても、デフロスターからの冷気でワイパーを動かさないといけなくなるのを何とかしたいだけである。そこでまず、手動で向きを変えることにした。竹割箸を削って手回し専用工具を急遽作成し、アクチュエータがあった場所に刺して回すと、風路は変わる。だが、ちょうど良いところでうまく止まってくれない。回される側が安定する位置に勝手に回ってしまう。ギヤ駆動のアクチュエータではセルフロックがかかっているはずで、それがいるのではないか、という気付きである <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47206750/">2023-09-09</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/0a5463072c54668c.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/0a5463072c54668c.jpg" loading="lazy" alt="竹割箸を削って作った手回し専用工具"></a><figcaption>竹割箸を削って作った手回し専用工具（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47206750/">2023-09-09</a>）</figcaption></figure>
+<p>要件の整理も行っている。機械として当初の設計通りに動いて欲しい欲求はある。だが吹き出し口を変えたくなることは、この車の乗り方では年に1回もない。雨の日には乗らないのでデフロスターに積極的に切り替えることもなく、真ん中と足下の切り替えもほとんどやらない。念のためにデフロスターと真ん中出口を、ちょっと面倒でも切り替えられれば十分である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47231009/">2023-09-20</a>]</span>。</p>
+<p>止まる機構の案として、産業用のロック機構は高くてやり過ぎ、ダブルナットや軸と垂直なボルトは操作性が悪すぎる。元々のアクチュエータで止まれるのはウォームギヤがセルフロックしているからで、楽器の弦を張るところでも活用されている。ならば、いっそのことウォームギア減速機付きモーターを付ければいい。それが答えになった。できるだけ安く機能回復する、という裏テーマも生まれている。</p>
+
+<h2 id="s6">6. 極性反転スイッチを作る</h2>
+<p>減速機付きモーターを正転・反転させるため、先に極性反転スイッチユニットを作った。基本部品は、2つの独立した経路とON-OFF接点が2つあり、押している間だけONになるスイッチである。1つしかいらないが、2個入りの方がAmazonで安かった。筐体はモノタロウのプラスチック小箱で、ETC取り付け板に使ったセリアのカーボン調シートの余りを貼った <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47236508/">2023-09-23</a>]</span>。</p>
+<p>シート貼りは、裏紙の真ん中あたりをちぎって真ん中から貼り、コーナーに向けて斜め45度で切れ込みを入れるやり方で、事前にYouTubeでイメトレしたのが効いてまあまあの仕上がりになった。スイッチの穴はドリルでたくさん穴を開けた後に手で少しずつ削って拡げる気長な作業で、側面にはグロメットを嵌めた。</p>
+<p>配線は、触っていないと電源OFF、上に倒すと正負そのままでON、下に倒すと正負が反転してONになる結線である。ケーブルをはんだ付けし、グロメットを通してスイッチをパチンと嵌め込み、裏蓋をネジ止めして完成。実際に電源を繋いで操作すると、ちゃんと極性が反転した。この時点では、どこでどう使うかは伏せられている。</p>
+<figure><a href="https://minkara.pages.dev/images/665b47f81b381739.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/665b47f81b381739.jpg" loading="lazy" alt="完成した極性反転スイッチユニット"></a><figcaption>完成した極性反転スイッチユニット（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47236508/">2023-09-23</a>）</figcaption></figure>
+
+<h2 id="s7">7. 小ネタ ― 木の瞬間接着剤浸透補強実験</h2>
+<div class="note-box">本章は、この製作の中の小ネタである。モーター軸と車側の四角い軸を繋ぐアダプターを木で作るため、その木を割れにくくする実験を先に行った。</div>
+<p>木は加工がしやすく、機械のない家でものを作るには便利な素材である。型が起こせない少量、端的には一個の場合、プラスチックは使いにくい。一方で木は根気さえあれば手で好きな形状を作り出せる。強度も結構あるが、問題は割れることである。樹脂を浸透させて補強する製品「木固めエース」はそこそこ値段がするので、ほんのちょっとしたものに使うには大袈裟である。そこで100均瞬間接着剤を木に浸透させて補強できないか、実験した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47280940/">2023-10-15</a>]</span>。</p>
+<p>瞬間接着剤は、主成分のシアノアクリレートが空気中の水分と反応してポリマーに変わることで固まる。固まった後のポリマーはプラスチック様の個体なので、木に染み込ませて固めれば補強になるのではないか、という作戦である。実験用の木片は□12mmで長さ30mm程度を用意した。</p>
+<p>単にそのまま垂らすよりも浸透させる方法として、木を事前にアセトンに浸けておく案を試した。木に浸透したアセトンが呼び水となり、より深く瞬間接着剤を引き込めるのではないかという考えである。アセトンは嫁さんがネイル用に持っているものを少量使い、小瓶に入れて一晩木を浸けた。左にアセトン浸け、右にそのままの木片をセットし、木口にそれぞれ5滴垂らした。</p>
+<p>結果は逆だった。アセトンを染み込ませてある方が染み込みが悪い。表面に盛り上がったまま固まってしまい、量が減ったのは木口の下の木の周囲に行き渡ったためだった。削った木口を比較すると、アセトンありの方はかなり元の木のままで、あまり浸透していない。瞬間接着剤では固まるのが早すぎて、アセトンが引っ張って揮発するよりも先に固まってしまうようである。</p>
+<figure><a href="https://minkara.pages.dev/images/8c38c92277d9c826.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/8c38c92277d9c826.jpg" loading="lazy" alt="削った木口の比較。左がアセトンあり、右がアセトンなし"></a><figcaption>削った木口の比較。左がアセトンあり、右がアセトンなし（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47280940/">2023-10-15</a>）</figcaption></figure>
+<p>アセトンなしの方は、表面に固まったものを取り除いても、ナイフでの切り口にプラスチック光沢があり、かなり硬い。小さいものなら十分な深さまで浸透していそうで、かなり強力な補強になる。アセトン作戦は失敗だが、直に垂らすので良さそうである。木口からしか浸透しないが、割れ防止には十分そうだ、という結論になった。</p>
+
+<h2 id="s8">8. 代替ユニット製作 ― 木製シャフトアダプターと軟質塩ビ台座</h2>
+<p>木の補強もできそうで、減速機付きモーターも入手済みになったので、ユニットの作成を始めた。まず、φ6mmのモーター軸（Dカット）を□6mmの軸に変換するアタッチメントの仕上げである。木を削って作ったものに、木口へ瞬間接着剤を盛って浸透させた。盛った分がほぼなくなるまで浸透し、固まるのを十分に待った後に削って整えた。爪で木口を叩くとカチカチと高い音がして、ちょっとプラっぽい感じになった。これくらいになっていれば、たぶん割れる心配はない <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47287653/">2023-10-18</a>]</span>。</p>
+<figure><a href="https://minkara.pages.dev/images/73b76d67183ef631.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/73b76d67183ef631.jpg" loading="lazy" alt="木製シャフトアダプターの木口に瞬間接着剤を盛って浸透させるところ"></a><figcaption>木製シャフトアダプターの木口に瞬間接着剤を盛って浸透させるところ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47287653/">2023-10-18</a>）</figcaption></figure>
+<p>モーター軸のDカットには、横からビス止めする一般的な方法で固定した。使ったビスは補材入れの中に1個だけあった、タッピングっぽいピッチなのに先が尖っていない謎のビスで、細く小さくてちょうど良かった。木肌のままでもいいが、機械部品っぽくダイソー110円ラッカーで黒に塗装した。手削りなのでボコボコしているが、まあいいだろう、という仕上がりである。</p>
+<figure><a href="https://minkara.pages.dev/images/cc6d9dda7bdb877f.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/cc6d9dda7bdb877f.jpg" loading="lazy" alt="黒に塗装した木製シャフトアダプターをモーター軸に挿し込んだところ"></a><figcaption>黒に塗装した木製シャフトアダプターをモーター軸に挿し込んだところ（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47287653/">2023-10-18</a>）</figcaption></figure>
+<p>次にモーターを車に固定する台座を作った。壊れているアクチュエータのねじ穴位置と軸位置を採寸し、型紙を起こした。穴を開けてアクチュエータに載せるとピッタリで、モーターはネジ穴を結んだ直線に直交するように固定する配置にした。台座の板の材料は1mm厚の軟質塩ビ板である。多少柔軟に変形する方がいいという判断で、ETC車載器の取り付け板に使ったものの余りだが、余っていたからというわけでもない。</p>
+<p>型紙を塩ビ板に貼り付けてモーター固定の穴を開け、切り出した。モーターに載せると固定穴の位置が少しズレていたので、軸位置が合っていることを確認した上で固定穴を長穴に加工した。軸変換アタッチメントの長さ分だけクリアランスを確保する必要があり、ネジ穴の上面から約18mm、20mm長がちょうど良さそうなのでM3のネジとナット2つで固定した。モーターギアボックスのところはダブルナットの要領で止め、板は別のナットでネジ頭と挟んで固定している。見た目よりは、かなりがっちりしている。</p>
+<figure><a href="https://minkara.pages.dev/images/63642f4742b88c3a.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/63642f4742b88c3a.jpg" loading="lazy" alt="軟質塩ビ板から切り出した台座（上）と、元のアクチュエータ（下）"></a><figcaption>軟質塩ビ板から切り出した台座（上）と、元のアクチュエータ（下）（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47287653/">2023-10-18</a>）</figcaption></figure>
+<p>量産品ではこんな高さ調整・組立が難しいやり方はしない。箱形状のものを作って上下別々にシンプルにネジを締めればいいだけの設計にするだろう。一個だけあればいいので、面倒な箱作りを省略した。高さ調整は結構大変だったという。車に持っていって合わせてみると、ちょっと干渉するところがあった。</p>
+
+<h2 id="s9">9. 組み付け ― 干渉対策、柔軟固定、配線</h2>
+<p>車側の□穴には一辺に溝が切ってあり、壊れたアクチュエータ側にも溝がある。吹き出し口を指定するスイッチ位置に合わせて角度制御するための基準である。作ったユニットにはそんな機能はないので刺せればいいが、□軸の一つの角が落としてあるのでそこは合わせた。挿し込んでみると当たってちゃんと入らないので、まずはそこを切り落とした。奥まで入るようになったが今度は穴位置が合わせられず、反対側も当たっていた。このあたりは直接見えないので、スマホで撮影しては写真を見る繰り返しで作業している。両方とも耳を削って、ユニットは完成した <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47293435/">2023-10-21</a>]</span>。</p>
+<p>固定は元々使われていたタッピングビスを使うが、固定部の耳の厚みが違うので合わせる必要がある。元のアクチュエータの穴にはゴムブッシュが入れてあって、ネジを締めても多少柔軟に動くようになっている。車側の軸を手で回すと、物理的に風路を変える切り替え機構は芯がきちんと出ていないようで、アクチュエータ側がそちらに倣って程よく動くようになっているのだと思う。板素材に柔らかい軟質塩ビ板を選んだ理由もこれである。そこで程よいサイズのグロメットを見繕ってカットし、ほぼ同じ厚みになる柔らかいこれを挟んで締めることにした。</p>
+<p>よくよく車側を診ると、ネジ穴が割れている。ゴムブッシュがあってもかなり力がかかってしまっているようである。それもあるので、あまり締めこまずに固定した。</p>
+<figure><a href="https://minkara.pages.dev/images/9c32fb8fc9f7e532.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/9c32fb8fc9f7e532.jpg" loading="lazy" alt="代替ユニットを車側に取り付けた姿"></a><figcaption>代替ユニットを車側に取り付けた姿（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47293435/">2023-10-21</a>）</figcaption></figure>
+<p>外部電源を繋いで動作確認すると、ちゃんと回った。思った以上にウネウネ動く。動くことが確認できたので配線をした。安全のためヒューズを入れ、近所のオートバックスで安売りしていたものを使って既存のギボシ配線に割り込ませた。ヒューズは0.5Aである。</p>
+<p>操作スイッチの置き場所を決め、穴開け加工などは一切していないのでケーブルが見えるところを跨ぐが、無加工でいつでも元に戻せることを優先した。操作ラベルは安物ラベルプリンタで印刷し、ナイフで切り出して貼った。本当は透明地に白印刷で作りたいところだが、そのプリンタではできないので白地に黒印刷である。</p>
+<figure><a href="https://minkara.pages.dev/images/49784a25e68969a7.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/49784a25e68969a7.jpg" loading="lazy" alt="操作スイッチを置いたところ。穴開け加工はしていない"></a><figcaption>操作スイッチを置いたところ。穴開け加工はしていない（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47293435/">2023-10-21</a>）</figcaption></figure>
+<figure><a href="https://minkara.pages.dev/images/03713e653a3bf2a4.jpg" target="_blank" rel="noopener" title="画像を拡大表示"><img src="https://minkara.pages.dev/images/03713e653a3bf2a4.jpg" loading="lazy" alt="操作ラベルを貼ったスイッチユニット"></a><figcaption>操作ラベルを貼ったスイッチユニット（出典: <a href="https://minkara.carview.co.jp/userid/3409363/blog/47293435/">2023-10-21</a>）</figcaption></figure>
+
+<h2 id="s10">10. 完成と使い方、評価と残課題</h2>
+<p>最後にエンジンをかけて動作チェックすると、ちゃんと吹き出し口が切り替えられた。モーターの止めどころは、実際の風を手で感じながら正転反転させていい所を探るシステムである。そんなにいじらないところなので十分で、スピードも速すぎず遅すぎず自然に操作できる。想像以上に上手くいったかもしれない、というのが本人の感想である <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/blog/47293435/">2023-10-21</a>]</span>。</p>
+<p>アクチュエータを新品に交換して本来の機能を回復修理した方が気持ち良いとは思うが、とても安く直せた。全額で2千円くらいである。整備手帳でも、安くできるが元の操作スイッチもECUも使わない完全別系統の邪道の修理で、新品アクチュエータを買ってECU基板修理をした方がスッキリするだろう、とまとめている <span class="src">[<a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/7542013/note.aspx">2023-10-21</a>]</span>。</p>
+<p>残った気付きもある。吹き出し口を真ん中だけにしても、デフロスターからちょっと風が漏れて来る。これは電気系とは関係なく、中の風路そのものにそもそも隙間がかなりあるようである。風量はそんなでもないので、夏場にフロントガラスの外側を曇らせないといいが、そうなったらそうなったでまた考える、という結末である。</p>
+<p>その後の故障・作り直し・本格修理への移行は、確認した記事内に記載がない。ECUのオペアンプ交換も棚上げのままである。</p>
+
+<h2 id="s11">11. 出典記事一覧</h2>
+<table>
+<tr><th>日付</th><th>記事</th></tr>
+<tr><td>2023-09-02</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47192101/">ワイパーがかかせないエアコン</a></td></tr>
+<tr><td>2023-09-09</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47206443/">やっぱりアクチュエータ駄目だった</a></td></tr>
+<tr><td>2023-09-09</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47206750/">手動で回すもイマイチか</a></td></tr>
+<tr><td>2023-09-14</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47218482/">2チャンネルオペアンプ入手</a></td></tr>
+<tr><td>2023-09-20</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47231009/">Alternative ways</a></td></tr>
+<tr><td>2023-09-23</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47236508/">極性反転スイッチ</a></td></tr>
+<tr><td>2023-10-15</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47280940/">お手軽に木を浸透補強できるか？</a></td></tr>
+<tr><td>2023-10-18</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47287653/">エアコン吹き出し口切り替えユニット、だいたい完成</a></td></tr>
+<tr><td>2023-10-21</td><td><a href="https://minkara.carview.co.jp/userid/3409363/blog/47293435/">吹き出し口の切り換えができるように</a></td></tr>
+<tr><td>2023-10-21</td><td><a href="https://minkara.carview.co.jp/userid/3409363/car/3200960/7542013/note.aspx">邪道なエアコン吹き出し口切り替え機構の修理（整備手帳）</a></td></tr>
+</table>
+<p class="meta"><a href="index.html">← SNJ_UのDIY製作記録トップへ戻る</a></p>
+<footer>出典は、みんカラ公開アーカイブのブログ記事である。記事に書かれていない事項は推測で補っていない。</footer>
+</main>
+<script data-goatcounter="https://snj-u.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
